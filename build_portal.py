@@ -1,38 +1,68 @@
 # -*- coding: utf-8 -*-
 """
-Builds the complete single-page CyberTutor portal in d:\\Tech\\Summariez\\index.html
+Builds the complete single-page CyberTutor portal in D:\\Tech\\Summariez\\Cyber\\index.html
 Features:
-- Instant feedback on every question selection across all lectures
-- Dedicated "🎲 All-Lectures Simulator (100 Qs Shuffled)" mode with randomizer & filters
-- Dedicated "📝 Solved Previous Exams" tab with step-by-step solutions for:
-    * Math: 62^8 SHA-256 Precomputed Hash Table Storage (8.73 Petabytes) & Rainbow Tables
-    * Database DAC Access Control Matrix, ACLs, and SQL DCL statements
-    * University File System Access Control & Bell-LaPadula (BLP) MAC Multi-Level Table
-    * 10 Official Exam MCQs with instant evaluation & distractor breakdowns
-- Senior UI/UX overhaul: sticky live HUD, 100-question jump matrix, flashcard mastery tracking, dark cyber theme.
+- All 10 Lectures (L1 - L10) with Arabic explanations + preserved English terminology
+- Per-lecture Memorization Toolkit: 3D recall flashcards + Mnemonics & 3-Min Active Recall Drills
+- Per-lecture Exam Hotspots mapped from the 2023 & 2025 Official Final Exams
+- Instant feedback on every English MCQ with Arabic+English mixed explanations
+- Dedicated "All-Lectures Simulator (200 Qs Shuffled)" with reshuffle & filters
+- Dedicated "Solved Final Exams" tab covering Final 11/01/2025, Final 23/01/2023, and BLP Bonus
 """
 import json
-import html
+import os
 from data_lec1 import LEC1_DATA
 from data_lec2 import LEC2_DATA
 from data_lec3 import LEC3_DATA
 from data_lec4 import LEC4_DATA
 from data_lec5 import LEC5_DATA
-from data_previous_exams import EXAM_MCQS, generate_exams_html
+from data_lec6 import LEC6_DATA
+from data_lec7 import LEC7_DATA
+from data_lec8 import LEC8_DATA
+from data_lec9 import LEC9_DATA
+from data_lec10 import LEC10_DATA
+from data_previous_exams import EXAM_MCQS, EXAM_TF_2025, generate_exams_html
 
-LECTURES = [LEC1_DATA, LEC2_DATA, LEC3_DATA, LEC4_DATA, LEC5_DATA]
+LECTURES = [
+    LEC1_DATA, LEC2_DATA, LEC3_DATA, LEC4_DATA, LEC5_DATA,
+    LEC6_DATA, LEC7_DATA, LEC8_DATA, LEC9_DATA, LEC10_DATA,
+]
+
 
 def generate_html():
     lectures_json = json.dumps(LECTURES, ensure_ascii=False)
     exam_mcqs_json = json.dumps(EXAM_MCQS, ensure_ascii=False)
+    exam_tf_json = json.dumps(EXAM_TF_2025, ensure_ascii=False)
     exams_sections_html = generate_exams_html()
-    
+
+    total_lec_mcqs = sum(len(lec["mcqs"]) for lec in LECTURES)
+    total_exam_mcqs = len(EXAM_MCQS)
+    total_mcqs = total_lec_mcqs + total_exam_mcqs
+    total_cards = sum(len(lec["memory_aids"]) for lec in LECTURES)
+
+    nav_buttons_desktop = "\n".join(
+        f'''                    <button onclick="switchLecture({i})" id="nav-btn-{i}" class="lec-nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent">
+                        L{lec["number"]}: {lec["short_label"]}
+                    </button>'''
+        for i, lec in enumerate(LECTURES)
+    )
+
+    nav_buttons_mobile = "\n".join(
+        f'''                <button onclick="switchLecture({i})" id="m-nav-btn-{i}" class="m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono text-slate-400 hover:bg-slate-800">L{lec["number"]}: {lec["short_label"]}</button>'''
+        for i, lec in enumerate(LECTURES)
+    )
+
+    sim_lecture_options = "\n".join(
+        f'                        <option value="{lec["number"]}">Lecture {lec["number"]}: {lec["title"]}</option>'
+        for lec in LECTURES
+    )
+
     html_content = f"""<!DOCTYPE html>
 <html lang="en" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberTutor — Cybersecurity Exam Coach & Memory Portal</title>
+    <title>CyberTutor — Cybersecurity Exam Coach &amp; Memory Portal (10 Lectures + Solved Finals)</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -58,7 +88,8 @@ def generate_html():
                     }},
                     fontFamily: {{
                         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-                        sans: ['"Inter"', 'system-ui', 'sans-serif']
+                        sans: ['"Inter"', '"Cairo"', 'system-ui', 'sans-serif'],
+                        arabic: ['"Cairo"', '"Inter"', 'system-ui', 'sans-serif']
                     }},
                     animation: {{
                         'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
@@ -86,19 +117,31 @@ def generate_html():
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {{
             color-scheme: dark;
         }}
         body {{
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', 'Cairo', sans-serif;
             background-color: #050811;
             color: #e2e8f0;
             overflow-x: hidden;
         }}
         .font-mono {{
             font-family: 'JetBrains Mono', monospace;
+        }}
+        .ar-block {{
+            font-family: 'Cairo', 'Inter', sans-serif;
+            direction: rtl;
+            text-align: right;
+            line-height: 1.8;
+        }}
+        .en-inline {{
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+            font-family: 'JetBrains Mono', 'Inter', sans-serif;
         }}
         /* Perspective for 3D flip card */
         .perspective-1000 {{
@@ -146,18 +189,18 @@ def generate_html():
         ::-webkit-scrollbar-thumb:hover {{
             background: #0ea5e9;
         }}
-        /* Option radio styling */
+        .scrollbar-none::-webkit-scrollbar {{
+            display: none;
+        }}
         .option-card {{
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
         }}
         .option-card:hover:not(.locked) {{
             transform: translateY(-1px);
         }}
-        /* Floating HUD animation */
         #floatingHUD {{
             transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
         }}
-        /* Print styles */
         @media print {{
             header, #floatingHUD, .lec-nav-btn, .tab-btn, button {{
                 display: none !important;
@@ -175,69 +218,46 @@ def generate_html():
 <body class="bg-[#050811] text-slate-200 min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
 
     <!-- Top Sticky Header -->
-    <header class="sticky top-0 z-50 bg-[#050811]/90 backdrop-blur-xl border-b border-slate-800/80 shadow-lg shadow-black/40">
+    <header class="sticky top-0 z-50 bg-[#050811]/95 backdrop-blur-xl border-b border-slate-800/80 shadow-lg shadow-black/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
+            <div class="flex items-center justify-between h-16 gap-3">
                 <!-- Brand / Logo -->
-                <div class="flex items-center gap-3 cursor-pointer" onclick="switchLecture(0)">
+                <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchLecture(0)">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-cyan-500/25 font-mono text-lg border border-cyan-300/40 transform hover:scale-105 transition-transform">
                         🛡️
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="font-extrabold text-lg tracking-tight text-white font-mono">Cyber<span class="text-cyan-400">Tutor</span></span>
-                            <span class="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-cyan-950/90 border border-cyan-500/50 text-cyan-300">Exam Coach</span>
+                            <span class="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-cyan-950/90 border border-cyan-500/50 text-cyan-300">10 Lecs</span>
                         </div>
-                        <p class="text-[11px] text-slate-400 hidden sm:block">Ain Shams University · Dr. Alshaimaa Abo-alian</p>
+                        <p class="text-[11px] text-slate-400 hidden sm:block">INF423 · Ain Shams University</p>
                     </div>
                 </div>
 
-                <!-- Navigation Tabs (5 Lectures + 100Q Simulator + Solved Past Exams) -->
-                <nav class="hidden md:flex items-center gap-1.5 bg-slate-900/90 p-1 rounded-xl border border-slate-800" id="lectureNav">
-                    <button onclick="switchLecture(0)" id="nav-btn-0" class="lec-nav-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all duration-200 bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm">
-                        L1: Intro
-                    </button>
-                    <button onclick="switchLecture(1)" id="nav-btn-1" class="lec-nav-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent">
-                        L2: Threats
-                    </button>
-                    <button onclick="switchLecture(2)" id="nav-btn-2" class="lec-nav-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent">
-                        L3: Crypto
-                    </button>
-                    <button onclick="switchLecture(3)" id="nav-btn-3" class="lec-nav-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent">
-                        L4: Auth
-                    </button>
-                    <button onclick="switchLecture(4)" id="nav-btn-4" class="lec-nav-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent">
-                        L5: Access
-                    </button>
-                    
-                    <!-- SPECIAL SHUFFLE SIMULATOR TAB -->
-                    <button onclick="switchToSimulator()" id="nav-btn-sim" class="lec-nav-btn relative px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-purple-300 hover:text-white bg-purple-950/40 hover:bg-purple-900/60 border border-purple-500/40 flex items-center gap-1.5 ml-1">
-                        <span class="inline-block animate-spin" style="animation-duration: 6s;">🎲</span>
-                        <span>100Q Simulator</span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
+                <!-- Special Mode Tabs + Search + Live Score -->
+                <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto scrollbar-none">
+                    <button onclick="switchToSimulator()" id="nav-btn-sim" class="lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-purple-300 hover:text-white bg-purple-950/40 hover:bg-purple-900/60 border border-purple-500/40 flex items-center gap-1.5">
+                        <span>🎲</span>
+                        <span>{total_lec_mcqs}Q Simulator</span>
                     </button>
 
-                    <!-- SPECIAL PREVIOUS EXAMS SOLVED TAB -->
-                    <button onclick="switchToExams()" id="nav-btn-exams" class="lec-nav-btn relative px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-emerald-300 hover:text-white bg-emerald-950/40 hover:bg-emerald-900/60 border border-emerald-500/40 flex items-center gap-1.5 ml-1">
+                    <button onclick="switchToExams()" id="nav-btn-exams" class="lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-emerald-300 hover:text-white bg-emerald-950/40 hover:bg-emerald-900/60 border border-emerald-500/40 flex items-center gap-1.5">
                         <span>📝</span>
-                        <span>Solved Exams</span>
-                        <span class="px-1.5 py-0.2 rounded bg-emerald-500 text-slate-950 text-[10px] font-bold">NEW</span>
+                        <span>Solved Finals (2025 &amp; 2023)</span>
                     </button>
-                </nav>
 
-                <!-- Search and Live Global Score -->
-                <div class="flex items-center gap-3">
                     <div class="relative hidden lg:block w-48 xl:w-56">
-                        <input type="text" id="globalSearch" placeholder="Search (BLP, FAR, CVE)..." 
+                        <input type="text" id="globalSearch" placeholder="Search (BLP, Evil Twin, RSA)..."
                             class="w-full bg-slate-900/90 border border-slate-700/80 rounded-lg pl-3 pr-8 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 font-mono"
                             oninput="handleSearch(this.value)">
                         <span class="absolute right-2.5 top-2 text-slate-500 text-xs">🔍</span>
                     </div>
 
                     <!-- Live Overall Answered Counter -->
-                    <div id="headerOverallStats" class="px-3 py-1 bg-slate-900/90 rounded-lg border border-slate-800 text-[11px] font-mono flex items-center gap-2 cursor-pointer" onclick="switchToSimulator()" title="Click to view full exam simulator">
+                    <div id="headerOverallStats" class="px-3 py-1 bg-slate-900/90 rounded-lg border border-slate-800 text-[11px] font-mono hidden sm:flex items-center gap-2 cursor-pointer shrink-0" onclick="switchToSimulator()" title="Click to view full exam simulator">
                         <span class="flex items-center gap-1 text-emerald-400 font-bold" id="headerScoreLive">
-                            <span>⚡</span> <span id="headerCorrectCount">0</span>/100
+                            <span>⚡</span> <span id="headerCorrectCount">0</span>/{total_lec_mcqs}
                         </span>
                         <span class="text-slate-500">|</span>
                         <span class="text-cyan-400 font-medium" id="headerAccuracyLive">0% Acc</span>
@@ -245,47 +265,48 @@ def generate_html():
                 </div>
             </div>
 
+            <!-- Desktop 10-Lecture Strip -->
+            <nav class="hidden md:flex items-center gap-1 py-2 border-t border-slate-800/70 overflow-x-auto scrollbar-none" id="lectureNav">
+{nav_buttons_desktop}
+            </nav>
+
             <!-- Mobile lecture scroll bar -->
-            <div class="flex md:hidden overflow-x-auto py-2.5 gap-2 border-t border-slate-800/60 -mx-4 px-4 scrollbar-none" id="mobileLectureNav">
-                <button onclick="switchLecture(0)" id="m-nav-btn-0" class="m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">L1: Intro</button>
-                <button onclick="switchLecture(1)" id="m-nav-btn-1" class="m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono text-slate-400 hover:bg-slate-800">L2: Threats</button>
-                <button onclick="switchLecture(2)" id="m-nav-btn-2" class="m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono text-slate-400 hover:bg-slate-800">L3: Crypto</button>
-                <button onclick="switchLecture(3)" id="m-nav-btn-3" class="m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono text-slate-400 hover:bg-slate-800">L4: Auth</button>
-                <button onclick="switchLecture(4)" id="m-nav-btn-4" class="m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono text-slate-400 hover:bg-slate-800">L5: Access</button>
-                <button onclick="switchToSimulator()" id="m-nav-btn-sim" class="m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-purple-950/60 text-purple-300 border border-purple-500/40 font-semibold">🎲 100Q Exam</button>
-                <button onclick="switchToExams()" id="m-nav-btn-exams" class="m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 font-semibold">📝 Solved Exams</button>
+            <div class="flex md:hidden overflow-x-auto py-2 gap-1.5 border-t border-slate-800/60 -mx-4 px-4 scrollbar-none" id="mobileLectureNav">
+{nav_buttons_mobile}
+                <button onclick="switchToSimulator()" id="m-nav-btn-sim" class="m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-purple-950/60 text-purple-300 border border-purple-500/40 font-semibold">🎲 {total_lec_mcqs}Q Exam</button>
+                <button onclick="switchToExams()" id="m-nav-btn-exams" class="m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 font-semibold">📝 Solved Finals</button>
             </div>
         </div>
     </header>
 
     <!-- Hero / Course Banner -->
-    <div class="relative bg-gradient-to-b from-[#090f1f] via-[#070c1a] to-[#050811] border-b border-slate-800/80 py-7 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <div class="relative bg-gradient-to-b from-[#090f1f] via-[#070c1a] to-[#050811] border-b border-slate-800/80 py-6 px-4 sm:px-6 lg:px-8 overflow-hidden">
         <div class="absolute -right-20 -top-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/70 border border-cyan-500/40 text-cyan-300 text-xs font-mono mb-2.5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/70 border border-cyan-500/40 text-cyan-300 text-xs font-mono mb-2">
                         <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                        <span>🎓 Ain Shams University · Faculty of Computers & Information Sciences</span>
+                        <span>🎓 Ain Shams University · FCIS · INF423 Cyber Security</span>
                     </div>
                     <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white mb-2">
-                        Cybersecurity <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400">Mastery & Exam Coach</span>
+                        Cybersecurity <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400">Complete 10-Lecture Coach</span>
                     </h1>
-                    <p class="text-slate-400 text-xs sm:text-sm max-w-3xl leading-relaxed">
-                        Complete curriculum guides, high-speed flashcards, 100 rigorous MCQs, and <strong class="text-emerald-400">official solved past papers</strong> based strictly on Dr. Alshaimaa Abo-alian & Prof. Walaa Khaled's exams.
+                    <p class="ar-block text-slate-300 text-xs sm:text-sm max-w-3xl">
+                        شرح مبسط بالعربي لكل المفاهيم مع الحفاظ على المصطلحات الإنجليزية (<span class="en-inline text-cyan-300">English Terminology</span>) كما هي، + طرق حفظ سريعة وخطوات عملية في كل محاضرة + حل كامل ومبسط لامتحاني <span class="en-inline text-emerald-300 font-bold">Final 2025 &amp; Final 2023</span> وتحديد أهم نقاط الامتحان في كل محاضرة.
                     </p>
                 </div>
 
                 <!-- Quick Exam Metrics Cards -->
                 <div class="grid grid-cols-4 gap-2 text-center shrink-0">
                     <div class="p-2.5 sm:p-3 bg-slate-900/80 border border-slate-800 rounded-xl hover:border-cyan-500/40 transition-colors">
-                        <div class="text-lg sm:text-xl font-bold font-mono text-cyan-400">5</div>
+                        <div class="text-lg sm:text-xl font-bold font-mono text-cyan-400">{len(LECTURES)}</div>
                         <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Lectures</div>
                     </div>
                     <div class="p-2.5 sm:p-3 bg-slate-900/80 border border-slate-800 rounded-xl hover:border-emerald-500/40 transition-colors">
-                        <div class="text-lg sm:text-xl font-bold font-mono text-emerald-400">110</div>
+                        <div class="text-lg sm:text-xl font-bold font-mono text-emerald-400">{total_mcqs}</div>
                         <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Total MCQs</div>
                     </div>
                     <div class="p-2.5 sm:p-3 bg-slate-900/80 border border-slate-800 rounded-xl hover:border-purple-500/40 transition-colors">
@@ -293,7 +314,7 @@ def generate_html():
                         <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Best Streak</div>
                     </div>
                     <div class="p-2.5 sm:p-3 bg-slate-900/80 border border-slate-800 rounded-xl hover:border-amber-500/40 transition-colors">
-                        <div class="text-lg sm:text-xl font-bold font-mono text-amber-400" id="heroMasteredCount">0/42</div>
+                        <div class="text-lg sm:text-xl font-bold font-mono text-amber-400" id="heroMasteredCount">0/{total_cards}</div>
                         <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Mastered</div>
                     </div>
                 </div>
@@ -302,21 +323,21 @@ def generate_html():
     </div>
 
     <!-- Main Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 pb-24">
 
         <!-- ========================================== -->
-        <!-- VIEW 1: INDIVIDUAL LECTURE MODE (L1 - L5)  -->
+        <!-- VIEW 1: INDIVIDUAL LECTURE MODE (L1 - L10) -->
         <!-- ========================================== -->
         <div id="view-lecture" class="space-y-6">
-            
+
             <!-- Current Lecture Header Card -->
             <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900/90 to-[#0d162d] border border-slate-800 glow-border-cyan relative overflow-hidden">
                 <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-cyan-500/10 to-transparent pointer-events-none"></div>
-                
+
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
                     <div>
                         <span id="currentLecBadge" class="inline-block px-3 py-1 rounded-md bg-cyan-950/80 border border-cyan-500/50 text-cyan-300 font-mono text-xs font-semibold mb-2">
-                            L1: Foundations & Core Concepts
+                            L1: Foundations
                         </span>
                         <h2 id="currentLecTitle" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                             Lecture 1: Introduction to Cybersecurity
@@ -329,10 +350,10 @@ def generate_html():
                     <!-- Lecture Content Switcher Tabs (Summary / Memory / Quiz) -->
                     <div class="flex items-center gap-1.5 p-1.5 bg-slate-950/80 border border-slate-800 rounded-xl shrink-0 self-start md:self-auto">
                         <button onclick="switchTab('summary')" id="tab-btn-summary" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 bg-cyan-500 text-slate-950 shadow-md">
-                            📖 Summary
+                            📖 الشرح والملخص
                         </button>
                         <button onclick="switchTab('memory')" id="tab-btn-memory" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800">
-                            🧠 Memory Aids
+                            🧠 طرق الحفظ
                         </button>
                         <button onclick="switchTab('mcq')" id="tab-btn-mcq" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-1.5">
                             <span>🎯 Quiz</span>
@@ -342,11 +363,9 @@ def generate_html():
                 </div>
             </div>
 
-            <!-- TAB 1: SIMPLIFIED SUMMARY -->
+            <!-- TAB 1: SIMPLIFIED ARABIC+ENGLISH SUMMARY & EXAM HOTSPOTS -->
             <section id="panel-summary" class="tab-panel">
-                <div id="summaryContainer">
-                    <!-- Dynamically injected summary HTML -->
-                </div>
+                <div id="summaryContainer"></div>
             </section>
 
             <!-- TAB 2: MEMORY & MEMORIZATION AIDS -->
@@ -362,9 +381,9 @@ def generate_html():
                                 0 Mastered
                             </span>
                         </div>
-                        <p class="text-xs text-slate-400 mt-0.5">Click any card to flip. Click the ⭐ star to mark concepts as mastered.</p>
+                        <p class="ar-block text-xs text-slate-400 mt-0.5">اضغط على أي كارت علشان تقلبه وتفتكر المفهوم، واضغط ⭐ عشان تعلمه كـ <span class="en-inline text-amber-300">Mastered</span>.</p>
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 shrink-0">
                         <button onclick="flipAllCards()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-cyan-300 border border-slate-700 transition-colors">
                             🔄 Flip All
                         </button>
@@ -375,26 +394,26 @@ def generate_html():
                 </div>
 
                 <!-- Flashcards Grid -->
-                <div id="flashcardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <!-- Injected via JavaScript -->
-                </div>
+                <div id="flashcardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                <!-- Memorization Hacks, Mnemonics & Active Recall Drills -->
+                <div id="memoryDrillsContainer"></div>
             </section>
 
-            <!-- TAB 3: MULTIPLE CHOICE QUESTIONS (MCQ QUIZ WITH INSTANT FEEDBACK) -->
+            <!-- TAB 3: MULTIPLE CHOICE QUESTIONS (ENGLISH MCQS WITH ARABIC+ENGLISH EXPLANATIONS) -->
             <section id="panel-mcq" class="tab-panel hidden space-y-6">
-                <!-- Lecture Quiz Header & Stats HUD -->
                 <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
                         <div class="flex items-center gap-3">
                             <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                                <span class="text-cyan-400">20 High-Yield MCQs</span>
+                                <span class="text-cyan-400">20 High-Yield English MCQs</span>
                             </h3>
                             <span id="lecQuizLiveScore" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">
                                 0 / 20 Correct (0%)
                             </span>
                         </div>
                         <p class="text-xs text-slate-400 mt-1">
-                            <span class="text-emerald-400 font-semibold">⚡ Instant Feedback Enabled:</span> Select any answer and it immediately reveals correctness with detailed justification.
+                            <span class="text-emerald-400 font-semibold">⚡ Instant Feedback:</span> Questions &amp; options in English (exam format) with concise Arabic+English explanations.
                         </p>
                     </div>
                     <div class="flex items-center gap-2">
@@ -417,43 +436,36 @@ def generate_html():
                             <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-700 inline-block"></span> Unanswered</span>
                         </div>
                     </div>
-                    <div id="lecQuestionNavGrid" class="flex flex-wrap gap-1.5">
-                        <!-- Numbered pills 1..20 injected via JS -->
-                    </div>
+                    <div id="lecQuestionNavGrid" class="flex flex-wrap gap-1.5"></div>
                 </div>
 
                 <!-- Questions Container -->
-                <div id="questionsContainer" class="space-y-4">
-                    <!-- 20 Question Cards Injected via JS -->
-                </div>
+                <div id="questionsContainer" class="space-y-4"></div>
             </section>
         </div>
 
         <!-- ============================================================== -->
-        <!-- VIEW 2: GLOBAL 100-QUESTION SHUFFLED EXAM SIMULATOR (ALL LECS) -->
+        <!-- VIEW 2: GLOBAL 200-QUESTION SHUFFLED EXAM SIMULATOR (ALL LECS) -->
         <!-- ============================================================== -->
         <div id="view-simulator" class="hidden space-y-6">
-
-            <!-- Simulator Header Card -->
             <div class="p-6 rounded-2xl bg-gradient-to-r from-purple-950/60 via-slate-900 to-indigo-950/50 border border-purple-500/40 glow-purple relative overflow-hidden">
                 <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-purple-500/10 to-transparent pointer-events-none"></div>
 
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
                     <div>
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-purple-950/90 border border-purple-500/50 text-purple-300 font-mono text-xs font-semibold mb-2">
-                            <span>🎲 All 5 Lectures Aggregated</span>
+                            <span>🎲 All {len(LECTURES)} Lectures Aggregated</span>
                             <span>•</span>
                             <span id="simulatorSeedBadge">Randomized Exam Order</span>
                         </div>
                         <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
-                            <span>All-Lectures Grand Exam Simulator</span>
+                            <span>All-Lectures Grand Exam Simulator ({total_lec_mcqs} Qs)</span>
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-300 font-mono mt-1 max-w-2xl">
-                            100 high-yield questions sampled randomly across Lectures 1 through 5. Every question provides instant visual feedback, lecture citations, and full justifications.
+                            {total_lec_mcqs} high-yield English MCQs across Lectures 1 through 10 with instant feedback, lecture source badges, and concise Arabic+English justifications.
                         </p>
                     </div>
 
-                    <!-- Simulator Main Controls -->
                     <div class="flex items-center gap-2.5 shrink-0 self-start lg:self-auto">
                         <button onclick="reshuffleSimulatorQuestions()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs font-mono shadow-lg shadow-purple-600/25 transition-all flex items-center gap-2">
                             <span>🔀 Reshuffle Order</span>
@@ -467,13 +479,12 @@ def generate_html():
 
             <!-- Simulator Filter & Stats Toolbar -->
             <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <!-- Status Filter Chips -->
                 <div class="flex flex-wrap items-center gap-1.5" id="simFilterChips">
                     <button onclick="setSimFilter('all')" id="sim-flt-all" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-cyan-500 text-slate-950 font-bold">
-                        All (<span id="simCountAll">100</span>)
+                        All (<span id="simCountAll">{total_lec_mcqs}</span>)
                     </button>
                     <button onclick="setSimFilter('unanswered')" id="sim-flt-unanswered" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all text-slate-400 hover:bg-slate-800 border border-slate-800">
-                        Unanswered (<span id="simCountUnanswered">100</span>)
+                        Unanswered (<span id="simCountUnanswered">{total_lec_mcqs}</span>)
                     </button>
                     <button onclick="setSimFilter('incorrect')" id="sim-flt-incorrect" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all text-rose-400 hover:bg-slate-800 border border-slate-800">
                         Missed / Review (<span id="simCountIncorrect">0</span>)
@@ -483,113 +494,90 @@ def generate_html():
                     </button>
                 </div>
 
-                <!-- Lecture Filter Dropdown -->
                 <div class="flex items-center gap-2">
                     <span class="text-xs font-mono text-slate-400">Source:</span>
                     <select id="simLecFilterSelect" onchange="setSimLectureFilter(this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-cyan-500">
-                        <option value="all">All Lectures (1 - 5)</option>
-                        <option value="1">Lecture 1: Intro</option>
-                        <option value="2">Lecture 2: Threats</option>
-                        <option value="3">Lecture 3: Crypto</option>
-                        <option value="4">Lecture 4: Auth</option>
-                        <option value="5">Lecture 5: Access</option>
+                        <option value="all">All Lectures (1 - 10)</option>
+{sim_lecture_options}
                     </select>
                 </div>
             </div>
 
-            <!-- Simulator 100-Question Jump Matrix (Collapsible) -->
+            <!-- Simulator Jump Matrix -->
             <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800">
                 <div class="flex items-center justify-between mb-3">
                     <div class="flex items-center gap-2">
-                        <span class="text-xs font-mono text-slate-300 font-semibold uppercase tracking-wider">Exam Matrix (100 Questions):</span>
+                        <span class="text-xs font-mono text-slate-300 font-semibold uppercase tracking-wider">Exam Matrix ({total_lec_mcqs} Questions):</span>
                         <span id="simMatrixProgress" class="text-xs font-mono text-cyan-400">0 answered</span>
                     </div>
                     <button onclick="toggleMatrixExpand()" id="matrixToggleBtn" class="text-xs font-mono text-slate-400 hover:text-cyan-300">
                         ▲ Collapse Matrix
                     </button>
                 </div>
-                <div id="simMatrixContainer" class="flex flex-wrap gap-1 max-h-48 overflow-y-auto pr-1">
-                    <!-- 100 mini pills injected via JS -->
-                </div>
+                <div id="simMatrixContainer" class="flex flex-wrap gap-1 max-h-56 overflow-y-auto pr-1"></div>
             </div>
 
-            <!-- Shuffled Questions List -->
-            <div id="simQuestionsContainer" class="space-y-4">
-                <!-- 100 Shuffled Question Cards Injected via JS -->
-            </div>
+            <div id="simQuestionsContainer" class="space-y-4"></div>
         </div>
 
         <!-- ============================================================== -->
-        <!-- VIEW 3: OFFICIAL PREVIOUS EXAMS & PAST PAPERS SOLVED HUB       -->
+        <!-- VIEW 3: OFFICIAL FINAL EXAMS SOLVED HUB (2025 & 2023 + BLP)    -->
         <!-- ============================================================== -->
         <div id="view-exams" class="hidden space-y-6">
-
-            <!-- Exam Header Card -->
             <div class="p-6 sm:p-7 rounded-2xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-cyan-950/60 border border-emerald-500/40 glow-emerald relative overflow-hidden">
                 <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-emerald-500/10 to-transparent pointer-events-none"></div>
 
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
                     <div>
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-950/90 border border-emerald-500/50 text-emerald-300 font-mono text-xs font-semibold mb-2.5">
-                            <span>🎓 Ain Shams University · Faculty of Computers & Information Sciences</span>
-                            <span>•</span>
-                            <span>Official Exam Archives</span>
+                            <span>🎓 Ain Shams University · FCIS · Official Final Exams</span>
                         </div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
-                            <span>Previous Exams & Past Papers — Step-by-Step Solutions</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                            Solved Final Exams (11/01/2025 &amp; 23/01/2023)
                         </h2>
-                        <p class="text-xs sm:text-sm text-slate-300 font-mono mt-1 max-w-3xl leading-relaxed">
-                            Complete step-by-step solutions for official university exam papers: storage calculations (62⁸ SHA-256), Rainbow tables, database DAC & SQL DCL, Bell-LaPadula multi-level tables, and 10 high-yield MCQs.
+                        <p class="ar-block text-xs sm:text-sm text-slate-300 mt-1.5 max-w-3xl">
+                            حلول نموذجية مختصرة ومباشرة لكل سؤال في امتحاني الفاينال (<span class="en-inline text-cyan-300">Final 2025</span> و <span class="en-inline text-amber-300">Final 2023</span>) مع شرح واضح بالعربي للمفاهيم والخطوات الرياضية و<span class="en-inline text-emerald-300">SQL DCL</span>، بالإضافة لمسألة <span class="en-inline text-purple-300">Bell-LaPadula</span>.
                         </p>
-                        <div class="flex flex-wrap items-center gap-3 mt-3 text-xs font-mono text-slate-400">
-                            <span>Examiners: <strong class="text-slate-200">Prof. Walaa Khaled & Dr. Alshaimaa Abo-alian</strong></span>
-                            <span>•</span>
-                            <span>Course: <strong class="text-slate-200">INF423 Cyber Security</strong></span>
-                        </div>
                     </div>
 
-                    <!-- Quick Highlights Badge Grid -->
                     <div class="grid grid-cols-3 gap-2.5 text-center shrink-0">
                         <div class="p-3 bg-slate-900/90 border border-slate-800 rounded-xl">
-                            <div class="text-xl font-bold font-mono text-emerald-400">3</div>
-                            <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Written Tasks</div>
+                            <div class="text-xl font-bold font-mono text-emerald-400">2</div>
+                            <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Full Finals</div>
                         </div>
                         <div class="p-3 bg-slate-900/90 border border-slate-800 rounded-xl">
-                            <div class="text-xl font-bold font-mono text-cyan-400">10</div>
-                            <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Official MCQs</div>
+                            <div class="text-xl font-bold font-mono text-cyan-400">20</div>
+                            <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">T/F + MCQs</div>
                         </div>
                         <div class="p-3 bg-slate-900/90 border border-slate-800 rounded-xl">
-                            <div class="text-xl font-bold font-mono text-amber-400">100%</div>
-                            <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Step-by-Step</div>
+                            <div class="text-xl font-bold font-mono text-amber-400">7</div>
+                            <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Written Qs</div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Quick Jump Anchor Pills -->
-            <div class="sticky top-16 z-30 bg-[#050811]/95 backdrop-blur-md p-2.5 rounded-xl border border-slate-800 flex flex-wrap items-center gap-2">
+            <div class="sticky top-24 z-30 bg-[#050811]/95 backdrop-blur-md p-2.5 rounded-xl border border-slate-800 flex flex-wrap items-center gap-2">
                 <span class="text-xs font-mono text-slate-400 px-2 font-semibold">Jump to:</span>
-                <a href="#exam-sec-math" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-800 hover:border-cyan-500/40">
-                    🧮 1. Password Storage (62⁸ SHA-256)
-                </a>
-                <a href="#exam-sec-db-dac" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors bg-slate-900 hover:bg-slate-800 text-purple-300 border border-slate-800 hover:border-purple-500/40">
-                    🛡️ 2. Database DAC & SQL DCL
-                </a>
-                <a href="#exam-sec-blp" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-slate-800 hover:border-emerald-500/40">
-                    🏛️ 3. University BLP Matrix (MAC)
-                </a>
-                <a href="#exam-sec-mcqs" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-800 hover:border-amber-500/40">
-                    🎯 4. 10 Official Exam MCQs
-                </a>
+                <a href="#exam2025-q1" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-800">2025 Q1: 10 T/F</a>
+                <a href="#exam2025-q2" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-800">2025 Q2: Auth Protocol</a>
+                <a href="#exam2025-q3" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-800">2025 Q3: 62⁸ Rainbow</a>
+                <a href="#exam2025-q4" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-800">2025 Q4: DB Matrix &amp; SQL</a>
+                <a href="#exam2023-q1" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-800">2023 Q1: 10 MCQs</a>
+                <a href="#exam2023-q2" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-800">2023 Q2: RSA Math</a>
+                <a href="#exam2023-q3" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-800">2023 Q3: Diffie-Hellman</a>
+                <a href="#exam2023-q4" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-800">2023 Q4: Schema SQL DCL</a>
+                <a href="#exam2023-q5" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-800">2023 Q5: Auth Protocol</a>
+                <a href="#exam-sec-blp" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-slate-800">Bonus: BLP Matrix</a>
             </div>
 
-            <!-- All 4 Sections Rendered from data_previous_exams -->
             {exams_sections_html}
         </div>
 
     </main>
 
-    <!-- FLOATING REAL-TIME HUD (Appears when taking quizzes) -->
+    <!-- FLOATING REAL-TIME HUD -->
     <div id="floatingHUD" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-slate-950/95 backdrop-blur-md border border-slate-800 rounded-2xl px-5 py-3 shadow-2xl shadow-black/80 flex items-center gap-4 sm:gap-6 max-w-[95vw]">
         <div class="flex items-center gap-2 font-mono text-xs">
             <span class="text-slate-400">Solved:</span>
@@ -618,10 +606,10 @@ def generate_html():
             <div class="flex items-center gap-2">
                 <span class="font-mono text-cyan-400 font-bold">CyberTutor Portal</span>
                 <span>•</span>
-                <span>Faculty of Computers & Information Sciences, Ain Shams University</span>
+                <span>Faculty of Computers &amp; Information Sciences, Ain Shams University</span>
             </div>
             <div>
-                Lectures strictly from <strong class="text-slate-300">Dr. Alshaimaa Abo-alian & Prof. Walaa Khaled</strong>
+                INF423 Cyber Security · <strong class="text-slate-300">Dr. Alshaimaa Abo-alian &amp; Prof. Walaa Khaled</strong>
             </div>
         </div>
     </footer>
@@ -630,35 +618,32 @@ def generate_html():
     <script>
         const LECTURES_DATA = {lectures_json};
         const EXAM_MCQS = {exam_mcqs_json};
-        
-        // Application State
-        let currentMode = 'lecture'; // 'lecture', 'simulator', or 'exams'
+        const EXAM_TF_2025 = {exam_tf_json};
+        const TOTAL_LEC_MCQS = LECTURES_DATA.reduce((sum, l) => sum + l.mcqs.length, 0);
+        const TOTAL_FLASHCARDS = LECTURES_DATA.reduce((sum, l) => sum + l.memory_aids.length, 0);
+
+        let currentMode = 'lecture';
         let currentLecIndex = 0;
-        let currentTab = 'summary'; // 'summary', 'memory', 'mcq'
-        
-        // Storage keys
-        const STORAGE_KEY_ANSWERS = 'cybertutor_v2_answers';
-        const STORAGE_KEY_MASTERED = 'cybertutor_v2_mastered';
-        const STORAGE_KEY_EXAM_MCQ = 'cybertutor_v2_exam_mcq';
-        
-        // userAnswers: {{ "globalKey": {{ ans: "A", isCorrect: true }} }}
+        let currentTab = 'summary';
+
+        const STORAGE_KEY_ANSWERS = 'cybertutor_v3_answers';
+        const STORAGE_KEY_MASTERED = 'cybertutor_v3_mastered';
+        const STORAGE_KEY_EXAM_MCQ = 'cybertutor_v3_exam_mcq';
+        const STORAGE_KEY_EXAM_TF = 'cybertutor_v3_exam_tf';
+
         let userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY_ANSWERS) || '{{}}');
-        // masteredCards: {{ "cardKey": true }}
         let masteredCards = JSON.parse(localStorage.getItem(STORAGE_KEY_MASTERED) || '{{}}');
-        // examMCQAnswers: {{ "idx": {{ ans: "A", isCorrect: true }} }}
         let examMCQAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY_EXAM_MCQ) || '{{}}');
-        
-        // Streak counter
+        let examTFAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY_EXAM_TF) || '{{}}');
+
         let currentStreak = 0;
         let bestStreak = 0;
 
-        // Simulator State
         let simulatorQuestions = [];
-        let simCurrentFilter = 'all'; // 'all', 'unanswered', 'incorrect', 'correct'
-        let simCurrentLecFilter = 'all'; // 'all', '1'..'5'
+        let simCurrentFilter = 'all';
+        let simCurrentLecFilter = 'all';
         let matrixExpanded = true;
 
-        // Initialize Simulator Questions Array
         function initSimulatorData() {{
             simulatorQuestions = [];
             LECTURES_DATA.forEach((lec, lIdx) => {{
@@ -676,7 +661,6 @@ def generate_html():
             }});
         }}
 
-        // Fisher-Yates Shuffle
         function shuffleArray(arr) {{
             const shuffled = [...arr];
             for (let i = shuffled.length - 1; i > 0; i--) {{
@@ -686,53 +670,39 @@ def generate_html():
             return shuffled;
         }}
 
-        // ==========================================
-        // NAVIGATION & VIEW SWITCHING
-        // ==========================================
-
         function switchLecture(index) {{
             currentMode = 'lecture';
             currentLecIndex = index;
             const lec = LECTURES_DATA[index];
 
-            // Show Lecture view, hide simulator and exams
             document.getElementById('view-lecture').classList.remove('hidden');
             document.getElementById('view-simulator').classList.add('hidden');
             document.getElementById('view-exams').classList.add('hidden');
 
-            // Update Header Title & Meta
             document.getElementById('currentLecBadge').innerText = lec.badge;
             document.getElementById('currentLecTitle').innerText = `Lecture ${{lec.number}}: ${{lec.title}}`;
             document.getElementById('currentLecMeta').innerText = `Instructor: ${{lec.instructor}} · ${{lec.faculty}}`;
+            document.getElementById('tabQuizPill').innerText = `${{lec.mcqs.length}} Qs`;
 
-            // Update Nav styling
             updateNavPills();
-
-            // Render sub-sections
             renderSummary();
             renderFlashcards();
             renderLectureMCQs();
             updateAllStats();
-
-            // Scroll top smoothly
             window.scrollTo({{ top: 0, behavior: 'smooth' }});
         }}
 
         function switchToSimulator() {{
             currentMode = 'simulator';
-            
-            // Show Simulator view, hide others
             document.getElementById('view-lecture').classList.add('hidden');
             document.getElementById('view-simulator').classList.remove('hidden');
             document.getElementById('view-exams').classList.add('hidden');
 
             updateNavPills();
-
             if (simulatorQuestions.length === 0) {{
                 initSimulatorData();
                 simulatorQuestions = shuffleArray(simulatorQuestions);
             }}
-
             renderSimulatorView();
             updateAllStats();
             window.scrollTo({{ top: 0, behavior: 'smooth' }});
@@ -740,51 +710,47 @@ def generate_html():
 
         function switchToExams() {{
             currentMode = 'exams';
-
-            // Show Exams view, hide others
             document.getElementById('view-lecture').classList.add('hidden');
             document.getElementById('view-simulator').classList.add('hidden');
             document.getElementById('view-exams').classList.remove('hidden');
 
             updateNavPills();
+            renderExamTF();
             renderExamMCQs();
             updateAllStats();
             window.scrollTo({{ top: 0, behavior: 'smooth' }});
         }}
 
         function updateNavPills() {{
-            // Desktop lecture nav buttons
-            for (let i = 0; i < 5; i++) {{
+            for (let i = 0; i < LECTURES_DATA.length; i++) {{
                 const btn = document.getElementById(`nav-btn-${{i}}`);
                 const mBtn = document.getElementById(`m-nav-btn-${{i}}`);
                 if (currentMode === 'lecture' && i === currentLecIndex) {{
-                    btn.className = "lec-nav-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all duration-200 bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm";
+                    if (btn) btn.className = "lec-nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-semibold transition-all duration-200 bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm";
                     if (mBtn) mBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/40";
                 }} else {{
-                    btn.className = "lec-nav-btn px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent";
+                    if (btn) btn.className = "lec-nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent";
                     if (mBtn) mBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono text-slate-400 hover:bg-slate-800";
                 }}
             }}
 
-            // Simulator button
             const simBtn = document.getElementById('nav-btn-sim');
             const mSimBtn = document.getElementById('m-nav-btn-sim');
             if (currentMode === 'simulator') {{
-                simBtn.className = "lec-nav-btn relative px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all duration-200 text-white bg-purple-600 border border-purple-400 shadow-md shadow-purple-500/30 flex items-center gap-1.5 ml-1";
+                simBtn.className = "lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all duration-200 text-white bg-purple-600 border border-purple-400 shadow-md shadow-purple-500/30 flex items-center gap-1.5";
                 if (mSimBtn) mSimBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-purple-600 text-white border border-purple-400 font-bold";
             }} else {{
-                simBtn.className = "lec-nav-btn relative px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-purple-300 hover:text-white bg-purple-950/40 hover:bg-purple-900/60 border border-purple-500/40 flex items-center gap-1.5 ml-1";
+                simBtn.className = "lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-purple-300 hover:text-white bg-purple-950/40 hover:bg-purple-900/60 border border-purple-500/40 flex items-center gap-1.5";
                 if (mSimBtn) mSimBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-purple-950/60 text-purple-300 border border-purple-500/40 font-semibold";
             }}
 
-            // Previous Exams button
             const examsBtn = document.getElementById('nav-btn-exams');
             const mExamsBtn = document.getElementById('m-nav-btn-exams');
             if (currentMode === 'exams') {{
-                examsBtn.className = "lec-nav-btn relative px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all duration-200 text-white bg-emerald-600 border border-emerald-400 shadow-md shadow-emerald-500/30 flex items-center gap-1.5 ml-1";
+                examsBtn.className = "lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all duration-200 text-white bg-emerald-600 border border-emerald-400 shadow-md shadow-emerald-500/30 flex items-center gap-1.5";
                 if (mExamsBtn) mExamsBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-emerald-600 text-white border border-emerald-400 font-bold";
             }} else {{
-                examsBtn.className = "lec-nav-btn relative px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-emerald-300 hover:text-white bg-emerald-950/40 hover:bg-emerald-900/60 border border-emerald-500/40 flex items-center gap-1.5 ml-1";
+                examsBtn.className = "lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-emerald-300 hover:text-white bg-emerald-950/40 hover:bg-emerald-900/60 border border-emerald-500/40 flex items-center gap-1.5";
                 if (mExamsBtn) mExamsBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 font-semibold";
             }}
         }}
@@ -806,22 +772,15 @@ def generate_html():
             updateFloatingHUD();
         }}
 
-        // ==========================================
-        // SUMMARY TAB
-        // ==========================================
-
         function renderSummary() {{
             const lec = LECTURES_DATA[currentLecIndex];
             document.getElementById('summaryContainer').innerHTML = lec.summary_html;
         }}
 
-        // ==========================================
-        // FLASHCARDS & MEMORY AIDS
-        // ==========================================
-
         function renderFlashcards() {{
             const lec = LECTURES_DATA[currentLecIndex];
             const container = document.getElementById('flashcardsGrid');
+            const drillsContainer = document.getElementById('memoryDrillsContainer');
             container.innerHTML = '';
 
             let masteredCount = 0;
@@ -832,7 +791,7 @@ def generate_html():
                 if (isMastered) masteredCount++;
 
                 const card = document.createElement('div');
-                card.className = "perspective-1000 h-56 cursor-pointer select-none group relative";
+                card.className = "perspective-1000 h-60 cursor-pointer select-none group relative";
                 card.id = `flashcard-${{cardKey}}`;
 
                 card.innerHTML = `
@@ -841,7 +800,7 @@ def generate_html():
                         <div class="absolute inset-0 w-full h-full bg-slate-900/90 rounded-xl p-5 flex flex-col justify-between backface-hidden border border-slate-800" onclick="toggleCardFlip(this.parentElement)">
                             <div>
                                 <div class="flex items-center justify-between mb-2">
-                                    <span class="text-[10px] font-mono text-cyan-400 uppercase tracking-widest">Rule #${{idx + 1}}</span>
+                                    <span class="text-[10px] font-mono text-cyan-400 uppercase tracking-widest">Card #${{idx + 1}}</span>
                                     <button onclick="event.stopPropagation(); toggleMasterCard('${{cardKey}}')" class="text-xs p-1 rounded hover:bg-slate-800 transition-colors" title="${{isMastered ? 'Unmark Mastered' : 'Mark as Mastered'}}">
                                         <span class="${{isMastered ? 'text-amber-400' : 'text-slate-600 hover:text-amber-300'}}">★</span>
                                     </button>
@@ -854,22 +813,26 @@ def generate_html():
                             </div>
                         </div>
                         <!-- Back -->
-                        <div class="absolute inset-0 w-full h-full bg-[#091224] rounded-xl p-5 flex flex-col justify-between rotate-y-180 backface-hidden border border-cyan-500/40 glow-border-cyan" onclick="toggleCardFlip(this.parentElement)">
+                        <div class="absolute inset-0 w-full h-full bg-[#091224] rounded-xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden border border-cyan-500/40 glow-border-cyan overflow-y-auto" onclick="toggleCardFlip(this.parentElement)">
                             <div>
                                 <div class="flex items-center justify-between mb-1.5">
-                                    <span class="text-[10px] font-mono text-emerald-400 uppercase tracking-widest font-semibold">Key Takeaway</span>
+                                    <span class="text-[10px] font-mono text-emerald-400 uppercase tracking-widest font-semibold">حفظ سريع</span>
                                     <button onclick="event.stopPropagation(); toggleMasterCard('${{cardKey}}')" class="text-xs p-1 rounded hover:bg-slate-800 transition-colors">
                                         <span class="${{isMastered ? 'text-amber-400' : 'text-slate-600 hover:text-amber-300'}}">★</span>
                                     </button>
                                 </div>
-                                <p class="text-xs text-slate-200 leading-relaxed font-sans">${{aid.content}}</p>
+                                <p class="ar-block text-xs text-slate-200 leading-relaxed">${{aid.content}}</p>
                             </div>
-                            <div class="text-[10px] text-slate-500 font-mono text-right">Click to flip back ↻</div>
+                            <div class="text-[10px] text-slate-500 font-mono text-right mt-2">Click to flip back ↻</div>
                         </div>
                     </div>
                 `;
                 container.appendChild(card);
             }});
+
+            if (drillsContainer) {{
+                drillsContainer.innerHTML = lec.memory_drills_html || '';
+            }}
 
             document.getElementById('flashcardMasteryPill').innerText = `${{masteredCount}} / ${{lec.memory_aids.length}} Mastered`;
             updateTotalMasteredHero();
@@ -880,34 +843,25 @@ def generate_html():
         }}
 
         function flipAllCards() {{
-            const cards = document.querySelectorAll('#flashcardsGrid .card-inner');
-            cards.forEach(c => c.classList.toggle('flipped'));
+            document.querySelectorAll('#flashcardsGrid .card-inner').forEach(c => c.classList.toggle('flipped'));
         }}
 
         function resetAllCards() {{
-            const cards = document.querySelectorAll('#flashcardsGrid .card-inner');
-            cards.forEach(c => c.classList.remove('flipped'));
+            document.querySelectorAll('#flashcardsGrid .card-inner').forEach(c => c.classList.remove('flipped'));
         }}
 
         function toggleMasterCard(cardKey) {{
-            if (masteredCards[cardKey]) {{
-                delete masteredCards[cardKey];
-            }} else {{
-                masteredCards[cardKey] = true;
-            }}
+            if (masteredCards[cardKey]) delete masteredCards[cardKey];
+            else masteredCards[cardKey] = true;
             localStorage.setItem(STORAGE_KEY_MASTERED, JSON.stringify(masteredCards));
             renderFlashcards();
         }}
 
         function updateTotalMasteredHero() {{
-            let count = Object.keys(masteredCards).length;
+            const count = Object.keys(masteredCards).length;
             const el = document.getElementById('heroMasteredCount');
-            if (el) el.innerText = `${{count}}/42`;
+            if (el) el.innerText = `${{count}}/${{TOTAL_FLASHCARDS}}`;
         }}
-
-        // ==========================================
-        // INSTANT FEEDBACK MCQ ENGINE (CORE FEATURE)
-        // ==========================================
 
         function renderLectureMCQs() {{
             const lec = LECTURES_DATA[currentLecIndex];
@@ -976,7 +930,7 @@ def generate_html():
                 }}
 
                 optionsHtml += `
-                    <div onclick="handleInstantAnswer('${{globalKey}}', '${{letter}}', '${{cardPrefix}}')" 
+                    <div onclick="handleInstantAnswer('${{globalKey}}', '${{letter}}', '${{cardPrefix}}')"
                          class="option-card p-3 rounded-xl border ${{cardStyle}} ${{cursorStyle}} flex items-center gap-3 text-xs sm:text-sm select-none">
                         ${{badgeHtml}}
                         <span class="flex-1">${{optText}}</span>
@@ -1000,7 +954,7 @@ def generate_html():
                                 Try Again
                             </button>
                         </div>
-                        <p class="text-slate-200 leading-relaxed font-sans">${{mcq.explanation}}</p>
+                        <p class="ar-block text-slate-200 leading-relaxed">${{mcq.explanation}}</p>
                     </div>
                 `;
             }}
@@ -1030,14 +984,9 @@ def generate_html():
             const lecIdx = parseInt(parts[0]);
             const qIdx = parseInt(parts[1]);
             const mcq = LECTURES_DATA[lecIdx].mcqs[qIdx];
-
             const isCorrect = selectedLetter === mcq.ans;
 
-            userAnswers[globalKey] = {{
-                ans: selectedLetter,
-                isCorrect: isCorrect,
-                time: Date.now()
-            }};
+            userAnswers[globalKey] = {{ ans: selectedLetter, isCorrect: isCorrect, time: Date.now() }};
             localStorage.setItem(STORAGE_KEY_ANSWERS, JSON.stringify(userAnswers));
 
             if (isCorrect) {{
@@ -1064,15 +1013,11 @@ def generate_html():
 
             if (currentMode === 'lecture') {{
                 const pill = document.getElementById(`lec-nav-pill-${{qIdx}}`);
-                if (pill) {{
-                    pill.className = `w-8 h-8 rounded-lg text-xs font-mono flex items-center justify-center transition-all ${{isCorrect ? 'bg-emerald-600 text-white font-bold' : 'bg-rose-600 text-white font-bold'}}`;
-                }}
+                if (pill) pill.className = `w-8 h-8 rounded-lg text-xs font-mono flex items-center justify-center transition-all ${{isCorrect ? 'bg-emerald-600 text-white font-bold' : 'bg-rose-600 text-white font-bold'}}`;
                 updateLectureQuizScoreBadge();
             }} else if (currentMode === 'simulator') {{
                 const simPill = document.getElementById(`sim-matrix-pill-${{globalKey}}`);
-                if (simPill) {{
-                    simPill.className = `w-7 h-7 rounded text-[10px] font-mono flex items-center justify-center transition-all ${{isCorrect ? 'bg-emerald-600 text-white font-bold' : 'bg-rose-600 text-white font-bold'}}`;
-                }}
+                if (simPill) simPill.className = `w-7 h-7 rounded text-[10px] font-mono flex items-center justify-center transition-all ${{isCorrect ? 'bg-emerald-600 text-white font-bold' : 'bg-rose-600 text-white font-bold'}}`;
                 updateSimulatorStats();
             }}
 
@@ -1118,9 +1063,7 @@ def generate_html():
         function resetCurrentLectureQuiz() {{
             if (!confirm(`Reset all answers for Lecture ${{LECTURES_DATA[currentLecIndex].number}}?`)) return;
             const lec = LECTURES_DATA[currentLecIndex];
-            lec.mcqs.forEach((_, qIdx) => {{
-                delete userAnswers[`${{currentLecIndex}}_${{qIdx}}`];
-            }});
+            lec.mcqs.forEach((_, qIdx) => delete userAnswers[`${{currentLecIndex}}_${{qIdx}}`]);
             localStorage.setItem(STORAGE_KEY_ANSWERS, JSON.stringify(userAnswers));
             renderLectureMCQs();
             updateAllStats();
@@ -1130,9 +1073,7 @@ def generate_html():
             const lec = LECTURES_DATA[currentLecIndex];
             lec.mcqs.forEach((mcq, qIdx) => {{
                 const k = `${{currentLecIndex}}_${{qIdx}}`;
-                if (!userAnswers[k]) {{
-                    userAnswers[k] = {{ ans: mcq.ans, isCorrect: true, time: Date.now() }};
-                }}
+                if (!userAnswers[k]) userAnswers[k] = {{ ans: mcq.ans, isCorrect: true, time: Date.now() }};
             }});
             localStorage.setItem(STORAGE_KEY_ANSWERS, JSON.stringify(userAnswers));
             renderLectureMCQs();
@@ -1141,6 +1082,7 @@ def generate_html():
 
         function updateLectureQuizScoreBadge() {{
             const lec = LECTURES_DATA[currentLecIndex];
+            const totalQ = lec.mcqs.length;
             let answered = 0;
             let correct = 0;
             lec.mcqs.forEach((_, qIdx) => {{
@@ -1150,15 +1092,13 @@ def generate_html():
                     if (ans.isCorrect) correct++;
                 }}
             }});
-            const pct = answered > 0 ? Math.round((correct / 20) * 100) : 0;
+            const pct = totalQ > 0 ? Math.round((correct / totalQ) * 100) : 0;
             const scoreEl = document.getElementById('lecQuizLiveScore');
-            if (scoreEl) {{
-                scoreEl.innerText = `${{correct}} / 20 Correct (${{pct}}%) · ${{answered}}/20 Answered`;
-            }}
+            if (scoreEl) scoreEl.innerText = `${{correct}} / ${{totalQ}} Correct (${{pct}}%) · ${{answered}}/${{totalQ}} Answered`;
         }}
 
         // ==========================================
-        // 100-QUESTION SHUFFLED SIMULATOR LOGIC
+        // 200-QUESTION SHUFFLED SIMULATOR LOGIC
         // ==========================================
 
         function renderSimulatorView() {{
@@ -1172,7 +1112,6 @@ def generate_html():
                 if (simCurrentFilter === 'unanswered' && ans) return false;
                 if (simCurrentFilter === 'correct' && (!ans || !ans.isCorrect)) return false;
                 if (simCurrentFilter === 'incorrect' && (!ans || ans.isCorrect)) return false;
-
                 if (simCurrentLecFilter !== 'all' && item.lecNumber.toString() !== simCurrentLecFilter) return false;
                 return true;
             }});
@@ -1227,7 +1166,7 @@ def generate_html():
         }}
 
         function resetSimulatorProgress() {{
-            if (!confirm("Are you sure you want to clear your answers across all 100 questions for a fresh exam?")) return;
+            if (!confirm(`Are you sure you want to clear your answers across all ${{TOTAL_LEC_MCQS}} questions?`)) return;
             userAnswers = {{}};
             currentStreak = 0;
             localStorage.setItem(STORAGE_KEY_ANSWERS, JSON.stringify(userAnswers));
@@ -1237,14 +1176,10 @@ def generate_html():
 
         function setSimFilter(filterType) {{
             simCurrentFilter = filterType;
-            const chips = ['all', 'unanswered', 'incorrect', 'correct'];
-            chips.forEach(t => {{
+            ['all', 'unanswered', 'incorrect', 'correct'].forEach(t => {{
                 const btn = document.getElementById(`sim-flt-${{t}}`);
-                if (t === filterType) {{
-                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-mono transition-all bg-cyan-500 text-slate-950 font-bold shadow-md";
-                }} else {{
-                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-mono transition-all text-slate-400 hover:bg-slate-800 border border-slate-800";
-                }}
+                if (t === filterType) btn.className = "px-3 py-1.5 rounded-lg text-xs font-mono transition-all bg-cyan-500 text-slate-950 font-bold shadow-md";
+                else btn.className = "px-3 py-1.5 rounded-lg text-xs font-mono transition-all text-slate-400 hover:bg-slate-800 border border-slate-800";
             }});
             renderSimulatorView();
         }}
@@ -1268,7 +1203,7 @@ def generate_html():
         }}
 
         function updateSimulatorStats() {{
-            let total = 100;
+            const total = simulatorQuestions.length || TOTAL_LEC_MCQS;
             let answered = 0;
             let correct = 0;
             let incorrect = 0;
@@ -1282,18 +1217,86 @@ def generate_html():
                 }}
             }});
 
-            const unanswered = total - answered;
-
             document.getElementById('simCountAll').innerText = total;
-            document.getElementById('simCountUnanswered').innerText = unanswered;
+            document.getElementById('simCountUnanswered').innerText = total - answered;
             document.getElementById('simCountIncorrect').innerText = incorrect;
             document.getElementById('simCountCorrect').innerText = correct;
-            document.getElementById('simMatrixProgress').innerText = `${{answered}}/100 Answered (${{answered > 0 ? Math.round(correct/answered*100) : 0}}% Acc)`;
+            document.getElementById('simMatrixProgress').innerText = `${{answered}}/${{total}} Answered (${{answered > 0 ? Math.round(correct/answered*100) : 0}}% Acc)`;
         }}
 
         // ==========================================
-        // SECTION 4: 10 EXAM MCQS EVALUATION LOGIC
+        // FINAL EXAMS INTERACTIVE T/F (2025) & MCQs (2023)
         // ==========================================
+
+        function renderExamTF() {{
+            const container = document.getElementById('examTF2025Container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            EXAM_TF_2025.forEach((item, idx) => {{
+                const answeredData = examTFAnswers[idx];
+                const card = document.createElement('div');
+                card.className = "p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3";
+
+                const opts = ['True', 'False'];
+                const optsHtml = opts.map(opt => {{
+                    let cls = "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 cursor-pointer";
+                    if (answeredData) {{
+                        cls = "cursor-default pointer-events-none ";
+                        if (opt === item.ans) cls += "border-emerald-500 bg-emerald-950/60 text-emerald-200 font-bold";
+                        else if (answeredData.ans === opt && !answeredData.isCorrect) cls += "border-rose-500 bg-rose-950/60 text-rose-200";
+                        else cls += "border-slate-850 bg-slate-900/30 text-slate-500 opacity-60";
+                    }}
+                    return `<button onclick="handleExamTFSelect(${{idx}}, '${{opt}}')" class="px-4 py-2 rounded-lg border text-xs font-mono transition-all ${{cls}}">${{opt}}</button>`;
+                }}).join('');
+
+                let expHtml = '';
+                if (answeredData) {{
+                    const ok = answeredData.isCorrect;
+                    expHtml = `
+                        <div class="p-3 rounded-lg ${{ok ? 'bg-emerald-950/30 border border-emerald-500/40' : 'bg-rose-950/30 border border-rose-500/40'}} text-xs space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono font-bold ${{ok ? 'text-emerald-400' : 'text-rose-400'}}">${{ok ? '✅ Correct!' : '❌ Incorrect'}} (Answer: ${{item.ans}})</span>
+                                <span class="text-[10px] font-mono text-cyan-300">${{item.lecture_ref}}</span>
+                            </div>
+                            <p class="ar-block text-slate-200">${{item.explanation}}</p>
+                        </div>
+                    `;
+                }}
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="text-xs sm:text-sm font-semibold text-slate-100">
+                            <span class="font-mono text-cyan-400 mr-2">${{item.id}}.</span>${{item.q}}
+                        </div>
+                        <span class="text-[10px] font-mono text-slate-400 shrink-0">${{item.lecture_ref}}</span>
+                    </div>
+                    <div class="flex items-center gap-2">${{optsHtml}}</div>
+                    ${{expHtml}}
+                `;
+                container.appendChild(card);
+            }});
+
+            const solved = Object.keys(examTFAnswers).length;
+            const correct = Object.values(examTFAnswers).filter(a => a.isCorrect).length;
+            const badge = document.getElementById('examTF2025ScoreBadge');
+            if (badge) badge.innerText = `${{correct}} / ${{EXAM_TF_2025.length}} Correct (${{solved}}/${{EXAM_TF_2025.length}} Solved)`;
+        }}
+
+        function handleExamTFSelect(idx, choice) {{
+            const item = EXAM_TF_2025[idx];
+            examTFAnswers[idx] = {{ ans: choice, isCorrect: choice === item.ans }};
+            localStorage.setItem(STORAGE_KEY_EXAM_TF, JSON.stringify(examTFAnswers));
+            renderExamTF();
+        }}
+
+        function revealAllExamTFSolutions() {{
+            EXAM_TF_2025.forEach((item, idx) => {{
+                examTFAnswers[idx] = {{ ans: item.ans, isCorrect: true }};
+            }});
+            localStorage.setItem(STORAGE_KEY_EXAM_TF, JSON.stringify(examTFAnswers));
+            renderExamTF();
+        }}
 
         function renderExamMCQs() {{
             const container = document.getElementById('examMCQContainer');
@@ -1329,7 +1332,7 @@ def generate_html():
                     }}
 
                     optionsHtml += `
-                        <div onclick="handleExamMCQSelect(${{idx}}, '${{letter}}')" 
+                        <div onclick="handleExamMCQSelect(${{idx}}, '${{letter}}')"
                              class="option-card p-3 rounded-xl border ${{cardStyle}} ${{cursorStyle}} flex items-center gap-3 text-xs sm:text-sm select-none">
                             ${{badgeHtml}}
                             <span class="flex-1">${{optText}}</span>
@@ -1353,7 +1356,7 @@ def generate_html():
                                     Try Again
                                 </button>
                             </div>
-                            <div class="text-slate-200 leading-relaxed font-sans mb-2">${{mcq.explanation}}</div>
+                            <div class="ar-block text-slate-200 leading-relaxed mb-2">${{mcq.explanation}}</div>
                             <div class="text-[11px] font-mono text-cyan-400 bg-cyan-950/50 p-2 rounded border border-cyan-800/40">
                                 <strong>Tested Concept:</strong> ${{mcq.concept}}
                             </div>
@@ -1365,7 +1368,7 @@ def generate_html():
                     <div class="flex items-start justify-between gap-3 mb-2">
                         <div class="flex items-center gap-2">
                             <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-xs font-bold text-amber-400">
-                                Exam Q#${{mcq.id}}
+                                2023 Q1 (${{mcq.id}})
                             </span>
                             <span class="text-[11px] font-mono text-slate-400">${{mcq.concept}}</span>
                         </div>
@@ -1386,8 +1389,7 @@ def generate_html():
 
         function handleExamMCQSelect(idx, selectedLetter) {{
             const mcq = EXAM_MCQS[idx];
-            const isCorrect = selectedLetter === mcq.ans;
-            examMCQAnswers[idx] = {{ ans: selectedLetter, isCorrect: isCorrect }};
+            examMCQAnswers[idx] = {{ ans: selectedLetter, isCorrect: selectedLetter === mcq.ans }};
             localStorage.setItem(STORAGE_KEY_EXAM_MCQ, JSON.stringify(examMCQAnswers));
             renderExamMCQs();
         }}
@@ -1409,7 +1411,7 @@ def generate_html():
         function updateExamMCQScoreBadge() {{
             let answered = 0;
             let correct = 0;
-            EXAM_MCQS.forEach((mcq, idx) => {{
+            EXAM_MCQS.forEach((_, idx) => {{
                 const a = examMCQAnswers[idx];
                 if (a) {{
                     answered++;
@@ -1417,7 +1419,7 @@ def generate_html():
                 }}
             }});
             const el = document.getElementById('examMCQScoreBadge');
-            if (el) el.innerText = `${{correct}} / 10 Correct (${{answered}}/10 Solved)`;
+            if (el) el.innerText = `${{correct}} / ${{EXAM_MCQS.length}} Correct (${{answered}}/${{EXAM_MCQS.length}} Solved)`;
         }}
 
         // ==========================================
@@ -1425,60 +1427,55 @@ def generate_html():
         // ==========================================
 
         function updateAllStats() {{
-            let total = 100;
             let answered = 0;
             let correct = 0;
 
-            for (let l = 0; l < 5; l++) {{
-                for (let q = 0; q < 20; q++) {{
-                    const a = userAnswers[`${{l}}_${{q}}`];
+            LECTURES_DATA.forEach((lec, lIdx) => {{
+                lec.mcqs.forEach((_, qIdx) => {{
+                    const a = userAnswers[`${{lIdx}}_${{qIdx}}`];
                     if (a) {{
                         answered++;
                         if (a.isCorrect) correct++;
                     }}
-                }}
-            }}
+                }});
+            }});
 
             const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
-
             document.getElementById('headerCorrectCount').innerText = correct;
             document.getElementById('headerAccuracyLive').innerText = `${{accuracy}}% Acc`;
             document.getElementById('heroStreakDisplay').innerText = `🔥 ${{currentStreak}}`;
-
             updateFloatingHUD();
         }}
 
         function updateFloatingHUD() {{
-            const hud = document.getElementById('floatingHUD');
-            
             let answered = 0;
             let correct = 0;
             let maxCount = 20;
 
             if (currentMode === 'lecture') {{
-                maxCount = 20;
-                for (let q = 0; q < 20; q++) {{
-                    const a = userAnswers[`${{currentLecIndex}}_${{q}}`];
+                const lec = LECTURES_DATA[currentLecIndex];
+                maxCount = lec.mcqs.length;
+                lec.mcqs.forEach((_, qIdx) => {{
+                    const a = userAnswers[`${{currentLecIndex}}_${{qIdx}}`];
                     if (a) {{
                         answered++;
                         if (a.isCorrect) correct++;
                     }}
-                }}
+                }});
             }} else if (currentMode === 'simulator') {{
-                maxCount = 100;
-                for (let l = 0; l < 5; l++) {{
-                    for (let q = 0; q < 20; q++) {{
-                        const a = userAnswers[`${{l}}_${{q}}`];
+                maxCount = TOTAL_LEC_MCQS;
+                LECTURES_DATA.forEach((lec, lIdx) => {{
+                    lec.mcqs.forEach((_, qIdx) => {{
+                        const a = userAnswers[`${{lIdx}}_${{qIdx}}`];
                         if (a) {{
                             answered++;
                             if (a.isCorrect) correct++;
                         }}
-                    }}
-                }}
+                    }});
+                }});
             }} else {{
-                // Exams Mode HUD
-                maxCount = 10;
-                EXAM_MCQS.forEach((mcq, idx) => {{
+                maxCount = EXAM_MCQS.length;
+                EXAM_MCQS.forEach((_, idx) => {{
                     const a = examMCQAnswers[idx];
                     if (a) {{
                         answered++;
@@ -1488,42 +1485,39 @@ def generate_html():
             }}
 
             const acc = answered > 0 ? Math.round((correct / answered) * 100) : 0;
-
             document.getElementById('hudAnswered').innerText = `${{answered}}/${{maxCount}}`;
             document.getElementById('hudScore').innerText = `${{correct}}`;
             document.getElementById('hudAccuracy').innerText = `(${{acc}}%)`;
             document.getElementById('hudStreak').innerText = `${{currentStreak}} Streak`;
 
             const flame = document.getElementById('hudStreakFlame');
-            if (currentStreak >= 5) {{
-                flame.className = "text-base animate-bounce";
-            }} else {{
-                flame.className = "text-sm";
-            }}
+            flame.className = currentStreak >= 5 ? "text-base animate-bounce" : "text-sm";
         }}
 
         function scrollToTop() {{
             window.scrollTo({{ top: 0, behavior: 'smooth' }});
         }}
 
-        // Quick Search Filter across summary, MCQs, and Exam solutions
         function handleSearch(term) {{
             term = term.toLowerCase().trim();
             if (!term) return;
 
-            // Search in Exam Solutions first if matching key exam terms
-            const examKeywords = ['rainbow', '62^8', '62', 'sha-256', 'petabyte', 'cascade', 'restrict', 'blp', 'bell-lapadula', 'top secret', 'unclassified', 'acls', 'table1', 'table2', 'table3', 'smith'];
-            for (let kw of examKeywords) {{
+            const examKeywords = [
+                'rainbow', '62^8', 'sha-256', 'sha-512', 'petabyte', 'cascade', 'restrict',
+                'blp', 'bell-lapadula', 'diffie', 'hellman', 'rsa', 'chosen ciphertext',
+                'kerberos', 'promiscuous', 'honeypot', 'inferential', 'ingres', 'egress',
+                '2025', '2023', 'hr role', 'works_on', 'mgr_ssn'
+            ];
+            for (const kw of examKeywords) {{
                 if (term.includes(kw)) {{
                     switchToExams();
                     return;
                 }}
             }}
 
-            // Search in which lecture it appears most
             for (let i = 0; i < LECTURES_DATA.length; i++) {{
                 const lec = LECTURES_DATA[i];
-                const content = (lec.title + " " + lec.summary_html).toLowerCase();
+                const content = (lec.title + " " + lec.summary_html + " " + (lec.memory_drills_html || "")).toLowerCase();
                 if (content.includes(term)) {{
                     if (currentMode !== 'lecture' || currentLecIndex !== i) {{
                         switchLecture(i);
@@ -1550,9 +1544,12 @@ def generate_html():
 </body>
 </html>
 """
-    with open("d:\\Tech\\Summariez\\index.html", "w", encoding="utf-8") as f:
+
+    output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
+    with open(output_path, "w", encoding="utf-8") as f:
         f.write(html_content)
-    print("Successfully built index.html with Solved Previous Exams tab!")
+    print(f"Successfully built {output_path} with {len(LECTURES)} lectures, {total_lec_mcqs} simulator MCQs, and solved 2025+2023 Final Exams!")
+
 
 if __name__ == "__main__":
     generate_html()

@@ -3,275 +3,181 @@
 LEC4_DATA = {
     "id": "lec4",
     "number": 4,
+    "short_label": "Auth",
     "title": "User Authentication",
     "instructor": "Dr. Alshaimaa Abo-alian",
     "faculty": "Faculty of Computer & Information Sciences, Ain Shams University",
-    "badge": "L4: Passwords, Tokens & Biometrics",
+    "badge": "L4: Passwords, Protocols, Tokens & Biometrics",
     "summary_html": """
-    <div class="space-y-6">
-        <!-- Section: Foundations -->
+    <div class="space-y-6 ar-block">
+        <!-- Exam Hotspots Banner -->
+        <div class="p-5 rounded-xl bg-gradient-to-l from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/50">
+            <h3 class="text-lg font-bold text-amber-300 mb-2 flex items-center gap-2">
+                <span>🎯</span> توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L4</span>)
+            </h3>
+            <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-200">
+                <li><strong>مسألة حساب مساحة <span class="en-inline">Precomputed Table</span> و <span class="en-inline">Rainbow Tables</span> (امتحان 2025 Q3 — 11 درجة!):</strong> حساب <span class="en-inline">N^L × bytes/entry</span>، فكرة <span class="en-inline">Hash Chains &amp; Reduction Functions</span> لتقليل المساحة، وأهم طرق الحماية (<span class="en-inline">Salting, Argon2/bcrypt, Pepper, Length, MFA</span>).</li>
+                <li><strong>بروتوكولات المصادقة غير المتماثلة (<span class="en-inline">Asymmetric Auth Protocols</span> — امتحان 2025 Q2 &amp; 2023 Q5):</strong> تحديد هل هو <span class="en-inline">Unilateral</span> (طرف واحد يثبت هويته) ولا <span class="en-inline">Mutual</span> (الطرفين)، اكتشاف ثغرة <span class="en-inline">MITM / Reflection / Signing Oracle</span>، ومعرفة مشاكل الـ <span class="en-inline">Sequence Numbers</span> (مشكلة الـ <span class="en-inline">Synchronization</span>).</li>
+                <li><strong>أسئلة الـ <span class="en-inline">MCQ</span> المتكررة (امتحان 2023 Q1.iv, vi, vii):</strong>
+                    <span class="en-inline">Challenge-Response</span> (إثبات معرفة السر بدون إرساله)، <span class="en-inline">Time-Variant Parameters (TVP)</span> (<span class="en-inline">Nonce, Timestamp, Sequence Number</span> لمنع الـ <span class="en-inline">Replay Attack</span>)، وتذكرة <span class="en-inline">Kerberos Ticket</span> المشفرة بمفتاح <span class="en-inline">AS</span> و <span class="en-inline">TGS</span>.</li>
+            </ul>
+        </div>
+
+        <!-- Section 1: Foundations & 3 Factors -->
         <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
             <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🔑</span> 1. Foundations of User Authentication
+                <span>🔑</span> 1. أساسيات المصادقة وعوامل التحقق الـ 3 (<span class="en-inline">Authentication Factors</span>)
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div class="space-y-3">
-                    <p>
-                        <strong>User Authentication</strong> (also called <em>entity authentication</em> or <em>identification</em>) is the process of verifying that the entity requesting access to a system is genuinely who or what it claims to be.
-                    </p>
-                    <div class="p-3 bg-slate-800/60 rounded border border-cyan-500/40">
-                        <strong class="text-cyan-300 block">Role in Security Architecture:</strong>
-                        <ul class="list-disc list-inside mt-1 space-y-1">
-                            <li>Acts as the <strong>first line of defense</strong> for all systems.</li>
-                            <li>Forms the foundation for <strong>Access Control</strong> and <strong>Accountability</strong>.</li>
-                            <li>All audit trails and attribution depend on successful authentication.</li>
-                        </ul>
-                    </div>
-                    <div class="p-3 bg-slate-800/60 rounded border border-slate-700">
-                        <strong class="text-white block mb-1">Mutual Authentication:</strong>
-                        <p>Both the client and the server authenticate each other. Example: Online banking where the browser verifies the bank's TLS certificate (server authenticates to client) AND the customer logs in with credentials (client authenticates to server).</p>
-                    </div>
+            <p class="text-xs sm:text-sm text-slate-300 mb-3">
+                الـ <strong class="en-inline text-cyan-300">User Authentication</strong> (أو <span class="en-inline">Entity Authentication</span>) هي خط الدفاع الأول، وعليها بيتبني الـ <span class="en-inline">Access Control</span> والـ <span class="en-inline">Accountability</span>. في الـ <span class="en-inline">Mutual Authentication</span> الطرفين بيثبتوا هويتهم لبعض (زي البنك بشهادة <span class="en-inline">TLS</span> والعميل بالباسورد).
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-300">
+                <div class="p-3 bg-blue-950/30 rounded border border-blue-800/50">
+                    <strong class="text-blue-300 block mb-1">1. <span class="en-inline">Knowledge</span> (حاجة تعرفها)</strong>
+                    <span class="en-inline text-blue-400 text-[11px] block mb-1">Something You Know</span>
+                    <span class="en-inline">Passwords, PINs, Passphrases</span>. أرخص وأشهر نوع لكنه الأضعف لوحده.
                 </div>
-                <div>
-                    <h4 class="text-white font-bold mb-2">The Three Authentication Factors:</h4>
-                    <div class="space-y-2">
-                        <div class="p-3 bg-blue-950/30 rounded border border-blue-800/50">
-                            <div class="flex items-center gap-2 mb-1">
-                                <span class="text-blue-300 font-bold">Factor 1 — Knowledge</span>
-                                <span class="text-xs font-mono text-blue-400 bg-blue-950/50 px-1.5 py-0.5 rounded">Something You Know</span>
-                            </div>
-                            <p>Passwords, passphrases, PINs, security questions.</p>
-                            <p class="text-slate-400 text-[11px] mt-0.5">Most common. Weakest alone due to cognitive load and sharing risks.</p>
-                        </div>
-                        <div class="p-3 bg-emerald-950/30 rounded border border-emerald-800/50">
-                            <div class="flex items-center gap-2 mb-1">
-                                <span class="text-emerald-300 font-bold">Factor 2 — Possession</span>
-                                <span class="text-xs font-mono text-emerald-400 bg-emerald-950/50 px-1.5 py-0.5 rounded">Something You Have</span>
-                            </div>
-                            <p>Smart cards, USB hardware tokens, mobile OTP apps, QR codes.</p>
-                            <p class="text-slate-400 text-[11px] mt-0.5">Requires physical theft to compromise alone.</p>
-                        </div>
-                        <div class="p-3 bg-purple-950/30 rounded border border-purple-800/50">
-                            <div class="flex items-center gap-2 mb-1">
-                                <span class="text-purple-300 font-bold">Factor 3 — Inherence</span>
-                                <span class="text-xs font-mono text-purple-400 bg-purple-950/50 px-1.5 py-0.5 rounded">Something You Are/Do</span>
-                            </div>
-                            <p><strong>Static Physiological:</strong> Fingerprint, iris, retina, face geometry.<br/><strong>Dynamic Behavioral:</strong> Voice pattern, keystroke dynamics, gait, handwriting signature.</p>
-                        </div>
-                    </div>
-                    <div class="p-3 bg-amber-950/20 border border-amber-700/50 rounded mt-2">
-                        <strong class="text-amber-300 block mb-1">MFA (Multi-Factor Authentication):</strong>
-                        <p class="text-[11px] text-slate-300">Requires TWO or more independent factors (e.g., Password + OTP Token). Ensures a single stolen credential is insufficient for access.</p>
-                    </div>
+                <div class="p-3 bg-emerald-950/30 rounded border border-emerald-800/50">
+                    <strong class="text-emerald-300 block mb-1">2. <span class="en-inline">Possession</span> (حاجة معاك)</strong>
+                    <span class="en-inline text-emerald-400 text-[11px] block mb-1">Something You Have</span>
+                    <span class="en-inline">Smart Cards, USB Tokens, OTP Apps</span>. محتاج سرقة فيزيائية عشان يخترق.
+                </div>
+                <div class="p-3 bg-purple-950/30 rounded border border-purple-800/50">
+                    <strong class="text-purple-300 block mb-1">3. <span class="en-inline">Inherence</span> (صفة فيك)</strong>
+                    <span class="en-inline text-purple-400 text-[11px] block mb-1">Something You Are / Do</span>
+                    <span class="en-inline">Static Physiological</span> (بصمة، عين، وجه) أو <span class="en-inline">Dynamic Behavioral</span> (صوت، إيقاع الكتابة <span class="en-inline">Keystroke</span>، مشية).
+                </div>
+            </div>
+            <div class="mt-3 p-3 bg-amber-950/20 border border-amber-700/50 rounded text-xs text-slate-300">
+                <strong class="text-amber-300">قاعدة <span class="en-inline">MFA (Multi-Factor Authentication)</span>:</strong> لازم عاملين من <strong>فئتين مختلفتين</strong>! (باسورد + سؤال أمان = ❌ نفس الفئة؛ باسورد + OTP Token = ✅ <span class="en-inline">MFA</span>).
+            </div>
+        </div>
+
+        <!-- Section 2: Password Storage & Precomputed Tables -->
+        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
+            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
+                <span>🔒</span> 2. تخزين كلمات المرور وخطر <span class="en-inline">Rainbow Tables</span>
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-300 mb-4">
+                <div class="p-3 bg-rose-950/20 border border-rose-700/40 rounded">
+                    <strong class="text-rose-300 block">❌ 1. <span class="en-inline">Encryption: E(K, P)</span></strong>
+                    عيبها القاتل: لازم تخزن مفتاح فك التشفير <span class="en-inline">K</span> على نفس السيستم؛ لو المخترق سرق الـ DB هيسرق <span class="en-inline">K</span> ويفك كل الباسوردات!
+                </div>
+                <div class="p-3 bg-amber-950/20 border border-amber-700/40 rounded">
+                    <strong class="text-amber-300 block">⚠️ 2. <span class="en-inline">Hashing: H(P)</span></strong>
+                    دالة اتجاه واحد لا تُفك. لكن عيبها: نفس الباسورد يطلع نفس الهاش ➔ عرضة لـ <span class="en-inline">Precomputed &amp; Rainbow Tables</span>.
+                </div>
+                <div class="p-3 bg-emerald-950/20 border border-emerald-700/40 rounded">
+                    <strong class="text-emerald-300 block">✅ 3. <span class="en-inline">Salted Hash: Salt || H(P || Salt)</span></strong>
+                    أفضل حل: بنضيف قيمة عشوائية فريدة (<span class="en-inline">Salt</span>) لكل مستخدم قبل الهاش. بيدمر الـ <span class="en-inline">Rainbow Tables</span> تماماً!
+                </div>
+            </div>
+            <div class="p-3 bg-slate-950/80 border border-cyan-500/30 rounded-xl text-xs text-slate-300">
+                <strong class="text-cyan-300 block mb-1">📐 معادلة حساب مساحة <span class="en-inline">Precomputed Table</span> (فاينال 2025):</strong>
+                <span class="en-inline font-mono text-emerald-300">Total Storage = (Charset Size N)^(Length L) × (Password Bytes + Hash Bytes)</span><br/>
+                ولتقليل المساحة المهاجم بيستخدم <strong class="en-inline">Rainbow Tables</strong> (سلاسل <span class="en-inline">Hash + Reduction Function</span> وتخزين البداية <span class="en-inline">P₀</span> والنهاية <span class="en-inline">Pₘ</span> فقط — <span class="en-inline">Time-Memory Tradeoff</span>).
+            </div>
+        </div>
+
+        <!-- Section 3: 8 Password Attacks & Bloom Filter -->
+        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
+            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
+                <span>⚔️</span> 3. الـ 8 هجمات على الباسورد والـ <span class="en-inline">Bloom Filter</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300 mb-3">
+                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>1. <span class="en-inline">Offline Dictionary</span>:</strong> سرقة ملف الهاشات وتجربة قواميس كلمات أوفلاين بالـ GPU بدون قفل حساب.</div>
+                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>2. <span class="en-inline">Brute-Force</span>:</strong> تجربة كل الاحتمالات على حساب واحد أونلاين (الحل: <span class="en-inline">Account Lockout ≤ 5</span>).</div>
+                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>3. <span class="en-inline">Password Spraying</span>:</strong> تجربة باسوردين شائعين على آلاف الحسابات عشان تتفادى الـ <span class="en-inline">Lockout</span>!</div>
+                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>4. <span class="en-inline">Guessing</span>:</strong> تخمين من معلومات الضحية الشخصية (تاريخ ميلاد، اسم حيوان أليف).</div>
+                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>5. <span class="en-inline">Computer Hijacking</span>:</strong> استغلال جهاز مفتوح نساه صاحبه بدون قفل شاشة (<span class="en-inline">Auto-logout</span>).</div>
+                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>6. <span class="en-inline">User Mistakes</span>:</strong> كتابة الباسورد على ورقة أو ترك الـ <span class="en-inline">Defaults</span>.</div>
+                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>7. <span class="en-inline">Credential Stuffing</span>:</strong> إعادة استخدام يوزر وباسورد مسربين من موقع قديم على مواقع تانية.</div>
+                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>8. <span class="en-inline">Eavesdropping</span>:</strong> التنصت على الباسورد على الشبكة (الحل: <span class="en-inline">TLS, OTP, Challenge-Response</span>).</div>
+            </div>
+            <div class="p-3 bg-emerald-950/20 border border-emerald-700/40 rounded text-xs text-slate-300">
+                <strong class="text-emerald-300"><span class="en-inline">Proactive Checking &amp; Bloom Filter</span>:</strong> بنية بيانات احتمالية سريعة لفحص هل الباسورد المختار موجود ضمن قائمة الباسوردات المخترقة أم لا — وتتميز بـ <strong class="en-inline">Zero False Negatives</strong> (مستحيل تعدي باسورد مخترق).
+            </div>
+        </div>
+
+        <!-- Section 4: Challenge-Response, TVP & Kerberos (Exam Focus) -->
+        <div class="p-5 rounded-xl bg-slate-900/80 border border-cyan-500/40">
+            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
+                <span>🛡️</span> 4. بروتوكولات المصادقة و <span class="en-inline">TVP</span> و <span class="en-inline">Kerberos</span> (هام جداً للامتحان!)
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-300">
+                <div class="p-3 bg-slate-800/60 rounded border border-slate-700">
+                    <strong class="text-cyan-300 block mb-1"><span class="en-inline">Challenge-Response</span></strong>
+                    المدّعي (<span class="en-inline">Prover</span>) يثبت للمحقق (<span class="en-inline">Verifier</span>) إنه عارف السر <strong>بدون ما يبعت السر نفسه</strong> (بيستقبل تحدي/رقم عشوائي <span class="en-inline">R / Nonce</span> ويشفره بمفتاحه السري).
+                </div>
+                <div class="p-3 bg-slate-800/60 rounded border border-slate-700">
+                    <strong class="text-amber-300 block mb-1"><span class="en-inline">Time-Variant Parameters (TVP)</span></strong>
+                    تمنع <span class="en-inline">Replay Attack</span> وتضمن الحداثة (<span class="en-inline">Timeliness</span>):<br/>
+                    1. <span class="en-inline">Nonce</span> (رقم عشوائي لمرة واحدة)<br/>
+                    2. <span class="en-inline">Timestamp</span> (يحتاج مزامنة ساعات)<br/>
+                    3. <span class="en-inline">Sequence Number</span> (عداد رسائل — تحديه: <span class="en-inline">Sync &amp; State</span>).
+                </div>
+                <div class="p-3 bg-slate-800/60 rounded border border-slate-700">
+                    <strong class="text-purple-300 block mb-1"><span class="en-inline">Kerberos Ticket</span></strong>
+                    الـ <span class="en-inline">Ticket-Granting Ticket (TGT)</span> اللي بيصدرها الـ <span class="en-inline">Authentication Server (AS)</span> بتكون مشفرة بمفتاح سري مشترك بين <strong><span class="en-inline">AS</span> و <span class="en-inline">Ticket Granting Server (TGS)</span></strong> فقط (العميل مبيفكهاش!).
                 </div>
             </div>
         </div>
 
-        <!-- Section: Password Authentication -->
+        <!-- Section 5: Tokens & Biometrics -->
         <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
             <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🔒</span> 2. Password Authentication & Secure Storage
+                <span>👁️</span> 5. التوكنز (<span class="en-inline">TOTP vs. HOTP</span>) والقياسات الحيوية (<span class="en-inline">Biometrics</span>)
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div>
-                    <strong class="text-white block mb-2">Human Bottleneck Problem:</strong>
-                    <p class="mb-2">Passwords impose heavy cognitive load across multiple accounts, leading to predictable insecure choices:</p>
-                    <ul class="list-disc list-inside space-y-1 text-slate-300">
-                        <li>Leetspeak substitutions (p4ssw0rd)</li>
-                        <li>Keyboard walk patterns (qwerty, 123456)</li>
-                        <li>Personal information (birthdays, pet names)</li>
-                        <li>Mnemonic phrases or song lyrics</li>
-                        <li>Simple dictionary words with suffix numbers</li>
-                    </ul>
-                    <div class="p-2 bg-rose-950/30 border border-rose-800/40 rounded mt-2">
-                        <strong class="text-rose-300">Inverse Relationship:</strong><br/>
-                        <span class="text-[11px]">Security and Convenience are <strong>inversely proportional</strong> for passwords. Stronger password policies → More user frustration → More workarounds.</span>
-                    </div>
+                <div class="p-3 bg-slate-800/50 rounded border border-slate-700 space-y-1.5">
+                    <strong class="text-white block"><span class="en-inline">TOTP vs. HOTP</span>:</strong>
+                    <div>• <strong class="text-blue-300 en-inline">TOTP (RFC 6238):</strong> يعتمد على الوقت (يتغير تلقائياً كل 30–60 ثانية): <span class="en-inline font-mono">HMAC(K, floor(time/interval))</span>.</div>
+                    <div>• <strong class="text-purple-300 en-inline">HOTP (RFC 4226):</strong> يعتمد على الحدث/العداد (يتغير لما تدوس زر التوكن): <span class="en-inline font-mono">HMAC(K, counter)</span>.</div>
                 </div>
-                <div>
-                    <strong class="text-white block mb-2">Secure Password Storage Evolution:</strong>
-                    <div class="space-y-2">
-                        <div class="p-2 bg-rose-950/20 border border-rose-700/40 rounded">
-                            <strong class="text-rose-300">❌ Method 1: Encryption</strong>
-                            <code class="block font-mono text-[11px] mt-1">Store: ID | E(K, P)</code>
-                            <p class="text-[11px] mt-1 text-slate-400">Flawed: The secret decryption key K must also be stored on the same system. Compromise of K compromises all passwords.</p>
-                        </div>
-                        <div class="p-2 bg-amber-950/20 border border-amber-700/40 rounded">
-                            <strong class="text-amber-300">⚠️ Method 2: Hashing</strong>
-                            <code class="block font-mono text-[11px] mt-1">Store: ID | H(P)</code>
-                            <p class="text-[11px] mt-1 text-slate-400">Better — no decryption possible. BUT: Same passwords → same hash → vulnerable to Rainbow Table precomputation attacks.</p>
-                        </div>
-                        <div class="p-2 bg-emerald-950/20 border border-emerald-700/40 rounded">
-                            <strong class="text-emerald-300">✅ Method 3: Salted Hashing (Best Practice)</strong>
-                            <code class="block font-mono text-[11px] mt-1">Store: ID | Salt | H(P ∥ Salt)</code>
-                            <p class="text-[11px] mt-1 text-slate-400">Appends a unique random salt to each password before hashing. Defeats Rainbow Tables and forces unique hashes per user even for identical passwords.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Section: Password Attacks -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>⚔️</span> 3. The 8 Types of Password Attacks & Defenses
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300">
-                <div class="space-y-2">
-                    <div class="p-3 bg-slate-800/50 rounded border border-rose-800/30">
-                        <span class="text-rose-300 font-bold">1. Offline Dictionary Attack</span>
-                        <p class="mt-1">Steal the entire password hash database. Test massive lists of dictionary words offline using high-performance GPU rigs. No lockout mechanism applies.</p>
-                    </div>
-                    <div class="p-3 bg-slate-800/50 rounded border border-rose-800/30">
-                        <span class="text-rose-300 font-bold">2. Brute-Force Attack</span>
-                        <p class="mt-1">Systematically generate and try ALL possible character combinations against an online account.</p>
-                        <span class="text-emerald-300 block mt-1">Defense: Account lockout after ≤ 5 failed attempts.</span>
-                    </div>
-                    <div class="p-3 bg-slate-800/50 rounded border border-rose-800/30">
-                        <span class="text-rose-300 font-bold">3. Password Spraying</span>
-                        <p class="mt-1">Use a small set of the most common passwords (e.g., "Winter2024!") tried across MANY different accounts. Avoids per-account lockout triggers.</p>
-                    </div>
-                    <div class="p-3 bg-slate-800/50 rounded border border-rose-800/30">
-                        <span class="text-rose-300 font-bold">4. Guessing</span>
-                        <p class="mt-1">Uses specific personal information about the target (birthdate, spouse's name, pet, sports team) to intelligently guess passwords.</p>
-                    </div>
-                </div>
-                <div class="space-y-2">
-                    <div class="p-3 bg-slate-800/50 rounded border border-rose-800/30">
-                        <span class="text-rose-300 font-bold">5. Computer Hijacking</span>
-                        <p class="mt-1">Attacker physically accesses an already-authenticated, unattended user session (e.g., user left workstation unlocked and walked away).</p>
-                    </div>
-                    <div class="p-3 bg-slate-800/50 rounded border border-rose-800/30">
-                        <span class="text-rose-300 font-bold">6. Exploiting User Mistakes</span>
-                        <p class="mt-1">Leveraging written-down passwords on sticky notes, unchanged default credentials, or reused passwords across multiple systems.</p>
-                    </div>
-                    <div class="p-3 bg-slate-800/50 rounded border border-rose-800/30">
-                        <span class="text-rose-300 font-bold">7. Credential Stuffing</span>
-                        <p class="mt-1">Replaying previously leaked username/password pairs (from other breaches) across multiple websites, banking on password reuse behavior.</p>
-                    </div>
-                    <div class="p-3 bg-slate-800/50 rounded border border-rose-800/30">
-                        <span class="text-rose-300 font-bold">8. Eavesdropping</span>
-                        <p class="mt-1">Intercepting credentials transmitted in plaintext across a network (HTTP, unencrypted Wi-Fi, ARP poisoning for MITM).</p>
-                    </div>
-                </div>
-            </div>
-            <div class="mt-3 p-3 bg-emerald-950/20 border border-emerald-700/40 rounded text-xs text-slate-300">
-                <strong class="text-emerald-300 block mb-1">Proactive Defenses (Beyond Lockout):</strong>
-                <ul class="list-disc list-inside space-y-0.5">
-                    <li>User education and password hygiene training.</li>
-                    <li>Computer-generated random passwords and secure password managers.</li>
-                    <li>Proactive password rule enforcement (minimum length, complexity requirements).</li>
-                    <li>Compromised-password databases (HaveIBeenPwned integration).</li>
-                    <li><strong>Bloom Filters:</strong> Probabilistic data structure for efficient password checks with zero false negatives (never approves a known-breached password).</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Section: Token-Based Authentication -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>📱</span> 4. Token-Based Authentication (OTP Tokens)
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div>
-                    <p class="mb-3"><strong>Tokens</strong> are physical or digital objects in the user's possession that generate <strong>One-Time Passwords (OTPs)</strong>. OTPs are valid for a single session/transaction.</p>
-                    <div class="p-3 bg-blue-950/20 border border-blue-800/50 rounded mb-2">
-                        <strong class="text-blue-300">TOTP — Time-Based OTP (RFC 6238)</strong>
-                        <p class="mt-1">OTP code changes automatically every <strong>30–60 seconds</strong> based on a time synchronization between client token and authentication server.</p>
-                        <span class="font-mono text-xs text-blue-200 block mt-1">TOTP = HMAC(K, floor(time / interval))</span>
-                        <p class="text-slate-400 text-[11px] mt-1">Examples: Google Authenticator, Microsoft Authenticator, Authy</p>
-                    </div>
-                    <div class="p-3 bg-purple-950/20 border border-purple-800/50 rounded">
-                        <strong class="text-purple-300">HOTP — HMAC-Based OTP (RFC 4226)</strong>
-                        <p class="mt-1">OTP code changes on a specific <strong>triggered event</strong> (e.g., pressing a physical token button). Uses an incrementing counter.</p>
-                        <span class="font-mono text-xs text-purple-200 block mt-1">HOTP = Truncate(HMAC-SHA1(K, counter))</span>
-                        <p class="text-slate-400 text-[11px] mt-1">Example: RSA SecurID hardware token</p>
-                    </div>
-                </div>
-                <div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full border border-slate-700 text-[11px]">
-                            <thead class="bg-slate-800 text-slate-300">
-                                <tr>
-                                    <th class="p-2 border border-slate-700">Feature</th>
-                                    <th class="p-2 border border-slate-700">TOTP</th>
-                                    <th class="p-2 border border-slate-700">HOTP</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-800 text-slate-300">
-                                <tr><td class="p-2 font-semibold">Trigger</td><td class="p-2 text-cyan-300">Time (every 30-60s)</td><td class="p-2 text-purple-300">Event (button press)</td></tr>
-                                <tr><td class="p-2 font-semibold">Variable</td><td class="p-2">Unix Timestamp</td><td class="p-2">Counter Value</td></tr>
-                                <tr><td class="p-2 font-semibold">Sync Risk</td><td class="p-2">Clock drift</td><td class="p-2">Counter desync</td></tr>
-                                <tr><td class="p-2 font-semibold">Codes expire</td><td class="p-2">Automatically</td><td class="p-2">Only when used</td></tr>
-                                <tr><td class="p-2 font-semibold">RFC</td><td class="p-2">RFC 6238</td><td class="p-2">RFC 4226</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Section: Biometric Authentication -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>👁️</span> 5. Biometric Authentication: Workflow & Accuracy Metrics
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div>
-                    <strong class="text-white block mb-2">Biometric System Workflow:</strong>
-                    <div class="p-3 bg-slate-800/60 rounded border border-slate-700 mb-2 font-mono text-[11px] text-cyan-300">
-                        Sensor → Feature Extraction → Template → Matcher → Decision
-                    </div>
-                    <div class="p-3 bg-slate-800/50 rounded border border-slate-700 mb-2">
-                        <strong class="text-white">Enrollment:</strong> User registers their biometric (e.g., scans fingerprint multiple times). System creates a reference template.
-                    </div>
-                    <div class="p-3 bg-blue-950/20 rounded border border-blue-800/40 mb-2">
-                        <strong class="text-blue-300">Verification (1:1 Matching):</strong> Claimed identity is compared against THEIR OWN stored template only. (e.g., "Is this the fingerprint for user John?")
-                    </div>
-                    <div class="p-3 bg-purple-950/20 rounded border border-purple-800/40">
-                        <strong class="text-purple-300">Identification (1:N Matching):</strong> Biometric compared against the ENTIRE enrolled database to find who this person is. (e.g., "Who is this person in our DB?")
-                    </div>
-                </div>
-                <div>
-                    <strong class="text-white block mb-2">Accuracy Metrics — FAR, FRR, EER/CER:</strong>
-                    <div class="space-y-2">
-                        <div class="p-3 bg-rose-950/20 border border-rose-700/50 rounded">
-                            <strong class="text-rose-300 block">FAR — False Acceptance Rate</strong>
-                            <p>The percentage of <strong>imposters</strong> incorrectly accepted as genuine users.</p>
-                            <p class="text-slate-400 text-[11px] mt-0.5">High FAR = Security risk. Low FAR = Stricter system.</p>
-                        </div>
-                        <div class="p-3 bg-amber-950/20 border border-amber-700/50 rounded">
-                            <strong class="text-amber-300 block">FRR — False Rejection Rate</strong>
-                            <p>The percentage of <strong>legitimate users</strong> incorrectly rejected by the system.</p>
-                            <p class="text-slate-400 text-[11px] mt-0.5">High FRR = Usability problem (frustrating legitimate users).</p>
-                        </div>
-                        <div class="p-3 bg-cyan-950/20 border border-cyan-700/50 rounded">
-                            <strong class="text-cyan-300 block">EER/CER — Equal Error Rate / Crossover Error Rate</strong>
-                            <p>The threshold point at which <strong>FAR equals FRR</strong>. Represents the overall system accuracy:</p>
-                            <p class="text-emerald-300 mt-0.5">Lower EER = More accurate biometric system.</p>
-                            <div class="mt-1 p-1.5 bg-slate-800/60 rounded font-mono text-[11px] text-cyan-200">
-                                At EER: FAR = FRR | Best accuracy tradeoff threshold
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mt-2 p-2 bg-slate-800/40 rounded border border-slate-700 text-[11px]">
-                        <strong class="text-white">Inverse FAR/FRR Relationship:</strong> Lowering the matching threshold → Easier to accept → Higher FAR (less secure), Lower FRR. Raising threshold → Harder to accept → Lower FAR (more secure), Higher FRR.
-                    </div>
+                <div class="p-3 bg-slate-800/50 rounded border border-slate-700 space-y-1.5">
+                    <strong class="text-white block"><span class="en-inline">Biometrics: FAR, FRR, CER/EER</span>:</strong>
+                    <div>• <span class="en-inline">Verification (1:1)</span>: التحقق من هوية مدّعاة vs <span class="en-inline">Identification (1:N)</span>: البحث في قاعدة البيانات كلها.</div>
+                    <div>• <strong class="text-rose-300 en-inline">FAR (False Acceptance Rate):</strong> قبول الدخلاء بالخطأ (خطر أمني).</div>
+                    <div>• <strong class="text-amber-300 en-inline">FRR (False Rejection Rate):</strong> رفض المستخدم الشرعي بالخطأ (مشكلة إزعاج/Usability).</div>
+                    <div>• <strong class="text-cyan-300 en-inline">EER / CER:</strong> نقطة التساوي <span class="en-inline">FAR = FRR</span> — كل ما قلت، النظام أدق! (رفع الـ Threshold يقلل <span class="en-inline">FAR</span> ويرفع <span class="en-inline">FRR</span>).</div>
                 </div>
             </div>
         </div>
     </div>
     """,
     "memory_aids": [
-        {"title": "3 Authentication Factors", "content": "Knowledge (Something You KNOW: password, PIN) | Possession (Something You HAVE: smart card, token) | Inherence (Something You ARE/DO: biometrics)."},
-        {"title": "MFA Golden Rule", "content": "MFA requires 2+ DIFFERENT factor types. Password + Security Question = NOT MFA (both are knowledge). Password + OTP Token = MFA ✅"},
-        {"title": "Password Storage Methods", "content": "Encryption (bad — key stored with data) → Hashing (better — but rainbow tables!) → Salted Hashing (BEST — unique per user, kills rainbow tables)."},
-        {"title": "Rainbow Table Defense", "content": "SALTING defeats rainbow table attacks. A salt is a unique random string appended to each password before hashing, forcing unique hash outputs for identical passwords."},
-        {"title": "TOTP vs HOTP", "content": "TOTP = Time-based OTP (changes every 30-60 seconds automatically). HOTP = Event-based/HMAC OTP (changes when you press a button/trigger an event)."},
-        {"title": "FAR vs FRR vs EER", "content": "FAR = Imposters wrongly accepted (security risk). FRR = Real users wrongly rejected (usability issue). EER = Where FAR = FRR (lower EER = better system)."},
-        {"title": "Biometric: Verification vs Identification", "content": "Verification = 1:1 match (Is THIS the right person?). Identification = 1:N search (WHO is this person in the entire DB?)."},
-        {"title": "Password Spraying vs Brute Force", "content": "Brute Force = Many passwords against ONE account (triggers lockout). Spraying = FEW common passwords across MANY accounts (evades per-account lockout)."}
+        {"title": "3 Authentication Factors", "content": "Knowledge (تعرفه: باسورد/PIN) | Possession (معاك: توكن/كارت) | Inherence (فيك: بصمة/صوت)."},
+        {"title": "MFA Rule", "content": "لازم عاملين من فئتين مختلفتين! Password + Security Question مش MFA (الاتنين Knowledge)."},
+        {"title": "Password Storage (E vs H vs Salt)", "content": "Encryption: مفتاح K بيتخزن مع الداتا ❌ | Hash: Rainbow tables ❌ | Salted Hash: Salt عشوائي لكل يوزر ✅."},
+        {"title": "Spraying vs Stuffing vs Brute Force", "content": "Brute Force: احتمالات كتير على حساب واحد | Spraying: باسوردات شائعة على حسابات كتير (يفلت من Lockout) | Stuffing: تسريبات قديمة على مواقع تانية."},
+        {"title": "TOTP vs HOTP", "content": "T = Time (وقت 30-60 ثانية، ساعة) | H = HMAC Counter / Event (دوسة زر، عداد)."},
+        {"title": "FAR vs FRR vs EER", "content": "FAR = قبلت حرامي (خطر أمني) | FRR = رفضت صاحب البيت (إزعاج) | EER = نقطة التقاطع FAR = FRR (الأقل أفضل)."},
+        {"title": "TVP 3 Types", "content": "Nonce (عشوائي) + Timestamp (وقت) + Sequence Number (عداد) — كلهم لمنع Replay Attack."},
+        {"title": "Kerberos Ticket Key", "content": "التذكرة الصادرة من AS بتكون مشفرة بمفتاح معروف لـ AS و TGS بس (مش العميل!)."}
     ],
+    "memory_drills_html": """
+    <div class="p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-4 ar-block">
+        <h3 class="text-lg font-bold text-cyan-300 flex items-center gap-2">
+            <span>🧠</span> إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-300">
+            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <strong class="text-amber-300 block">1. افتكرها بجملة: "الـ Salt بيبوظ الرينبو، والـ Spray بيرش على الكل"</strong>
+                <ul class="list-disc list-inside space-y-1">
+                    <li><strong><span class="en-inline">Salting</span>:</strong> بيخلّي نفس الباسورد يطلع هاش مختلف عند كل يوزر ➔ الـ <span class="en-inline">Rainbow Table</span> تبقى عديمة الفائدة.</li>
+                    <li><strong><span class="en-inline">FAR vs FRR</span>:</strong> حرف <strong>A</strong> = <span class="en-inline">Accept</span> (حرامي دخل)؛ حرف <strong>R</strong> = <span class="en-inline">Reject</span> (صاحب البيت اتطرد).</li>
+                </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <strong class="text-emerald-300 block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
+                <ul class="space-y-1.5">
+                    <li>✅ احسب بإيدك: <span class="en-inline">62⁸ × (8 + 32) bytes</span> وتأكد إنك بتطلعها بالـ TB والـ PB زي فاينال 2025.</li>
+                    <li>✅ راجع سؤال البروتوكولين في تاب <span class="en-inline">Solved Finals</span> (2025 Q2 و 2023 Q5) عشان تعرف تطلع مين يوثّق مين وإيه الثغرة في 30 ثانية.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    """,
     "mcqs": [
         {
             "id": 1,
@@ -283,7 +189,7 @@ LEC4_DATA = {
                 "Patch Management and Vulnerability Scanning"
             ],
             "ans": "B",
-            "explanation": "Authentication is fundamental because all Access Control decisions (who gets what access) and Accountability (audit trail attribution) depend on correctly identifying the requesting entity."
+            "explanation": "الـ <span class='en-inline'>Authentication</span> هي الأساس الذي يُبنى عليه الـ <strong class='en-inline'>Access Control</strong> (تحديد الصلاحيات) والـ <strong class='en-inline'>Accountability</strong> (تتبع السجلات)."
         },
         {
             "id": 2,
@@ -295,14 +201,14 @@ LEC4_DATA = {
                 "Delegation-Based Authentication"
             ],
             "ans": "C",
-            "explanation": "Mutual Authentication means BOTH parties verify each other's identity. The bank authenticates to the user (TLS cert) and the user authenticates to the bank (credentials)."
+            "explanation": "لما الطرفين يثبتوا هويتهم لبعض (السيرفر للعميل والعميل للسيرفر) ده اسمه <strong class='en-inline'>Mutual Authentication</strong>."
         },
         {
             "id": 3,
             "q": "A user's fingerprint scan is classified under which authentication factor category?",
             "options": ["Knowledge (Something you know)", "Possession (Something you have)", "Inherence (Something you are)", "Delegation (Something you grant)"],
             "ans": "C",
-            "explanation": "Biometrics like fingerprints, iris scans, and facial recognition fall under Factor 3 — Inherence (Something You Are/Do)."
+            "explanation": "البصمة والقياسات الحيوية تقع تحت عامل <strong class='en-inline'>Inherence (Something you are)</strong>."
         },
         {
             "id": 4,
@@ -314,7 +220,7 @@ LEC4_DATA = {
                 "Fingerprint + Iris scan"
             ],
             "ans": "C",
-            "explanation": "MFA requires factors from DIFFERENT categories. Password (Knowledge) + Hardware Token (Possession) = 2 different factors = MFA. Password + security question = 2 Knowledge factors (NOT MFA)."
+            "explanation": "الـ <span class='en-inline'>MFA</span> يشترط عاملين من فئتين مختلفتين: باسورد (<span class='en-inline'>Knowledge</span>) + توكن (<span class='en-inline'>Possession</span>)."
         },
         {
             "id": 5,
@@ -326,7 +232,7 @@ LEC4_DATA = {
                 "Encrypted passwords are always longer than the original password, wasting storage."
             ],
             "ans": "B",
-            "explanation": "Encryption requires storing the decryption key somewhere on the system. If the system is compromised, the attacker gets both the encrypted passwords and the key to decrypt them all."
+            "explanation": "لأن مفتاح فك التشفير <span class='en-inline'>K</span> لازم يكون متخزن على السيستم؛ لو المهاجم قرأ قاعدة البيانات غالباً هيوصل لـ <span class='en-inline'>K</span> ويفك كل الباسوردات."
         },
         {
             "id": 6,
@@ -338,7 +244,7 @@ LEC4_DATA = {
                 "Hash outputs are too short and easily guessable."
             ],
             "ans": "B",
-            "explanation": "Without salting, identical passwords produce identical hashes. Attackers precompute massive hash lookup tables (rainbow tables) for common passwords and instantly match stored hashes."
+            "explanation": "بدون <span class='en-inline'>Salt</span>، نفس الباسورد دايماً بيطلع نفس الهاش، فالمهاجم يقدر يستخدم <span class='en-inline'>Rainbow Tables</span> جاهزة."
         },
         {
             "id": 7,
@@ -350,7 +256,7 @@ LEC4_DATA = {
                 "To reduce the hash output size for faster lookups."
             ],
             "ans": "C",
-            "explanation": "Salting appends a unique per-user random value to the password before hashing. This ensures two identical passwords produce completely different hashes, destroying rainbow table effectiveness."
+            "explanation": "الـ <span class='en-inline'>Salt</span> قيمة عشوائية فريدة لكل مستخدم بتخلي الباسوردات المتطابقة تطلع هاشات مختلفة تماماً، وده بيفشل الـ <span class='en-inline'>Rainbow Tables</span>."
         },
         {
             "id": 8,
@@ -362,7 +268,7 @@ LEC4_DATA = {
                 "Eavesdropping"
             ],
             "ans": "C",
-            "explanation": "An Offline Dictionary Attack takes the stolen hash file and tests pre-computed hashes of dictionary words offline, away from any lockout mechanism."
+            "explanation": "تجربة قاموس كلمات على ملف هاشات مسروق بعيداً عن السيرفر وقيود الـ Lockout اسمها <strong class='en-inline'>Offline Dictionary Attack</strong>."
         },
         {
             "id": 9,
@@ -374,7 +280,7 @@ LEC4_DATA = {
                 "It disables the account lockout service remotely before the attack."
             ],
             "ans": "C",
-            "explanation": "By only attempting a few common passwords per account (e.g., 1-2 attempts), spraying stays under typical 3-5 attempt lockout thresholds while targeting thousands of accounts."
+            "explanation": "<span class='en-inline'>Password Spraying</span> بيجرب باسورد واحد أو اتنين بس على حسابات كتير جداً، فمبيوصلش لحد القفل (<span class='en-inline'>Lockout threshold</span>) لأي حساب."
         },
         {
             "id": 10,
@@ -386,7 +292,7 @@ LEC4_DATA = {
                 "Offline Dictionary Attack"
             ],
             "ans": "C",
-            "explanation": "Credential Stuffing specifically uses verified username/password pairs from one breach to attack other services, leveraging the widespread habit of password reuse."
+            "explanation": "إعادة تجربة يوزر وباسورد مسربين من موقع على مواقع تانية اسمها <strong class='en-inline'>Credential Stuffing</strong>."
         },
         {
             "id": 11,
@@ -398,7 +304,7 @@ LEC4_DATA = {
                 "A visual CAPTCHA mechanism to prevent automated login attempts."
             ],
             "ans": "B",
-            "explanation": "Bloom Filters provide space-efficient probabilistic membership testing. For passwords, they proactively check if a new password exists in a breached password list, with zero false negatives (a compromised password is never approved)."
+            "explanation": "الـ <span class='en-inline'>Bloom Filter</span> بيفحص بكفاءة عالية هل الباسورد موجود في قائمة الباسوردات المسربة، مع <strong class='en-inline'>Zero False Negatives</strong>."
         },
         {
             "id": 12,
@@ -410,7 +316,7 @@ LEC4_DATA = {
                 "TOTP stores the OTP in the cloud; HOTP stores it on the device."
             ],
             "ans": "B",
-            "explanation": "TOTP (RFC 6238) is time-synchronized; codes expire automatically. HOTP (RFC 4226) is event-driven; codes only change when a specific event (like button press) occurs."
+            "explanation": "<span class='en-inline'>TOTP</span> يعتمد على الوقت (يتغير كل 30-60 ثانية)، أما <span class='en-inline'>HOTP</span> فيعتمد على العداد/الحدث (يتغير عند الضغط على الزر)."
         },
         {
             "id": 13,
@@ -422,7 +328,7 @@ LEC4_DATA = {
                 "TOTP = MD5(UserPassword + Salt + Counter)"
             ],
             "ans": "B",
-            "explanation": "TOTP uses HMAC applied to the secret key K and the current Unix timestamp divided by the time interval (typically 30 seconds)."
+            "explanation": "معادلة <span class='en-inline'>TOTP</span> هي <span class='en-inline'>HMAC(K, floor(UnixTime / TimeInterval))</span>."
         },
         {
             "id": 14,
@@ -434,7 +340,7 @@ LEC4_DATA = {
                 "The number of users that can be enrolled in the biometric database."
             ],
             "ans": "B",
-            "explanation": "FAR measures the security risk of a biometric system — specifically the rate at which unauthorized imposters are incorrectly authenticated."
+            "explanation": "<span class='en-inline'>FAR</span> يقيس نسبة الدخلاء (<span class='en-inline'>Impostors</span>) اللي النظام قبلهم بالغلط (خطر أمني)."
         },
         {
             "id": 15,
@@ -446,7 +352,7 @@ LEC4_DATA = {
                 "The accuracy of the sensor hardware in capturing biometric data."
             ],
             "ans": "B",
-            "explanation": "FRR measures the usability problem — how often the system incorrectly denies access to legitimate users, creating operational frustrations."
+            "explanation": "<span class='en-inline'>FRR</span> يقيس نسبة المستخدمين الشرعيين اللي النظام رفضهم بالغلط (مشكلة <span class='en-inline'>Usability</span>)."
         },
         {
             "id": 16,
@@ -458,7 +364,7 @@ LEC4_DATA = {
                 "The minimum number of enrollment scans required for a biometric system."
             ],
             "ans": "B",
-            "explanation": "EER/CER is the operating point where FAR = FRR. A lower EER indicates a more accurate biometric system overall."
+            "explanation": "<span class='en-inline'>EER/CER</span> هي نقطة التوازن اللي بيتساوى عندها <span class='en-inline'>FAR = FRR</span>، وكل ما كانت أقل كان النظام أدق."
         },
         {
             "id": 17,
@@ -470,7 +376,7 @@ LEC4_DATA = {
                 "Both FAR and FRR decrease simultaneously."
             ],
             "ans": "B",
-            "explanation": "Stricter matching threshold → Harder to pass → Fewer imposters accepted (lower FAR, more secure) but also more legitimate users rejected (higher FRR, less convenient)."
+            "explanation": "تشديد الـ <span class='en-inline'>Threshold</span> يقلل دخول الدخلاء (<span class='en-inline'>FAR ↓</span>) لكنه يزود رفض الشرعيين (<span class='en-inline'>FRR ↑</span>)."
         },
         {
             "id": 18,
@@ -482,7 +388,7 @@ LEC4_DATA = {
                 "Iris pattern scan"
             ],
             "ans": "D",
-            "explanation": "Static physiological biometrics are unchanging body characteristics: fingerprint, iris, retina, face geometry. Dynamic behavioral includes voice, keystroke dynamics, gait, and signature."
+            "explanation": "قزحية العين (<span class='en-inline'>Iris</span>) وبصمة الإصبع والشبكية خصائص جسدية ثابتة (<span class='en-inline'>Static Physiological</span>)."
         },
         {
             "id": 19,
@@ -494,7 +400,7 @@ LEC4_DATA = {
                 "They are the same process with different terminology."
             ],
             "ans": "B",
-            "explanation": "Verification is 1:1 — confirming 'you are who you claim to be.' Identification is 1:N — finding 'who is this unknown person' by searching the entire database."
+            "explanation": "<span class='en-inline'>Verification (1:1)</span> بتأكد هل ده فلان فعلاً؟ أما <span class='en-inline'>Identification (1:N)</span> بتدور في القاعدة كلها عشان تعرف الشخص ده مين."
         },
         {
             "id": 20,
@@ -506,8 +412,7 @@ LEC4_DATA = {
                 "Facial geometry"
             ],
             "ans": "C",
-            "explanation": "Dynamic behavioral biometrics measure patterns in actions and movements: keystroke dynamics (typing rhythm), gait analysis, voice pattern, and handwriting. Retina, fingerprint, and facial geometry are static physiological."
+            "explanation": "إيقاع الكتابة (<span class='en-inline'>Keystroke dynamics</span>) والمشية والصوت هي قياسات سلوكية ديناميكية (<span class='en-inline'>Dynamic Behavioral</span>)."
         }
     ]
 }
-
