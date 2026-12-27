@@ -9,13 +9,10 @@ LEC3_DATA = {
     "faculty": "Faculty of Computer & Information Sciences, Ain Shams University",
     "badge": "L3: Crypto Concepts & Algorithms",
     "summary_html": """
-    <div class="space-y-6 ar-block">
-        <!-- Exam Hotspots Banner -->
-        <div class="p-5 rounded-xl bg-gradient-to-l from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/50">
-            <h3 class="text-lg font-bold text-amber-300 mb-2 flex items-center gap-2">
-                <span>🎯</span> توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L3</span>)
+    <div class="space-y-6 ar-block"><!-- Exam Hotspots Banner -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-accent/50"><h3 class="text-lg font-bold text-accent mb-2 flex items-center gap-2">توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L3</span>)
             </h3>
-            <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-200">
+            <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-ink-2">
                 <li><strong>خصائص الـ <span class="en-inline">Hash Function</span> (امتحان 2023 Q1.i &amp; Q1.ii):</strong> الفرق بين <span class="en-inline">Preimage</span> (إيجاد رسالة من هاش)، <span class="en-inline">Second Preimage</span> (إيجاد رسالة تانية لها نفس هاش رسالة معينة)، و<span class="en-inline">Collision Resistance</span> (إيجاد أي رسالتين لهما نفس الهاش). وفي <span class="en-inline">SHA-512</span>: أقصى طول للرسالة <span class="en-inline">2¹²⁸</span> وصعوبة الـ Collision هي <span class="en-inline">2²⁵⁶</span>!</li>
                 <li><strong>التوقيع الرقمي (<span class="en-inline">Digital Signature</span>) و <span class="en-inline">HMAC</span> (امتحان 2023 Q1.iii &amp; Q1.viii):</strong> التوقيع الرقمي بيشفر الهاش بـ <span class="en-inline">Private Key</span> المرسل، و<span class="en-inline">HMAC</span> بيجمع بين الهاش ومفتاح سري مشترك لضمان <span class="en-inline">Integrity + Origin Authentication</span>.</li>
                 <li><strong>مسائل <span class="en-inline">RSA</span> و <span class="en-inline">Diffie-Hellman</span> (امتحان 2023 Q2 &amp; Q3 — 20 درجة!):</strong> فك تشفير <span class="en-inline">RSA</span> (<span class="en-inline">M = Cᵈ mod n</span>)، هجوم <span class="en-inline">Chosen Ciphertext Attack</span> على RSA، وحساب <span class="en-inline">Primitive Root</span> والمفتاح السري المشترك <span class="en-inline">K</span> في <span class="en-inline">Diffie-Hellman</span>.</li>
@@ -24,92 +21,72 @@ LEC3_DATA = {
         </div>
 
         <!-- Section 1: Services & Definitions -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🔐</span> 1. خدمات التشفير والفرق بين المصطلحات الأساسية
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">1. خدمات التشفير والفرق بين المصطلحات الأساسية
             </h3>
-            <p class="text-xs sm:text-sm text-slate-300 mb-3">
+            <p class="text-xs sm:text-sm text-ink-2 mb-3">
                 التشفير (<span class="en-inline">Cryptography</span>) بيحقق 4 خدمات أساسية:
-                <strong class="text-cyan-300 en-inline">Data Confidentiality</strong> (السرية)،
-                <strong class="text-cyan-300 en-inline">Data Integrity</strong> (سلامة البيانات)،
-                <strong class="text-cyan-300 en-inline">Origin Authentication</strong> (التأكد من المصدر)،
-                و<strong class="text-cyan-300 en-inline">Non-Repudiation</strong> (عدم الإنكار).
+                <strong class="text-cool en-inline">Data Confidentiality</strong> (السرية)،
+                <strong class="text-cool en-inline">Data Integrity</strong> (سلامة البيانات)،
+                <strong class="text-cool en-inline">Origin Authentication</strong> (التأكد من المصدر)،
+                و<strong class="text-cool en-inline">Non-Repudiation</strong> (عدم الإنكار).
             </p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300">
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700">
-                    <strong class="text-cyan-300 block mb-1"><span class="en-inline">Cryptography</span> vs <span class="en-inline">Steganography</span></strong>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-ink-2"><div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-cool block mb-1"><span class="en-inline">Cryptography</span> vs <span class="en-inline">Steganography</span></strong>
                     • <span class="en-inline">Cryptography</span>: بيخفي <strong>معنى</strong> الرسالة (يحولها لكلام غير مفهوم).<br/>
                     • <span class="en-inline">Steganography</span>: بيخفي <strong>وجود</strong> الرسالة أصلاً (يحطها جوه صورة أو صوت).
                 </div>
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700">
-                    <strong class="text-cyan-300 block mb-1"><span class="en-inline">Cryptanalysis</span> vs <span class="en-inline">Cryptology</span></strong>
+                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-cool block mb-1"><span class="en-inline">Cryptanalysis</span> vs <span class="en-inline">Cryptology</span></strong>
                     • <span class="en-inline">Cryptanalysis</span>: فن وعلم كسر التشفير واسترجاع الـ <span class="en-inline">Plaintext</span>.<br/>
                     • <span class="en-inline">Cryptology</span>: العلم الشامل اللي بيجمع <span class="en-inline">Cryptography + Cryptanalysis</span>.
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
-                <figure class="concept-fig">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec3/l3_stego_vs_crypto.webp" alt="Steganography vs Cryptography" loading="lazy" />
-                    <figcaption><span>🖼️ الفرق البصري بين Steganography و Cryptography</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                    <figcaption><span>الفرق البصري بين Steganography و Cryptography</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec3/l3_taxonomy.webp" alt="Taxonomy of Cryptographic Algorithms" loading="lazy" />
-                    <figcaption><span>🌳 شجرة تصنيف خوارزميات التشفير</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                    <figcaption><span>شجرة تصنيف خوارزميات التشفير</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
             </div>
         </div>
 
         <!-- Section 2: Hash Functions & HMAC -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>#️⃣</span> 2. دوال الهاش (<span class="en-inline">Hash Functions</span>) و <span class="en-inline">CSPRNG</span> و <span class="en-inline">HMAC</span>
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2"><span></span> 2. دوال الهاش (<span class="en-inline">Hash Functions</span>) و <span class="en-inline">CSPRNG</span> و <span class="en-inline">HMAC</span>
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div class="space-y-2">
-                    <p>دالة الهاش بتاخد مدخل بأي طول وتطلع بصمة ثابتة (<span class="en-inline">Fixed-length digest</span>) في اتجاه واحد (<span class="en-inline">One-way / Irreversible</span>).</p>
-                    <div class="p-3 bg-slate-800/60 rounded border border-cyan-500/30 space-y-1">
-                        <strong class="text-cyan-300 block">متطلبات الأمان الـ 3 للهاش (مهم للامتحان!):</strong>
-                        <div>1. <strong class="text-white en-inline">Preimage Resistant (One-way):</strong> صعب تلاقي رسالة <span class="en-inline">M</span> بمعلومية <span class="en-inline">H(M)</span>.</div>
-                        <div>2. <strong class="text-white en-inline">Second Preimage Resistant:</strong> معاك رسالة <span class="en-inline">M₁</span>، مستحيل تلاقي رسالة بديلة <span class="en-inline">M₂ ≠ M₁</span> بحيث <span class="en-inline">H(M₂) = H(M₁)</span>.</div>
-                        <div>3. <strong class="text-white en-inline">Collision Resistant:</strong> مستحيل تلاقي أي رسالتين <span class="en-inline">(M₁, M₂)</span> لهم نفس الهاش (صعوبتها <span class="en-inline">2^(n/2)</span> بـ Birthday Attack).</div>
-                        <div>4. <strong class="text-white en-inline">Avalanche Effect:</strong> تغيير بت واحد في المدخل يغيّر شكل الهاش بالكامل.</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-ink-2"><div class="space-y-2"><p>دالة الهاش بتاخد مدخل بأي طول وتطلع بصمة ثابتة (<span class="en-inline">Fixed-length digest</span>) في اتجاه واحد (<span class="en-inline">One-way / Irreversible</span>).</p>
+                    <div class="p-3 bg-paper-3 rounded border border-cool/30 space-y-1"><strong class="text-cool block">متطلبات الأمان الـ 3 للهاش (مهم للامتحان!):</strong>
+                        <div>1. <strong class="text-ink en-inline">Preimage Resistant (One-way):</strong> صعب تلاقي رسالة <span class="en-inline">M</span> بمعلومية <span class="en-inline">H(M)</span>.</div>
+                        <div>2. <strong class="text-ink en-inline">Second Preimage Resistant:</strong> معاك رسالة <span class="en-inline">M₁</span>، مستحيل تلاقي رسالة بديلة <span class="en-inline">M₂ ≠ M₁</span> بحيث <span class="en-inline">H(M₂) = H(M₁)</span>.</div>
+                        <div>3. <strong class="text-ink en-inline">Collision Resistant:</strong> مستحيل تلاقي أي رسالتين <span class="en-inline">(M₁, M₂)</span> لهم نفس الهاش (صعوبتها <span class="en-inline">2^(n/2)</span> بـ Birthday Attack).</div>
+                        <div>4. <strong class="text-ink en-inline">Avalanche Effect:</strong> تغيير بت واحد في المدخل يغيّر شكل الهاش بالكامل.</div>
                     </div>
-                    <div class="p-2.5 bg-slate-800/40 rounded border border-slate-700 font-mono text-[11px]" dir="ltr">
-                        MD5 = 128-bit (Broken) | SHA-1 = 160-bit (Weak)<br/>
+                    <div class="p-2.5 bg-paper-3 rounded border border-rule-2 font-mono text-[11px]" dir="ltr">MD5 = 128-bit (Broken) | SHA-1 = 160-bit (Weak)<br/>
                         SHA-256 = 256-bit | SHA-384 = 384-bit | SHA-512 = 512-bit (Max msg: 2¹²⁸-1, Collision: 2²⁵⁶)
                     </div>
                 </div>
-                <div class="space-y-2">
-                    <div class="p-3 bg-slate-800/50 rounded border border-slate-700">
-                        <strong class="text-white block mb-1"><span class="en-inline">PRNG</span> vs <span class="en-inline">CSPRNG</span></strong>
+                <div class="space-y-2"><div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-ink block mb-1"><span class="en-inline">PRNG</span> vs <span class="en-inline">CSPRNG</span></strong>
                         <p>الـ <span class="en-inline">CSPRNG</span> مناسب لتوليد مفاتيح التشفير لأنه يحقق: <span class="en-inline">Unpredictability</span> (عدم التنبؤ)، <span class="en-inline">Backtracking Resistance</span>، و<span class="en-inline">Forward Security</span>.</p>
                     </div>
-                    <div class="p-3 bg-slate-800/50 rounded border border-emerald-700/50">
-                        <strong class="text-emerald-300 block mb-1"><span class="en-inline">HMAC (Keyed-Hash MAC)</span></strong>
-                        <p>الهاش لوحده مبيمنعش الـ <span class="en-inline">MITM</span> لأنه بدون مفتاح. الـ <span class="en-inline">HMAC</span> بيدمج الهاش مع مفتاح سري مشترك <span class="en-inline">K</span> فيضمن مع بعض: <strong class="text-white en-inline">Data Integrity + Origin Authentication</strong>.</p>
+                    <div class="p-3 bg-paper-3 rounded border border-ok/40"><strong class="text-ok block mb-1"><span class="en-inline">HMAC (Keyed-Hash MAC)</span></strong>
+                        <p>الهاش لوحده مبيمنعش الـ <span class="en-inline">MITM</span> لأنه بدون مفتاح. الـ <span class="en-inline">HMAC</span> بيدمج الهاش مع مفتاح سري مشترك <span class="en-inline">K</span> فيضمن مع بعض: <strong class="text-ink en-inline">Data Integrity + Origin Authentication</strong>.</p>
                     </div>
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
-                <figure class="concept-fig">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec3/l3_hash.webp" alt="Cryptographic Hash Function" loading="lazy" />
-                    <figcaption><span>#️⃣ آلية عمل دالة الـ Hash (أي مدخل ➔ بصمة ثابتة)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                    <figcaption><span>آلية عمل دالة الـ Hash (أي مدخل → بصمة ثابتة)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec3/l3_hmac.webp" alt="HMAC Diagram" loading="lazy" />
-                    <figcaption><span>🔐 آلية عمل HMAC (Hash + Secret Key)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                    <figcaption><span>آلية عمل HMAC (Hash + Secret Key)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
             </div>
         </div>
 
         <!-- Section 3: Symmetric vs Asymmetric & OTP -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🔄</span> 3. التشفير المتماثل (<span class="en-inline">Symmetric</span>) واللامتماثل (<span class="en-inline">Asymmetric</span>)
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">3. التشفير المتماثل (<span class="en-inline">Symmetric</span>) واللامتماثل (<span class="en-inline">Asymmetric</span>)
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300 mb-4">
-                <div class="p-4 bg-blue-950/20 border border-blue-800/40 rounded-lg">
-                    <h4 class="text-blue-300 font-bold mb-1.5"><span class="en-inline">Single-Key (Symmetric)</span></h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-ink-2 mb-4"><div class="p-4 bg-cool-soft border border-cool/40 rounded-[var(--radius-pill)]"><h4 class="text-cool font-bold mb-1.5"><span class="en-inline">Single-Key (Symmetric)</span></h4>
                     <p class="mb-1.5">نفس المفتاح السري للتشفير وفك التشفير — سريع ومناسب للبيانات الكبيرة:</p>
                     <ul class="space-y-1 list-disc list-inside">
                         <li><strong class="en-inline">Block Cipher:</strong> يشفر في بلوكات ثابتة (<span class="en-inline">AES 128-bit blocks, DES 64-bit, 3DES</span>) — ممتاز للملفات وقواعد البيانات.</li>
@@ -117,77 +94,63 @@ LEC3_DATA = {
                         <li><strong class="en-inline">One-Time Pad (OTP):</strong> أمان مطلق (<span class="en-inline">Perfect Secrecy</span>) بشرط: مفتاح عشوائي حقيقي، طوله ≥ الرسالة، يُستخدم مرة واحدة فقط، ويظل سرياً. عيبه العملي: صعوبة توليد وتوزيع مفاتيح بهذا الحجم.</li>
                     </ul>
                 </div>
-                <div class="p-4 bg-purple-950/20 border border-purple-800/40 rounded-lg">
-                    <h4 class="text-purple-300 font-bold mb-1.5"><span class="en-inline">Two-Key (Asymmetric: RSA, DH, DSA)</span></h4>
+                <div class="p-4 bg-cool-soft border border-cool/40 rounded-[var(--radius-pill)]"><h4 class="text-cool font-bold mb-1.5"><span class="en-inline">Two-Key (Asymmetric: RSA, DH, DSA)</span></h4>
                     <p class="mb-2">مفتاحين مرتبطين رياضياً (<span class="en-inline">Public Key &amp; Private Key</span>) لحل مشكلة توزيع المفاتيح:</p>
-                    <div class="space-y-1.5">
-                        <div class="p-2 bg-slate-900/80 rounded border border-slate-700">
-                            <strong class="text-cyan-300">للسرية (<span class="en-inline">Confidentiality</span>):</strong>
-                            شفر بـ <span class="en-inline text-white">Recipient's Public Key</span> ➔ يفك بـ <span class="en-inline text-emerald-300">Recipient's Private Key</span>.
+                    <div class="space-y-1.5"><div class="p-2 bg-paper-2 rounded border border-rule-2"><strong class="text-cool">للسرية (<span class="en-inline">Confidentiality</span>):</strong>
+                            شفر بـ <span class="en-inline text-ink">Recipient's Public Key</span> → يفك بـ <span class="en-inline text-ok">Recipient's Private Key</span>.
                         </div>
-                        <div class="p-2 bg-slate-900/80 rounded border border-slate-700">
-                            <strong class="text-rose-300">للتوقيع والمصادقة (<span class="en-inline">Digital Signature</span>):</strong>
-                            وقّع بـ <span class="en-inline text-white">Sender's Private Key</span> ➔ يتحقق بـ <span class="en-inline text-amber-300">Sender's Public Key</span> (يحقق <span class="en-inline">Integrity + Authentication + Non-repudiation</span>).
+                        <div class="p-2 bg-paper-2 rounded border border-rule-2"><strong class="text-bad">للتوقيع والمصادقة (<span class="en-inline">Digital Signature</span>):</strong>
+                            وقّع بـ <span class="en-inline text-ink">Sender's Private Key</span> → يتحقق بـ <span class="en-inline text-accent">Sender's Public Key</span> (يحقق <span class="en-inline">Integrity + Authentication + Non-repudiation</span>).
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- RSA & Diffie-Hellman Exam Formulas -->
-            <div class="p-4 bg-slate-950/90 border border-amber-500/40 rounded-xl text-xs text-slate-200 space-y-2">
-                <strong class="text-amber-300 block">📐 قوانين مسائل <span class="en-inline">RSA</span> و <span class="en-inline">Diffie-Hellman</span> (أساسية في فاينال 2023):</strong>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-[11px]" dir="ltr">
-                    <div class="p-2.5 bg-slate-900 rounded border border-slate-800">
-                        <span class="text-cyan-400 font-bold block mb-1">RSA Equations:</span>
+            <div class="p-4 bg-paper-3 border border-accent/40 rounded-[var(--radius-card)] text-xs text-ink-2 space-y-2"><strong class="text-accent block">قوانين مسائل <span class="en-inline">RSA</span> و <span class="en-inline">Diffie-Hellman</span> (أساسية في فاينال 2023):</strong>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-[11px]" dir="ltr"><div class="p-2.5 bg-paper-2 rounded border border-rule"><span class="text-cool font-bold block mb-1">RSA Equations:</span>
                         • n = p × q , φ(n) = (p - 1)(q - 1)<br/>
                         • Public exponent e, Private exponent d: e × d ≡ 1 (mod φ(n))<br/>
                         • Encrypt: C = Mᵉ mod n | Decrypt: M = Cᵈ mod n
                     </div>
-                    <div class="p-2.5 bg-slate-900 rounded border border-slate-800">
-                        <span class="text-emerald-400 font-bold block mb-1">Diffie-Hellman Key Exchange:</span>
+                    <div class="p-2.5 bg-paper-2 rounded border border-rule"><span class="text-ok font-bold block mb-1">Diffie-Hellman Key Exchange:</span>
                         • Public prime q, primitive root α (&lt; q)<br/>
                         • Public keys: Y_A = α^{X_A} mod q , Y_B = α^{X_B} mod q<br/>
                         • Shared Secret Key: K = (Y_B)^{X_A} mod q = (Y_A)^{X_B} mod q
                     </div>
                 </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
-                <figure class="concept-fig">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec3/l3_symmetric.webp" alt="Symmetric Encryption" loading="lazy" />
-                    <figcaption><span>🔑 Symmetric</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Symmetric</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec3/l3_block_cipher.webp" alt="Block Cipher" loading="lazy" />
-                    <figcaption><span>🧱 Block Cipher</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Block Cipher</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec3/l3_stream_cipher.webp" alt="Stream Cipher" loading="lazy" />
-                    <figcaption><span>🌊 Stream Cipher</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Stream Cipher</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec3/l3_asym_conf.webp" alt="Asymmetric Confidentiality" loading="lazy" />
-                    <figcaption><span>🔒 Confidentiality</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Confidentiality</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec3/l3_asym_auth.webp" alt="Digital Signature" loading="lazy" />
-                    <figcaption><span>✍️ Digital Sig</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Digital Sig</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
             </div>
         </div>
 
         <!-- Section 4: Attacks & Evaluation -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>⚡</span> 4. الهجمات على التشفير ومعايير تقييم الخوارزميات
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">4. الهجمات على التشفير ومعايير تقييم الخوارزميات
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700">
-                    <strong class="text-rose-300 block mb-1"><span class="en-inline">Brute-Force vs Cryptanalysis</span></strong>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-ink-2"><div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-bad block mb-1"><span class="en-inline">Brute-Force vs Cryptanalysis</span></strong>
                     • <span class="en-inline">Brute-Force</span>: تجربة كل المفاتيح الممكنة (الحل: زيادة طول المفتاح <span class="en-inline">Key Length</span>).<br/>
                     • <span class="en-inline">Cryptanalysis</span>: استغلال ثغرات رياضية أو أنماط إحصائية في الخوارزمية نفسها.
                 </div>
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700">
-                    <strong class="text-cyan-300 block mb-1">معايير التقييم الـ 4 (<span class="en-inline">Evaluation Criteria</span>):</strong>
+                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-cool block mb-1">معايير التقييم الـ 4 (<span class="en-inline">Evaluation Criteria</span>):</strong>
                     1. <span class="en-inline">Level of Security</span> (مقاومة الهجمات) · 2. <span class="en-inline">Functionality</span> · 3. <span class="en-inline">Performance</span> (السرعة والذاكرة) · 4. <span class="en-inline">Ease of Implementation</span>.
                 </div>
             </div>
@@ -205,24 +168,19 @@ LEC3_DATA = {
         {"title": "RSA & DH Core Formulas", "content": "RSA: e·d ≡ 1 mod φ(n) و M = Cᵈ mod n. DH: Y = αˣ mod q و K = Y_other^X_mine mod q."}
     ],
     "memory_drills_html": """
-    <div class="p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-4 ar-block">
-        <h3 class="text-lg font-bold text-cyan-300 flex items-center gap-2">
-            <span>🧠</span> إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
+    <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-cool/30 space-y-4 ar-block"><h3 class="text-lg font-bold text-cool flex items-center gap-2">إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
         </h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-300">
-            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-                <strong class="text-amber-300 block">1. قاعدة يدك لمفاتيح الـ <span class="en-inline">Asymmetric</span> (عمرك ما هتتلخبط!):</strong>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-ink-2"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-accent block">1. قاعدة يدك لمفاتيح الـ <span class="en-inline">Asymmetric</span> (عمرك ما هتتلخبط!):</strong>
                 <p>اسأل: <strong>إنت عايز تحفظ سر ولا تمضي؟</strong></p>
                 <ul class="list-disc list-inside space-y-1">
                     <li>لو تحط سر في صندوق بريد صاحبتك: بتقفله بقفلها العام (<span class="en-inline">Recipient Public</span>) وهي تفتحه بمفتاحها (<span class="en-inline">Recipient Private</span>).</li>
                     <li>لو هتمضي شيك: بتمضي بقلمك الخاص (<span class="en-inline">Sender Private</span>) وأي حد يطابق الإمضا (<span class="en-inline">Sender Public</span>).</li>
                 </ul>
             </div>
-            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-                <strong class="text-emerald-300 block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-ok block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
                 <ul class="space-y-1.5">
-                    <li>✅ حل بإيدك مسألة <span class="en-inline">RSA</span> (<span class="en-inline">n=35, e=5, C=10</span>) ومسألة <span class="en-inline">DH</span> (<span class="en-inline">q=11, α=2</span>) من تاب <span class="en-inline">Solved Finals</span>.</li>
-                    <li>✅ احفظ أرقام الهاش: <span class="en-inline">MD5(128) · SHA-1(160) · SHA-256 · SHA-512</span> (نص الـ 512 في الـ Collision = <span class="en-inline">2²⁵⁶</span>).</li>
+                    <li>حل بإيدك مسألة <span class="en-inline">RSA</span> (<span class="en-inline">n=35, e=5, C=10</span>) ومسألة <span class="en-inline">DH</span> (<span class="en-inline">q=11, α=2</span>) من تاب <span class="en-inline">Solved Finals</span>.</li>
+                    <li>احفظ أرقام الهاش: <span class="en-inline">MD5(128) · SHA-1(160) · SHA-256 · SHA-512</span> (نص الـ 512 في الـ Collision = <span class="en-inline">2²⁵⁶</span>).</li>
                 </ul>
             </div>
         </div>

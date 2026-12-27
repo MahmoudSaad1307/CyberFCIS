@@ -9,151 +9,127 @@ LEC8_DATA = {
     "faculty": "Faculty of Computer & Information Sciences, Ain Shams University",
     "badge": "L8: Payloads, Stuxnet, AV Generations & EDR",
     "summary_html": """
-    <div class="space-y-6 ar-block">
-        <!-- Exam Hotspots Banner -->
-        <div class="p-5 rounded-xl bg-gradient-to-l from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/50">
-            <h3 class="text-lg font-bold text-amber-300 mb-2 flex items-center gap-2">
-                <span>🎯</span> توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L8</span>)
+    <div class="space-y-6 ar-block"><!-- Exam Hotspots Banner -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-accent/50"><h3 class="text-lg font-bold text-accent mb-2 flex items-center gap-2">توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L8</span>)
             </h3>
-            <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-200">
-                <li><strong>فخ امتحان 2025 (Q1.5 — <span class="text-rose-400">False</span>!):</strong> جملة <span class="en-inline">"All malware payloads are designed to steal data."</span> غلط 100%! لأن الـ <span class="en-inline">Payloads</span> أربع عائلات: <span class="en-inline">System Corruption</span> (تدمير زي Chernobyl/Shamoon + Ransomware)، <span class="en-inline">Bots/Zombies</span> (تعدين وDDoS)، <span class="en-inline">Information Theft</span> (سرقة)، و<span class="en-inline">Stealthing</span> (إخفاء).</li>
+            <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-ink-2">
+                <li><strong>فخ امتحان 2025 (Q1.5 — <span class="text-bad">False</span>!):</strong> جملة <span class="en-inline">"All malware payloads are designed to steal data."</span> غلط 100%! لأن الـ <span class="en-inline">Payloads</span> أربع عائلات: <span class="en-inline">System Corruption</span> (تدمير زي Chernobyl/Shamoon + Ransomware)، <span class="en-inline">Bots/Zombies</span> (تعدين وDDoS)، <span class="en-inline">Information Theft</span> (سرقة)، و<span class="en-inline">Stealthing</span> (إخفاء).</li>
                 <li><strong>التفريق بين الـ <span class="en-inline">Payloads</span>:</strong> <span class="en-inline">Crypto Ransomware</span> (تشفير) vs <span class="en-inline">Locker</span> (قفل OS) vs <span class="en-inline">Leakware</span> (ابتزاز مزدوج بنشر البيانات) vs <span class="en-inline">Scareware</span> (نوافذ خوف مزيفة)؛ و<span class="en-inline">Rootkit</span> (إخفاء العمليات والصلاحيات) vs <span class="en-inline">Keylogger</span> vs <span class="en-inline">Botnet</span>.</li>
-                <li><strong>أجيال الـ <span class="en-inline">Antivirus</span> الـ 4:</strong> <span class="en-inline">1st Signature</span> (فاشل ضد Zero-day و Fileless) ➔ <span class="en-inline">2nd Heuristic</span> (تحليل ثابت للكود) ➔ <span class="en-inline">3rd Behavior / Sandbox</span> (عيبها Sandbox-aware &amp; Overhead) ➔ <span class="en-inline">4th AI / EDR</span>.</li>
+                <li><strong>أجيال الـ <span class="en-inline">Antivirus</span> الـ 4:</strong> <span class="en-inline">1st Signature</span> (فاشل ضد Zero-day و Fileless) → <span class="en-inline">2nd Heuristic</span> (تحليل ثابت للكود) → <span class="en-inline">3rd Behavior / Sandbox</span> (عيبها Sandbox-aware &amp; Overhead) → <span class="en-inline">4th AI / EDR</span>.</li>
             </ul>
         </div>
 
         <!-- Section 1: 4 Payload Families -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>💣</span> 1. تصنيف الـ <span class="en-inline">Malware</span> حسب الـ <span class="en-inline">Payload</span> (4 عائلات)
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">1. تصنيف الـ <span class="en-inline">Malware</span> حسب الـ <span class="en-inline">Payload</span> (4 عائلات)
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div class="p-4 bg-rose-950/20 border border-rose-800/40 rounded-lg space-y-1.5">
-                    <strong class="text-rose-300 text-sm block">1. <span class="en-inline">System Corruption &amp; Ransomware</span></strong>
-                    <div>• <strong class="text-white">التدمير:</strong> مثل <strong class="en-inline">Chernobyl / CIH (1998)</strong> (استخدم <span class="en-inline">Spacefiller</span> ومسح أول 1MB من الـ MBR يوم 26 أبريل)، و<strong class="en-inline">Shamoon (2012)</strong> (مسح 30 ألف جهاز في أرامكو).</div>
-                    <div>• <strong class="text-white en-inline">Crypto Ransomware:</strong> يشفر الملفات ويطلب فدية (<span class="en-inline">WannaCry</span>).</div>
-                    <div>• <strong class="text-white en-inline">Locker Ransomware:</strong> يقفل النظام بالكامل برسالة مزيفة (<span class="en-inline">Reveton</span>).</div>
-                    <div>• <strong class="text-white en-inline">Scareware:</strong> تحذيرات كاذبة لبيع برامج وهمية؛ <strong class="text-white en-inline">Leakware:</strong> يسرق ويشفر ويهدد بالنشر (<span class="en-inline">Double Extortion</span>).</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-ink-2"><div class="p-4 bg-bad-soft border border-bad/40 rounded-[var(--radius-pill)] space-y-1.5"><strong class="text-bad text-sm block">1. <span class="en-inline">System Corruption &amp; Ransomware</span></strong>
+                    <div>• <strong class="text-ink">التدمير:</strong> مثل <strong class="en-inline">Chernobyl / CIH (1998)</strong> (استخدم <span class="en-inline">Spacefiller</span> ومسح أول 1MB من الـ MBR يوم 26 أبريل)، و<strong class="en-inline">Shamoon (2012)</strong> (مسح 30 ألف جهاز في أرامكو).</div>
+                    <div>• <strong class="text-ink en-inline">Crypto Ransomware:</strong> يشفر الملفات ويطلب فدية (<span class="en-inline">WannaCry</span>).</div>
+                    <div>• <strong class="text-ink en-inline">Locker Ransomware:</strong> يقفل النظام بالكامل برسالة مزيفة (<span class="en-inline">Reveton</span>).</div>
+                    <div>• <strong class="text-ink en-inline">Scareware:</strong> تحذيرات كاذبة لبيع برامج وهمية؛ <strong class="text-ink en-inline">Leakware:</strong> يسرق ويشفر ويهدد بالنشر (<span class="en-inline">Double Extortion</span>).</div>
                 </div>
-                <div class="p-4 bg-amber-950/20 border border-amber-800/40 rounded-lg space-y-1.5">
-                    <strong class="text-amber-300 text-sm block">2. <span class="en-inline">Bots, Zombies &amp; Cryptojacking</span></strong>
+                <div class="p-4 bg-accent-soft border border-accent/40 rounded-[var(--radius-pill)] space-y-1.5"><strong class="text-accent text-sm block">2. <span class="en-inline">Bots, Zombies &amp; Cryptojacking</span></strong>
                     <div>• الـ <strong class="en-inline">Botnet</strong> شبكة أجهزة مخترقة (<span class="en-inline">Zombies/Bots</span>) بيتحكم فيها <span class="en-inline">Bot Herder</span> عبر خادم <span class="en-inline">C2</span> لشن <span class="en-inline">DDoS</span> أو Spam.</div>
                     <div>• الـ <strong class="en-inline">Cryptojacking</strong> استغلال موارد الضحية بدون إذن لتعدين العملات الرقمية (أعراضه: <span class="en-inline">High CPU/GPU, Overheating, Slow PC, High electricity</span>).</div>
                 </div>
-                <div class="p-4 bg-blue-950/20 border border-blue-800/40 rounded-lg space-y-1.5">
-                    <strong class="text-blue-300 text-sm block">3. <span class="en-inline">Information Theft</span></strong>
-                    <div>• <strong class="text-white en-inline">Keyloggers:</strong> تسجيل كل ضغطات الكيبورد (سوفتوير أو هاردوير).</div>
-                    <div>• <strong class="text-white en-inline">Spyware:</strong> سرقة سجل التصفح، لقطات شاشة، وكاميرا/مايك.</div>
-                    <div>• <strong class="text-white en-inline">Data Exfiltration / Stealers:</strong> مثل <strong class="en-inline">RedLine Stealer</strong> (يُباع كـ <span class="en-inline">MaaS</span> لسرقة باسوردات المتصفح ومحافظ الكريبتو).</div>
+                <div class="p-4 bg-cool-soft border border-cool/40 rounded-[var(--radius-pill)] space-y-1.5"><strong class="text-cool text-sm block">3. <span class="en-inline">Information Theft</span></strong>
+                    <div>• <strong class="text-ink en-inline">Keyloggers:</strong> تسجيل كل ضغطات الكيبورد (سوفتوير أو هاردوير).</div>
+                    <div>• <strong class="text-ink en-inline">Spyware:</strong> سرقة سجل التصفح، لقطات شاشة، وكاميرا/مايك.</div>
+                    <div>• <strong class="text-ink en-inline">Data Exfiltration / Stealers:</strong> مثل <strong class="en-inline">RedLine Stealer</strong> (يُباع كـ <span class="en-inline">MaaS</span> لسرقة باسوردات المتصفح ومحافظ الكريبتو).</div>
                 </div>
-                <div class="p-4 bg-purple-950/20 border border-purple-800/40 rounded-lg space-y-1.5">
-                    <strong class="text-purple-300 text-sm block">4. <span class="en-inline">Stealthing</span> (داعم للبقاء متخفياً)</strong>
-                    <div>• <strong class="text-white en-inline">Rootkits:</strong> يخفي العمليات والملفات والحسابات الخبيثة من <span class="en-inline">Task Manager</span> وأدوات الحماية باعتراض الـ <span class="en-inline">OS calls</span>.</div>
-                    <div>• <strong class="text-white en-inline">Backdoor (Trapdoor):</strong> باب خلفي يتخطى المصادقة (<span class="en-inline">Reverse shell / Listening port</span>)، و<span class="en-inline">Maintenance Hook</span> يستخدمه المبرمجون للاختبار.</div>
+                <div class="p-4 bg-cool-soft border border-cool/40 rounded-[var(--radius-pill)] space-y-1.5"><strong class="text-cool text-sm block">4. <span class="en-inline">Stealthing</span> (داعم للبقاء متخفياً)</strong>
+                    <div>• <strong class="text-ink en-inline">Rootkits:</strong> يخفي العمليات والملفات والحسابات الخبيثة من <span class="en-inline">Task Manager</span> وأدوات الحماية باعتراض الـ <span class="en-inline">OS calls</span>.</div>
+                    <div>• <strong class="text-ink en-inline">Backdoor (Trapdoor):</strong> باب خلفي يتخطى المصادقة (<span class="en-inline">Reverse shell / Listening port</span>)، و<span class="en-inline">Maintenance Hook</span> يستخدمه المبرمجون للاختبار.</div>
                 </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
-                <figure class="concept-fig">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec8/l8_chernobyl.webp" alt="Chernobyl CIH Virus" loading="lazy" />
-                    <figcaption><span>☢️ Chernobyl (CIH)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Chernobyl (CIH)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec8/l8_shamoon.webp" alt="Shamoon Aramco Attack" loading="lazy" />
-                    <figcaption><span>🛢️ Shamoon (Aramco)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Shamoon (Aramco)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec8/l8_wannacry.webp" alt="WannaCry Crypto Ransomware" loading="lazy" />
-                    <figcaption><span>🔒 WannaCry (Crypto)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>WannaCry (Crypto)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec8/l8_reveton.webp" alt="Reveton Locker Ransomware" loading="lazy" />
-                    <figcaption><span>🚫 Reveton (Locker)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Reveton (Locker)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec8/l8_scareware.webp" alt="Scareware Warning Signs" loading="lazy" />
-                    <figcaption><span>😱 Scareware Fake Alert</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Scareware Fake Alert</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec8/l8_leakware.webp" alt="Leakware Double Extortion" loading="lazy" />
-                    <figcaption><span>📤 Leakware (ابتزاز مزدوج)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Leakware (ابتزاز مزدوج)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec8/l8_botnet.webp" alt="Botnet C2 Architecture" loading="lazy" />
-                    <figcaption><span>🤖 Botnet &amp; Zombies</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Botnet &amp; Zombies</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec8/l8_cryptojacking.webp" alt="Cryptojacking" loading="lazy" />
-                    <figcaption><span>⛏️ Cryptojacking</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Cryptojacking</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec8/l8_redline.webp" alt="RedLine Stealer" loading="lazy" />
-                    <figcaption><span>🕵️ RedLine Stealer</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>RedLine Stealer</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec8/l8_rootkit.webp" alt="Rootkit Stealthing" loading="lazy" />
-                    <figcaption><span>🥷 Rootkit (إخفاء)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Rootkit (إخفاء)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
             </div>
         </div>
 
         <!-- Section 2: APTs, Stuxnet & Exploit Kits -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🎯</span> 2. التهديدات المستمرة (<span class="en-inline">APT</span>)، <span class="en-inline">Stuxnet</span>، و <span class="en-inline">Exploit Kits</span>
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">2. التهديدات المستمرة (<span class="en-inline">APT</span>)، <span class="en-inline">Stuxnet</span>، و <span class="en-inline">Exploit Kits</span>
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700 space-y-1">
-                    <strong class="text-cyan-300 block"><span class="en-inline">APT &amp; Case Study: Stuxnet (2010)</span></strong>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-ink-2"><div class="p-3 bg-paper-3 rounded border border-rule-2 space-y-1"><strong class="text-cool block"><span class="en-inline">APT &amp; Case Study: Stuxnet (2010)</span></strong>
                     <p>الـ <span class="en-inline">APT</span> هجوم طويل المدى وممول من دول (<span class="en-inline">Targeted, Stealthy, Persistent, Resourceful</span>). أشهر مثال <strong class="en-inline">Stuxnet</strong> الذي استهدف مفاعل نطنز بإيران عبر فلاشات <span class="en-inline">USB</span> و<span class="en-inline">Zero-days</span> و<span class="en-inline">PLC Rootkit</span> لتخريب أجهزة الطرد المركزي مع إظهار قراءات طبيعية للمراقبين.</p>
                 </div>
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700 space-y-1">
-                    <strong class="text-amber-300 block"><span class="en-inline">Exploit Kits (Crimeware)</span></strong>
+                <div class="p-3 bg-paper-3 rounded border border-rule-2 space-y-1"><strong class="text-accent block"><span class="en-inline">Exploit Kits (Crimeware)</span></strong>
                     <p>أدوات جاهزة (غالباً <span class="en-inline">PHP scripts</span> على خوادم ويب مثل <span class="en-inline">Angler, Blackhole</span>) بتسمح حتى للمبتدئين بدمج ونشر هجمات تلقائية.</p>
                 </div>
             </div>
             <figure class="concept-fig mt-4 max-w-xl mx-auto">
                 <img src="assets/lec8/l8_stuxnet.webp" alt="Stuxnet Nuclear PLC Attack" loading="lazy" />
-                <figcaption><span>☢️ Stuxnet: استهداف أجهزة التحكم الصناعية PLC في مفاعل نطنز عبر USB</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                <figcaption><span>Stuxnet: استهداف أجهزة التحكم الصناعية PLC في مفاعل نطنز عبر USB</span><span class="font-mono text-cool">Zoom</span></figcaption>
             </figure>
         </div>
 
         <!-- Section 3: 4 Generations of Anti-Virus & EDR -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🛡️</span> 3. تطور مضادات الفيروسات (4 أجيال) و <span class="en-inline">Sandbox &amp; EDR</span>
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">3. تطور مضادات الفيروسات (4 أجيال) و <span class="en-inline">Sandbox &amp; EDR</span>
             </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300 mb-3">
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700">
-                    <strong class="text-cyan-300 block">1st Gen: <span class="en-inline">Signature-Based</span></strong>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-ink-2 mb-3"><div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-cool block">1st Gen: <span class="en-inline">Signature-Based</span></strong>
                     يقارن الملف على القرص بقاعدة بصمات معروفة.
-                    <br/><span class="text-emerald-300">الميزة:</span> دقة عالية، <span class="en-inline">Low False Positives</span>، خفيف.
-                    <br/><span class="text-rose-300">العيب:</span> يفشل ضد <strong class="en-inline">Zero-day</strong>، <strong class="en-inline">Polymorphic/Metamorphic</strong>، و<strong class="en-inline">Fileless</strong>.
+                    <br/><span class="text-ok">الميزة:</span> دقة عالية، <span class="en-inline">Low False Positives</span>، خفيف.
+                    <br/><span class="text-bad">العيب:</span> يفشل ضد <strong class="en-inline">Zero-day</strong>، <strong class="en-inline">Polymorphic/Metamorphic</strong>، و<strong class="en-inline">Fileless</strong>.
                 </div>
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700">
-                    <strong class="text-blue-300 block">2nd Gen: <span class="en-inline">Heuristic-Based</span></strong>
+                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-cool block">2nd Gen: <span class="en-inline">Heuristic-Based</span></strong>
                     تحليل ثابت للكود والمنطق (<span class="en-inline">Static Analysis</span>) للبحث عن أوامر مشبوهة بدون تشغيله. يكتشف الـ <span class="en-inline">Polymorphic</span> لكنه أبطأ وقد يعطي <span class="en-inline">False Positives</span>.
                 </div>
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700">
-                    <strong class="text-purple-300 block">3rd Gen: <span class="en-inline">Behavior-Based &amp; Sandbox</span></strong>
+                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-cool block">3rd Gen: <span class="en-inline">Behavior-Based &amp; Sandbox</span></strong>
                     يراقب سلوك البرنامج وقت التشغيل (<span class="en-inline">Dynamic</span>) مقارنة بالـ <span class="en-inline">Baseline</span> داخل بيئة معزولة (<span class="en-inline">Sandbox / VM</span>). يكشف <span class="en-inline">Zero-day &amp; Fileless</span>، لكن عيبه استهلاك الموارد ووجود <strong class="en-inline">Sandbox-aware Malware</strong> (بيفحص الـ VM أو حركة الماوس ويقف ساكت!).
                 </div>
-                <div class="p-3 bg-emerald-950/20 border border-emerald-700/50 rounded">
-                    <strong class="text-emerald-300 block">4th Gen: <span class="en-inline">AI + EDR (Endpoint Detection &amp; Response)</span></strong>
+                <div class="p-3 bg-ok-soft border border-ok/40 rounded"><strong class="text-ok block">4th Gen: <span class="en-inline">AI + EDR (Endpoint Detection &amp; Response)</span></strong>
                     يدمج كل الأجيال السابقة مع الذكاء الاصطناعي، ويربط بيانات كل الأجهزة (<span class="en-inline">Endpoints</span>) مركزياً لعزل الجهاز المصاب وقتل العمليات المشبوهة تلقائياً.
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
-                <figure class="concept-fig">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec8/l8_av_gen.webp" alt="Signature vs Heuristic AV" loading="lazy" />
-                    <figcaption><span>🧬 تطور أجيال الـ Antivirus</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                    <figcaption><span>تطور أجيال الـ Antivirus</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec8/l8_sandbox.webp" alt="Sandbox Analysis VM" loading="lazy" />
-                    <figcaption><span>📦 Sandbox: تشغيل معزول لمراقبة السلوك</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                    <figcaption><span>Sandbox: تشغيل معزول لمراقبة السلوك</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec8/l8_edr.webp" alt="EDR Endpoint Detection and Response" loading="lazy" />
-                    <figcaption><span>🛡️ EDR: مراقبة واستجابة مركزية</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                    <figcaption><span>EDR: مراقبة واستجابة مركزية</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
             </div>
         </div>
@@ -165,26 +141,21 @@ LEC8_DATA = {
         {"title": "Crypto vs Locker vs Leakware", "content": "Crypto = يشفر ملفاتك (WannaCry). Locker = يقفل الويندوز (Reveton). Leakware = يسرق + يشفر + يهدد بالنشر."},
         {"title": "Chernobyl vs Shamoon", "content": "Chernobyl (CIH) = مسح MBR يوم 26 أبريل بـ Spacefiller. Shamoon = مسح 30 ألف جهاز في أرامكو 2012."},
         {"title": "Rootkit vs Keylogger vs Botnet", "content": "Rootkit = يأخذ صلاحية Admin ويختفي من النظام. Keylogger = يسجل الكيبورد. Botnet = جيش أجهزة للـ DDoS."},
-        {"title": "4 AV Generations", "content": "1. Signature (بصمة) ➔ 2. Heuristic (تحليل كود ثابت) ➔ 3. Behavior/Sandbox (مراقبة سلوك) ➔ 4. AI + EDR (استجابة شاملة)."},
+        {"title": "4 AV Generations", "content": "1. Signature (بصمة) → 2. Heuristic (تحليل كود ثابت) → 3. Behavior/Sandbox (مراقبة سلوك) → 4. AI + EDR (استجابة شاملة)."},
         {"title": "Sandbox-Aware Tricks", "content": "المالوير بيكتشف الـ VM (قلة RAM/CPU، عدم حركة الماوس، ملفات VMware) فيعمل نفسه بريء!"},
         {"title": "Stuxnet Targets", "content": "USB Autorun + Zero-days + PLC Rootkit لتدمير أجهزة الطرد المركزي النووية فيزيائياً."}
     ],
     "memory_drills_html": """
-    <div class="p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-4 ar-block">
-        <h3 class="text-lg font-bold text-cyan-300 flex items-center gap-2">
-            <span>🧠</span> إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
+    <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-cool/30 space-y-4 ar-block"><h3 class="text-lg font-bold text-cool flex items-center gap-2">إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
         </h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-300">
-            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-                <strong class="text-amber-300 block">1. سلم أجيال الأنتي فيرس في 4 كلمات:</strong>
-                <p class="font-mono text-cyan-300" dir="ltr">Signature (Past) → Heuristic (Code) → Behavior (Action) → EDR (All + AI)</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-ink-2"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-accent block">1. سلم أجيال الأنتي فيرس في 4 كلمات:</strong>
+                <p class="font-mono text-cool" dir="ltr">Signature (Past) → Heuristic (Code) → Behavior (Action) → EDR (All + AI)</p>
                 <p>افتكر قاعدة عامة في الامتحان: أي أداة بتعتمد على <strong><span class="en-inline">Signature</span></strong> بتفشل قدام <strong><span class="en-inline">Zero-day</span></strong> (سواء AV أو IDS!).</p>
             </div>
-            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-                <strong class="text-emerald-300 block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-ok block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
                 <ul class="space-y-1.5">
-                    <li>✅ حل الـ 3 سيناريوهات اللي في آخر سلايد المحاضرة: (<span class="en-inline">Spyware/Stealer</span>، <span class="en-inline">Adware</span>، <span class="en-inline">Leakware/Double Extortion</span>).</li>
-                    <li>✅ افتكر فخ 2025: مش كل <span class="en-inline">Malware Payload</span> معمول لسرقة البيانات!</li>
+                    <li>حل الـ 3 سيناريوهات اللي في آخر سلايد المحاضرة: (<span class="en-inline">Spyware/Stealer</span>، <span class="en-inline">Adware</span>، <span class="en-inline">Leakware/Double Extortion</span>).</li>
+                    <li>افتكر فخ 2025: مش كل <span class="en-inline">Malware Payload</span> معمول لسرقة البيانات!</li>
                 </ul>
             </div>
         </div>

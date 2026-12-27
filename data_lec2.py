@@ -9,169 +9,135 @@ LEC2_DATA = {
     "faculty": "Faculty of Computer & Information Sciences, Ain Shams University",
     "badge": "L2: Actors, Surfaces & Frameworks",
     "summary_html": """
-    <div class="space-y-6 ar-block">
-        <!-- Exam Hotspots Banner -->
-        <div class="p-5 rounded-xl bg-gradient-to-l from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/50">
-            <h3 class="text-lg font-bold text-amber-300 mb-2 flex items-center gap-2">
-                <span>🎯</span> توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L2</span>)
+    <div class="space-y-6 ar-block"><!-- Exam Hotspots Banner -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-accent/50"><h3 class="text-lg font-bold text-accent mb-2 flex items-center gap-2">توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L2</span>)
             </h3>
-            <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-200">
-                <li><strong><span class="en-inline text-cyan-300">STRIDE Model</span> (مضمون في الامتحانات!):</strong> ربط كل حرف بالانتهاك بتاعه — مثلاً <span class="en-inline">Tampering</span> = تعديل البيانات بدون إذن (<span class="en-inline">Integrity</span>) — جه نصاً في امتحان 2023/سابق!</li>
+            <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-ink-2">
+                <li><strong><span class="en-inline text-cool">STRIDE Model</span> (مضمون في الامتحانات!):</strong> ربط كل حرف بالانتهاك بتاعه — مثلاً <span class="en-inline">Tampering</span> = تعديل البيانات بدون إذن (<span class="en-inline">Integrity</span>) — جه نصاً في امتحان 2023/سابق!</li>
                 <li><strong>دوافع الـ <span class="en-inline">Threat Actors</span>:</strong> سيناريو هجوم فدية على مستشفى = <span class="en-inline">Cybercriminal</span> (هدف مادي)، مقابل <span class="en-inline">Hacktivist</span> (هدف سياسي/اجتماعي)، مقابل <span class="en-inline">Nation-State / APT</span> (تجسس وتخريب طويل المدى).</li>
                 <li><strong>مقارنة <span class="en-inline">Attack Surface</span> vs <span class="en-inline">Threat Vector</span>:</strong> الـ <span class="en-inline">Surface</span> هو المكان (Where)، والـ <span class="en-inline">Vector</span> هو الطريقة (How).</li>
-                <li><strong><span class="en-inline">NIST CSF 2.0</span>:</strong> الوظيفة السادسة الجديدة <span class="en-inline text-amber-300">Govern (GV)</span> وباقي الوظائف الخمس.</li>
+                <li><strong><span class="en-inline">NIST CSF 2.0</span>:</strong> الوظيفة السادسة الجديدة <span class="en-inline text-accent">Govern (GV)</span> وباقي الوظائف الخمس.</li>
             </ul>
         </div>
 
         <!-- Section 1: Hacker Types -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🎭</span> 1. أنواع الهاكرز (<span class="en-inline">Types of Hackers</span>)
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">1. أنواع الهاكرز (<span class="en-inline">Types of Hackers</span>)
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                <div class="p-4 bg-emerald-950/20 border border-emerald-800/40 rounded-lg">
-                    <h4 class="text-emerald-400 font-bold mb-1"><span class="en-inline">White-Hat Hackers</span></h4>
-                    <span class="text-[11px] text-emerald-300 font-mono block mb-1.5">Authorized (مصرح لهم)</span>
-                    <p class="text-slate-300">بيشتغلوا بتصريح رسمي من المؤسسة لاكتشاف الثغرات وسدها وحماية النظام.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs"><div class="p-4 bg-ok-soft border border-ok/40 rounded-[var(--radius-pill)]"><h4 class="text-ok font-bold mb-1"><span class="en-inline">White-Hat Hackers</span></h4>
+                    <span class="text-[11px] text-ok font-mono block mb-1.5">Authorized (مصرح لهم)</span>
+                    <p class="text-ink-2">بيشتغلوا بتصريح رسمي من المؤسسة لاكتشاف الثغرات وسدها وحماية النظام.</p>
                 </div>
-                <div class="p-4 bg-rose-950/20 border border-rose-800/40 rounded-lg">
-                    <h4 class="text-rose-400 font-bold mb-1"><span class="en-inline">Black-Hat Hackers</span></h4>
-                    <span class="text-[11px] text-rose-300 font-mono block mb-1.5">Unauthorized (غير مصرح + نية خبيثة)</span>
-                    <p class="text-slate-300">بيقتحموا الأنظمة بدون إذن لكسر الـ <span class="en-inline">CIA triad</span> بغرض السرقة أو الفدية أو التخريب.</p>
+                <div class="p-4 bg-bad-soft border border-bad/40 rounded-[var(--radius-pill)]"><h4 class="text-bad font-bold mb-1"><span class="en-inline">Black-Hat Hackers</span></h4>
+                    <span class="text-[11px] text-bad font-mono block mb-1.5">Unauthorized (غير مصرح + نية خبيثة)</span>
+                    <p class="text-ink-2">بيقتحموا الأنظمة بدون إذن لكسر الـ <span class="en-inline">CIA triad</span> بغرض السرقة أو الفدية أو التخريب.</p>
                 </div>
-                <div class="p-4 bg-amber-950/20 border border-amber-800/40 rounded-lg">
-                    <h4 class="text-amber-400 font-bold mb-1"><span class="en-inline">Gray-Hat Hackers</span></h4>
-                    <span class="text-[11px] text-amber-300 font-mono block mb-1.5">Unauthorized + بدون تدمير</span>
-                    <p class="text-slate-300">بيدخل بدون إذن مسبق، لكن مش نيته التخريب؛ يلاقي الثغرة ويبلغ الشركة وغالباً يطلب مكافأة.</p>
+                <div class="p-4 bg-accent-soft border border-accent/40 rounded-[var(--radius-pill)]"><h4 class="text-accent font-bold mb-1"><span class="en-inline">Gray-Hat Hackers</span></h4>
+                    <span class="text-[11px] text-accent font-mono block mb-1.5">Unauthorized + بدون تدمير</span>
+                    <p class="text-ink-2">بيدخل بدون إذن مسبق، لكن مش نيته التخريب؛ يلاقي الثغرة ويبلغ الشركة وغالباً يطلب مكافأة.</p>
                 </div>
             </div>
         </div>
 
         <!-- Section 2: Threat Actors -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>👥</span> 2. تصنيف المهاجمين ودوافعهم (<span class="en-inline">Threat Actors</span>)
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">2. تصنيف المهاجمين ودوافعهم (<span class="en-inline">Threat Actors</span>)
             </h3>
-            <div class="space-y-2.5 text-xs text-slate-300">
-                <div class="p-3 bg-slate-800/40 rounded border border-slate-700/60">
-                    <strong class="text-cyan-300"><span class="en-inline">Script Kiddies</span> (مهارة ضعيفة):</strong> أشخاص غير محترفين بيستخدموا أدوات جاهزة ومجانية بشكل عشوائي بدافع الفضول أو الشهرة أو <span class="en-inline">DoS</span>.
+            <div class="space-y-2.5 text-xs text-ink-2"><div class="p-3 bg-paper-3 rounded border border-rule"><strong class="text-cool"><span class="en-inline">Script Kiddies</span> (مهارة ضعيفة):</strong> أشخاص غير محترفين بيستخدموا أدوات جاهزة ومجانية بشكل عشوائي بدافع الفضول أو الشهرة أو <span class="en-inline">DoS</span>.
                 </div>
-                <div class="p-3 bg-slate-800/40 rounded border border-slate-700/60">
-                    <strong class="text-cyan-300"><span class="en-inline">Hacktivists &amp; Cyberterrorists</span> (أيديولوجية/سياسة):</strong> الـ <span class='en-inline'>Hacktivists</span> (مثل <span class='en-inline'>Anonymous</span>) دافعهم سياسي أو اجتماعي مش الفلوس! أما <span class='en-inline'>Cyberterrorists</span> فأكثر تطرفاً وبيستهدفوا البنية التحتية الحساسة لنشر الذعر.
+                <div class="p-3 bg-paper-3 rounded border border-rule"><strong class="text-cool"><span class="en-inline">Hacktivists &amp; Cyberterrorists</span> (أيديولوجية/سياسة):</strong> الـ <span class='en-inline'>Hacktivists</span> (مثل <span class='en-inline'>Anonymous</span>) دافعهم سياسي أو اجتماعي مش الفلوس! أما <span class='en-inline'>Cyberterrorists</span> فأكثر تطرفاً وبيستهدفوا البنية التحتية الحساسة لنشر الذعر.
                 </div>
-                <div class="p-3 bg-slate-800/40 rounded border border-slate-700/60">
-                    <strong class="text-cyan-300"><span class="en-inline">Organized Cybercrime</span> (ربح مادي):</strong> عصابات منظمة كشركات هدفها الأساسي <strong>الفلوس</strong> عن طريق الـ <span class='en-inline'>Ransomware</span>، <span class='en-inline'>Phishing</span>، وبيع البيانات في <span class='en-inline'>Dark Web</span>.
+                <div class="p-3 bg-paper-3 rounded border border-rule"><strong class="text-cool"><span class="en-inline">Organized Cybercrime</span> (ربح مادي):</strong> عصابات منظمة كشركات هدفها الأساسي <strong>الفلوس</strong> عن طريق الـ <span class='en-inline'>Ransomware</span>، <span class='en-inline'>Phishing</span>، وبيع البيانات في <span class='en-inline'>Dark Web</span>.
                 </div>
-                <div class="p-3 bg-slate-800/40 rounded border border-rose-800/50">
-                    <strong class="text-rose-300"><span class="en-inline">Nation-State Attackers (APTs)</span> (تمويل دول):</strong> أجهزة استخبارات وجيوش إلكترونية بتمويل ضخم وبلا قيود وقت. بتنفذ هجمات <span class='en-inline'>Advanced Persistent Threats (APT)</span>: متقدمة (<span class='en-inline'>Zero-days</span>) ومستمرة (<span class='en-inline'>Persistent</span>) لشهور وسنين للتجسس أو التخريب.
+                <div class="p-3 bg-paper-3 rounded border border-bad/40"><strong class="text-bad"><span class="en-inline">Nation-State Attackers (APTs)</span> (تمويل دول):</strong> أجهزة استخبارات وجيوش إلكترونية بتمويل ضخم وبلا قيود وقت. بتنفذ هجمات <span class='en-inline'>Advanced Persistent Threats (APT)</span>: متقدمة (<span class='en-inline'>Zero-days</span>) ومستمرة (<span class='en-inline'>Persistent</span>) لشهور وسنين للتجسس أو التخريب.
                 </div>
-                <div class="p-3 bg-slate-800/40 rounded border border-amber-800/50">
-                    <strong class="text-amber-300"><span class="en-inline">Shadow IT &amp; Insider Threats</span> (داخلي):</strong> الـ <span class='en-inline'>Shadow IT</span> موظف بيستخدم أدوات غير مصرح بها (مثل <span class='en-inline'>Google Drive</span> شخصي) لتسهيل شغله بحسن نية فيسرّب بيانات. الـ <span class='en-inline'>Insider Threat</span> موظف بيسيء استخدام صلاحياته عمداً أو إهمالاً.
+                <div class="p-3 bg-paper-3 rounded border border-accent/40"><strong class="text-accent"><span class="en-inline">Shadow IT &amp; Insider Threats</span> (داخلي):</strong> الـ <span class='en-inline'>Shadow IT</span> موظف بيستخدم أدوات غير مصرح بها (مثل <span class='en-inline'>Google Drive</span> شخصي) لتسهيل شغله بحسن نية فيسرّب بيانات. الـ <span class='en-inline'>Insider Threat</span> موظف بيسيء استخدام صلاحياته عمداً أو إهمالاً.
                 </div>
             </div>
             <figure class="concept-fig mt-4 max-w-2xl mx-auto">
                 <img src="assets/lec2/l2_threat_actors.webp" alt="Threat Actors Spectrum" loading="lazy" />
-                <figcaption><span>👥 خريطة مقارنة أنواع المهاجمين ودوافعهم ومستوى مهاراتهم</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                <figcaption><span>خريطة مقارنة أنواع المهاجمين ودوافعهم ومستوى مهاراتهم</span><span class="font-mono text-cool">Zoom</span></figcaption>
             </figure>
         </div>
 
         <!-- Section 3: Attack Surface vs Threat Vector -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🌐</span> 3. الفرق بين <span class="en-inline">Attack Surface</span> و <span class="en-inline">Threat Vector</span>
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">3. الفرق بين <span class="en-inline">Attack Surface</span> و <span class="en-inline">Threat Vector</span>
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div class="p-4 bg-slate-800/50 rounded-lg border border-slate-700">
-                    <h4 class="text-cyan-300 font-bold mb-1"><span class="en-inline">Attack Surface (The "WHERE")</span></h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-ink-2"><div class="p-4 bg-paper-3 rounded-[var(--radius-pill)] border border-rule-2"><h4 class="text-cool font-bold mb-1"><span class="en-inline">Attack Surface (The "WHERE")</span></h4>
                     <p>مجموع كل نقاط الدخول المحتملة اللي المهاجم يقدر يستغلها (زي <span class="en-inline">Open ports, Public APIs, Web apps, Employees</span>).</p>
                 </div>
-                <div class="p-4 bg-slate-800/50 rounded-lg border border-slate-700">
-                    <h4 class="text-cyan-300 font-bold mb-1"><span class="en-inline">Threat Vector (The "HOW")</span></h4>
+                <div class="p-4 bg-paper-3 rounded-[var(--radius-pill)] border border-rule-2"><h4 class="text-cool font-bold mb-1"><span class="en-inline">Threat Vector (The "HOW")</span></h4>
                     <p>الطريقة أو الأداة الفعلية اللي المهاجم بيدخل بيها (زي <span class="en-inline">Phishing email, SQL injection, USB drive, Brute force</span>).</p>
                 </div>
             </div>
-            <div class="mt-3 p-3 bg-slate-800/30 rounded border border-cyan-500/30 text-xs text-cyan-200">
-                💡 <strong>القاعدة الذهبية:</strong> إيميل الـ <span class="en-inline">Phishing</span> هو الـ <strong class="en-inline">Threat Vector</strong> (الطريقة)، والموظف اللي بيستقبله هو جزء من الـ <strong class="en-inline">Attack Surface</strong> (مكان الدخول).
+            <div class="mt-3 p-3 bg-paper-3 rounded border border-cool/30 text-xs text-cool"><strong>القاعدة الذهبية:</strong> إيميل الـ <span class="en-inline">Phishing</span> هو الـ <strong class="en-inline">Threat Vector</strong> (الطريقة)، والموظف اللي بيستقبله هو جزء من الـ <strong class="en-inline">Attack Surface</strong> (مكان الدخول).
             </div>
         </div>
 
         <!-- Section 4: NIST CSF 2.0 -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🏛️</span> 4. إطار <span class="en-inline">NIST CSF 2.0</span> (6 وظائف أساسية)
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">4. إطار <span class="en-inline">NIST CSF 2.0</span> (6 وظائف أساسية)
             </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-slate-300">
-                <div class="p-3 bg-amber-950/20 border border-amber-700/50 rounded"><strong class="text-amber-400 block">1. <span class="en-inline">GOVERN (GV)</span> — جديد في 2.0</strong>وضع استراتيجية المخاطر، السياسات، والمسؤوليات.</div>
-                <div class="p-3 bg-blue-950/20 border border-blue-700/50 rounded"><strong class="text-blue-400 block">2. <span class="en-inline">IDENTIFY (ID)</span></strong>جرد الأصول (<span class="en-inline">Assets</span>) وتقييم المخاطر.</div>
-                <div class="p-3 bg-purple-950/20 border border-purple-700/50 rounded"><strong class="text-purple-400 block">3. <span class="en-inline">PROTECT (PR)</span></strong>تطبيق الحماية (<span class="en-inline">IAM, Encryption, Training</span>).</div>
-                <div class="p-3 bg-yellow-950/20 border border-yellow-700/50 rounded"><strong class="text-yellow-400 block">4. <span class="en-inline">DETECT (DE)</span></strong>المراقبة المستمرة واكتشاف الشذوذ (<span class="en-inline">Logs / Alerts</span>).</div>
-                <div class="p-3 bg-rose-950/20 border border-rose-700/50 rounded"><strong class="text-rose-400 block">5. <span class="en-inline">RESPOND (RS)</span></strong>التعامل مع الحوادث، الاحتواء، والتحليل.</div>
-                <div class="p-3 bg-emerald-950/20 border border-emerald-700/50 rounded"><strong class="text-emerald-400 block">6. <span class="en-inline">RECOVER (RC)</span></strong>استعادة الأنظمة والبيانات للوضع الطبيعي.</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-ink-2"><div class="p-3 bg-accent-soft border border-accent/40 rounded"><strong class="text-accent block">1. <span class="en-inline">GOVERN (GV)</span> — جديد في 2.0</strong>وضع استراتيجية المخاطر، السياسات، والمسؤوليات.</div>
+                <div class="p-3 bg-cool-soft border border-cool/40 rounded"><strong class="text-cool block">2. <span class="en-inline">IDENTIFY (ID)</span></strong>جرد الأصول (<span class="en-inline">Assets</span>) وتقييم المخاطر.</div>
+                <div class="p-3 bg-cool-soft border border-cool/40 rounded"><strong class="text-cool block">3. <span class="en-inline">PROTECT (PR)</span></strong>تطبيق الحماية (<span class="en-inline">IAM, Encryption, Training</span>).</div>
+                <div class="p-3 bg-accent-soft border border-accent/40 rounded"><strong class="text-accent block">4. <span class="en-inline">DETECT (DE)</span></strong>المراقبة المستمرة واكتشاف الشذوذ (<span class="en-inline">Logs / Alerts</span>).</div>
+                <div class="p-3 bg-bad-soft border border-bad/40 rounded"><strong class="text-bad block">5. <span class="en-inline">RESPOND (RS)</span></strong>التعامل مع الحوادث، الاحتواء، والتحليل.</div>
+                <div class="p-3 bg-ok-soft border border-ok/40 rounded"><strong class="text-ok block">6. <span class="en-inline">RECOVER (RC)</span></strong>استعادة الأنظمة والبيانات للوضع الطبيعي.</div>
             </div>
             <figure class="concept-fig mt-4 max-w-2xl mx-auto">
                 <img src="assets/lec2/l2_nist_csf.webp" alt="NIST CSF 2.0 Wheel and Categories" loading="lazy" />
-                <figcaption><span>🏛️ عجلة وجدول إطار NIST CSF 2.0 بالوظائف الست (Govern في المنتصف)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                <figcaption><span>عجلة وجدول إطار NIST CSF 2.0 بالوظائف الست (Govern في المنتصف)</span><span class="font-mono text-cool">Zoom</span></figcaption>
             </figure>
         </div>
 
         <!-- Section 5: Threat Modeling -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>📐</span> 5. نمذجة التهديدات (<span class="en-inline">Threat Modeling: STRIDE, DREAD, PASTA, ATT&amp;CK</span>)
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2"><span></span> 5. نمذجة التهديدات (<span class="en-inline">Threat Modeling: STRIDE, DREAD, PASTA, ATT&amp;CK</span>)
             </h3>
-            <p class="text-xs text-slate-300 mb-3">
-                فلسفتها: <span class="en-inline text-cyan-300 font-mono">"Think like an attacker to defend like an architect."</span> وبتجاوب على 4 أسئلة: إحنا بنبني إيه؟ إيه اللي ممكن يبوظ؟ هنتصرف إزاي؟ وعملنا شغلنا كويس قد إيه؟
+            <p class="text-xs text-ink-2 mb-3">
+                فلسفتها: <span class="en-inline text-cool font-mono">"Think like an attacker to defend like an architect."</span> وبتجاوب على 4 أسئلة: إحنا بنبني إيه؟ إيه اللي ممكن يبوظ؟ هنتصرف إزاي؟ وعملنا شغلنا كويس قد إيه؟
             </p>
-            <div class="overflow-x-auto text-xs mb-4" dir="ltr">
-                <table class="w-full text-left border border-slate-800">
-                    <thead class="bg-slate-800 text-slate-300">
+            <div class="overflow-x-auto text-xs mb-4" dir="ltr"><table class="w-full text-left border border-rule">
+                    <thead class="bg-paper-3 text-ink-2">
                         <tr>
-                            <th class="p-2 border border-slate-700">Letter</th>
-                            <th class="p-2 border border-slate-700">STRIDE Category</th>
-                            <th class="p-2 border border-slate-700">Violates</th>
-                            <th class="p-2 border border-slate-700">المعنى بالعربي + Mitigation</th>
+                            <th class="p-2 border border-rule-2">Letter</th>
+                            <th class="p-2 border border-rule-2">STRIDE Category</th>
+                            <th class="p-2 border border-rule-2">Violates</th>
+                            <th class="p-2 border border-rule-2">المعنى بالعربي + Mitigation</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-800 text-slate-300">
-                        <tr><td class="p-2 font-bold text-cyan-400">S</td><td class="p-2">Spoofing</td><td class="p-2">Authenticity</td><td class="p-2 ar-block">انتحال شخصية/IP ➔ الحل: <span class="en-inline text-emerald-300">MFA / Strong Auth</span></td></tr>
-                        <tr><td class="p-2 font-bold text-cyan-400">T</td><td class="p-2">Tampering</td><td class="p-2">Integrity</td><td class="p-2 ar-block">تعديل البيانات بدون إذن ➔ الحل: <span class="en-inline text-emerald-300">Hashes, HMAC, ACLs</span></td></tr>
-                        <tr><td class="p-2 font-bold text-cyan-400">R</td><td class="p-2">Repudiation</td><td class="p-2">Non-repudiation</td><td class="p-2 ar-block">إنكار الفعل (ومسح الـ Logs) ➔ الحل: <span class="en-inline text-emerald-300">Audit Logs, Digital Sig</span></td></tr>
-                        <tr><td class="p-2 font-bold text-cyan-400">I</td><td class="p-2">Info Disclosure</td><td class="p-2">Confidentiality</td><td class="p-2 ar-block">تسريب/كشف بيانات سرية ➔ الحل: <span class="en-inline text-emerald-300">Encryption (TLS/AES)</span></td></tr>
-                        <tr><td class="p-2 font-bold text-cyan-400">D</td><td class="p-2">Denial of Service</td><td class="p-2">Availability</td><td class="p-2 ar-block">تعطيل الخدمة وإغراق السيرفر ➔ الحل: <span class="en-inline text-emerald-300">Rate Limiting, Redundancy</span></td></tr>
-                        <tr><td class="p-2 font-bold text-cyan-400">E</td><td class="p-2">Elevation of Privilege</td><td class="p-2">Authorization</td><td class="p-2 ar-block">مستخدم عادي ياخد صلاحية Admin ➔ الحل: <span class="en-inline text-emerald-300">Least Privilege</span></td></tr>
+                    <tbody class="divide-y divide-slate-800 text-ink-2">
+                        <tr><td class="p-2 font-bold text-cool">S</td><td class="p-2">Spoofing</td><td class="p-2">Authenticity</td><td class="p-2 ar-block">انتحال شخصية/IP → الحل: <span class="en-inline text-ok">MFA / Strong Auth</span></td></tr>
+                        <tr><td class="p-2 font-bold text-cool">T</td><td class="p-2">Tampering</td><td class="p-2">Integrity</td><td class="p-2 ar-block">تعديل البيانات بدون إذن → الحل: <span class="en-inline text-ok">Hashes, HMAC, ACLs</span></td></tr>
+                        <tr><td class="p-2 font-bold text-cool">R</td><td class="p-2">Repudiation</td><td class="p-2">Non-repudiation</td><td class="p-2 ar-block">إنكار الفعل (ومسح الـ Logs) → الحل: <span class="en-inline text-ok">Audit Logs, Digital Sig</span></td></tr>
+                        <tr><td class="p-2 font-bold text-cool">I</td><td class="p-2">Info Disclosure</td><td class="p-2">Confidentiality</td><td class="p-2 ar-block">تسريب/كشف بيانات سرية → الحل: <span class="en-inline text-ok">Encryption (TLS/AES)</span></td></tr>
+                        <tr><td class="p-2 font-bold text-cool">D</td><td class="p-2">Denial of Service</td><td class="p-2">Availability</td><td class="p-2 ar-block">تعطيل الخدمة وإغراق السيرفر → الحل: <span class="en-inline text-ok">Rate Limiting, Redundancy</span></td></tr>
+                        <tr><td class="p-2 font-bold text-cool">E</td><td class="p-2">Elevation of Privilege</td><td class="p-2">Authorization</td><td class="p-2 ar-block">مستخدم عادي ياخد صلاحية Admin → الحل: <span class="en-inline text-ok">Least Privilege</span></td></tr>
                     </tbody>
                 </table>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-300">
-                <div class="p-3 bg-slate-800/40 rounded border border-slate-700">
-                    <strong class="text-white block mb-1"><span class="en-inline">DREAD</span> (مات/اتوقف)</strong>
-                    متوسط 5 عوامل: <span class="en-inline font-mono text-cyan-300">(D+R+E+A+D)/5</span> (<span class="en-inline">Damage, Reproducibility, Exploitability, Affected users, Discoverability</span>). ميكروسوفت وقفته لأنه <strong>شخصي (<span class="en-inline">Subjective</span>)</strong> ونتائجه غير متسقة.
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-ink-2"><div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-ink block mb-1"><span class="en-inline">DREAD</span> (مات/اتوقف)</strong>
+                    متوسط 5 عوامل: <span class="en-inline font-mono text-cool">(D+R+E+A+D)/5</span> (<span class="en-inline">Damage, Reproducibility, Exploitability, Affected users, Discoverability</span>). ميكروسوفت وقفته لأنه <strong>شخصي (<span class="en-inline">Subjective</span>)</strong> ونتائجه غير متسقة.
                 </div>
-                <div class="p-3 bg-slate-800/40 rounded border border-slate-700">
-                    <strong class="text-white block mb-1"><span class="en-inline">PASTA</span> (7 خطوات)</strong>
+                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-ink block mb-1"><span class="en-inline">PASTA</span> (7 خطوات)</strong>
                     <span class="en-inline">Process for Attack Simulation &amp; Threat Analysis</span> — بيركز على تأثير البزنس ومحاكاة الهجمات الواقعية.
                 </div>
-                <div class="p-3 bg-slate-800/40 rounded border border-slate-700">
-                    <strong class="text-white block mb-1"><span class="en-inline">MITRE ATT&amp;CK</span></strong>
-                    قاعدة معرفية لسلوك المهاجمين: <strong class="text-cyan-300 en-inline">Tactics</strong> (الهدف/Why)، <strong class="text-cyan-300 en-inline">Techniques</strong> (الطريقة/How)، <strong class="text-cyan-300 en-inline">Procedures</strong> (الأمر والأداة/What).
+                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-ink block mb-1"><span class="en-inline">MITRE ATT&amp;CK</span></strong>
+                    قاعدة معرفية لسلوك المهاجمين: <strong class="text-cool en-inline">Tactics</strong> (الهدف/Why)، <strong class="text-cool en-inline">Techniques</strong> (الطريقة/How)، <strong class="text-cool en-inline">Procedures</strong> (الأمر والأداة/What).
                 </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
-                <figure class="concept-fig">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec2/l2_stride.webp" alt="STRIDE Threat Modeling" loading="lazy" />
-                    <figcaption><span>📐 STRIDE Model</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>STRIDE Model</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec2/l2_dread.webp" alt="DREAD Risk Model" loading="lazy" />
-                    <figcaption><span>📊 DREAD Scoring</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>DREAD Scoring</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec2/l2_pasta.webp" alt="PASTA 7 Steps" loading="lazy" />
-                    <figcaption><span>🍝 PASTA 7-Step</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>PASTA 7-Step</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec2/l2_mitre_ttp.webp" alt="MITRE ATT&CK TTPs" loading="lazy" />
-                    <figcaption><span>🎯 MITRE ATT&amp;CK TTPs</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>MITRE ATT&amp;CK TTPs</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
             </div>
         </div>
@@ -180,7 +146,7 @@ LEC2_DATA = {
     "memory_aids": [
         {"title": "White vs Black vs Gray Hat", "content": "White = مصرح + حماية. Black = غير مصرح + تخريب. Gray = غير مصرح + بدون نية تخريب (بيبلغ الشركة)."},
         {"title": "Attack Surface vs Threat Vector", "content": "Attack Surface = المكان (WHERE — البورت، الموظف). Threat Vector = الطريقة (HOW — إيميل Phishing، SQLi)."},
-        {"title": "NIST CSF 2.0 (G-I-P-D-R-R)", "content": "Govern (GV الجديدة) ➔ Identify ➔ Protect ➔ Detect ➔ Respond ➔ Recover."},
+        {"title": "NIST CSF 2.0 (G-I-P-D-R-R)", "content": "Govern (GV الجديدة) → Identify → Protect → Detect → Respond → Recover."},
         {"title": "STRIDE (S-T-R-I-D-E)", "content": "S=Spoofing(هوية) | T=Tampering(تعديل) | R=Repudiation(إنكار) | I=Info Disclosure(تسريب) | D=DoS(تعطيل) | E=Elevation(ترقية صلاحية)."},
         {"title": "Why DREAD Was Dropped", "content": "اتوقف عشان التقييم فيه شخصي جداً (Subjective & Inconsistent) بين محلل والتاني."},
         {"title": "Threat Actors by Motive", "content": "Script Kiddie (فضول) | Hacktivist (سياسة مش فلوس) | Cybercriminal (فلوس وفدية) | Nation-State (تجسس وتخريب طويل المدى)."},
@@ -188,21 +154,16 @@ LEC2_DATA = {
         {"title": "MITRE ATT&CK (T-T-P)", "content": "Tactics = Why (الهدف) | Techniques = How (الأسلوب) | Procedures = What (الأداة/الكود الفعلي)."}
     ],
     "memory_drills_html": """
-    <div class="p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-4 ar-block">
-        <h3 class="text-lg font-bold text-cyan-300 flex items-center gap-2">
-            <span>🧠</span> إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
+    <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-cool/30 space-y-4 ar-block"><h3 class="text-lg font-bold text-cool flex items-center gap-2">إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
         </h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-300">
-            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-                <strong class="text-amber-300 block">1. قصة سريعة لحفظ <span class="en-inline">STRIDE</span> في 30 ثانية:</strong>
-                <p>تخيل حرامي دخل بنك: انتحل شخصية عميل (<strong>S</strong>poofing) ➔ عدّل في الرصيد (<strong>T</strong>ampering) ➔ أنكر إنه دخل ومسح الكاميرا (<strong>R</strong>epudiation) ➔ سرق بيانات العملاء (<strong>I</strong>nfo Disclosure) ➔ وقّف السيستم (<strong>D</strong>oS) ➔ وخد صلاحية المدير (<strong>E</strong>levation).</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-ink-2"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-accent block">1. قصة سريعة لحفظ <span class="en-inline">STRIDE</span> في 30 ثانية:</strong>
+                <p>تخيل حرامي دخل بنك: انتحل شخصية عميل (<strong>S</strong>poofing) → عدّل في الرصيد (<strong>T</strong>ampering) → أنكر إنه دخل ومسح الكاميرا (<strong>R</strong>epudiation) → سرق بيانات العملاء (<strong>I</strong>nfo Disclosure) → وقّف السيستم (<strong>D</strong>oS) → وخد صلاحية المدير (<strong>E</strong>levation).</p>
             </div>
-            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-                <strong class="text-emerald-300 block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-ok block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
                 <ul class="space-y-1.5">
-                    <li>✅ اكتب الـ 6 حروف <span class="en-inline">S-T-R-I-D-E</span> في ورقة واكتب قدام كل حرف بيكسر إيه (<span class="en-inline">Authenticity, Integrity, Non-repudiation, Confidentiality, Availability, Authorization</span>).</li>
-                    <li>✅ راجع ترتيب <span class="en-inline">NIST CSF 2.0</span> وركز على كلمة <span class="en-inline">Govern (GV)</span>.</li>
-                    <li>✅ فرّق في جملة بين <span class="en-inline">Tactics (Why)</span> و <span class="en-inline">Techniques (How)</span> و <span class="en-inline">Procedures (What)</span>.</li>
+                    <li>اكتب الـ 6 حروف <span class="en-inline">S-T-R-I-D-E</span> في ورقة واكتب قدام كل حرف بيكسر إيه (<span class="en-inline">Authenticity, Integrity, Non-repudiation, Confidentiality, Availability, Authorization</span>).</li>
+                    <li>راجع ترتيب <span class="en-inline">NIST CSF 2.0</span> وركز على كلمة <span class="en-inline">Govern (GV)</span>.</li>
+                    <li>فرّق في جملة بين <span class="en-inline">Tactics (Why)</span> و <span class="en-inline">Techniques (How)</span> و <span class="en-inline">Procedures (What)</span>.</li>
                 </ul>
             </div>
         </div>

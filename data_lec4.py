@@ -9,13 +9,10 @@ LEC4_DATA = {
     "faculty": "Faculty of Computer & Information Sciences, Ain Shams University",
     "badge": "L4: Passwords, Protocols, Tokens & Biometrics",
     "summary_html": """
-    <div class="space-y-6 ar-block">
-        <!-- Exam Hotspots Banner -->
-        <div class="p-5 rounded-xl bg-gradient-to-l from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/50">
-            <h3 class="text-lg font-bold text-amber-300 mb-2 flex items-center gap-2">
-                <span>🎯</span> توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L4</span>)
+    <div class="space-y-6 ar-block"><!-- Exam Hotspots Banner -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-accent/50"><h3 class="text-lg font-bold text-accent mb-2 flex items-center gap-2">توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L4</span>)
             </h3>
-            <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-200">
+            <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-ink-2">
                 <li><strong>مسألة حساب مساحة <span class="en-inline">Precomputed Table</span> و <span class="en-inline">Rainbow Tables</span> (امتحان 2025 Q3 — 11 درجة!):</strong> حساب <span class="en-inline">N^L × bytes/entry</span>، فكرة <span class="en-inline">Hash Chains &amp; Reduction Functions</span> لتقليل المساحة، وأهم طرق الحماية (<span class="en-inline">Salting, Argon2/bcrypt, Pepper, Length, MFA</span>).</li>
                 <li><strong>بروتوكولات المصادقة غير المتماثلة (<span class="en-inline">Asymmetric Auth Protocols</span> — امتحان 2025 Q2 &amp; 2023 Q5):</strong> تحديد هل هو <span class="en-inline">Unilateral</span> (طرف واحد يثبت هويته) ولا <span class="en-inline">Mutual</span> (الطرفين)، اكتشاف ثغرة <span class="en-inline">MITM / Reflection / Signing Oracle</span>، ومعرفة مشاكل الـ <span class="en-inline">Sequence Numbers</span> (مشكلة الـ <span class="en-inline">Synchronization</span>).</li>
                 <li><strong>أسئلة الـ <span class="en-inline">MCQ</span> المتكررة (امتحان 2023 Q1.iv, vi, vii):</strong>
@@ -24,162 +21,131 @@ LEC4_DATA = {
         </div>
 
         <!-- Section 1: Foundations & 3 Factors -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🔑</span> 1. أساسيات المصادقة وعوامل التحقق الـ 3 (<span class="en-inline">Authentication Factors</span>)
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">1. أساسيات المصادقة وعوامل التحقق الـ 3 (<span class="en-inline">Authentication Factors</span>)
             </h3>
-            <p class="text-xs sm:text-sm text-slate-300 mb-3">
-                الـ <strong class="en-inline text-cyan-300">User Authentication</strong> (أو <span class="en-inline">Entity Authentication</span>) هي خط الدفاع الأول، وعليها بيتبني الـ <span class="en-inline">Access Control</span> والـ <span class="en-inline">Accountability</span>. في الـ <span class="en-inline">Mutual Authentication</span> الطرفين بيثبتوا هويتهم لبعض (زي البنك بشهادة <span class="en-inline">TLS</span> والعميل بالباسورد).
+            <p class="text-xs sm:text-sm text-ink-2 mb-3">
+                الـ <strong class="en-inline text-cool">User Authentication</strong> (أو <span class="en-inline">Entity Authentication</span>) هي خط الدفاع الأول، وعليها بيتبني الـ <span class="en-inline">Access Control</span> والـ <span class="en-inline">Accountability</span>. في الـ <span class="en-inline">Mutual Authentication</span> الطرفين بيثبتوا هويتهم لبعض (زي البنك بشهادة <span class="en-inline">TLS</span> والعميل بالباسورد).
             </p>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-300">
-                <div class="p-3 bg-blue-950/30 rounded border border-blue-800/50">
-                    <strong class="text-blue-300 block mb-1">1. <span class="en-inline">Knowledge</span> (حاجة تعرفها)</strong>
-                    <span class="en-inline text-blue-400 text-[11px] block mb-1">Something You Know</span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-ink-2"><div class="p-3 bg-cool-soft rounded border border-cool/40"><strong class="text-cool block mb-1">1. <span class="en-inline">Knowledge</span> (حاجة تعرفها)</strong>
+                    <span class="en-inline text-cool text-[11px] block mb-1">Something You Know</span>
                     <span class="en-inline">Passwords, PINs, Passphrases</span>. أرخص وأشهر نوع لكنه الأضعف لوحده.
                 </div>
-                <div class="p-3 bg-emerald-950/30 rounded border border-emerald-800/50">
-                    <strong class="text-emerald-300 block mb-1">2. <span class="en-inline">Possession</span> (حاجة معاك)</strong>
-                    <span class="en-inline text-emerald-400 text-[11px] block mb-1">Something You Have</span>
+                <div class="p-3 bg-ok-soft rounded border border-ok/40"><strong class="text-ok block mb-1">2. <span class="en-inline">Possession</span> (حاجة معاك)</strong>
+                    <span class="en-inline text-ok text-[11px] block mb-1">Something You Have</span>
                     <span class="en-inline">Smart Cards, USB Tokens, OTP Apps</span>. محتاج سرقة فيزيائية عشان يخترق.
                 </div>
-                <div class="p-3 bg-purple-950/30 rounded border border-purple-800/50">
-                    <strong class="text-purple-300 block mb-1">3. <span class="en-inline">Inherence</span> (صفة فيك)</strong>
-                    <span class="en-inline text-purple-400 text-[11px] block mb-1">Something You Are / Do</span>
+                <div class="p-3 bg-cool-soft rounded border border-cool/40"><strong class="text-cool block mb-1">3. <span class="en-inline">Inherence</span> (صفة فيك)</strong>
+                    <span class="en-inline text-cool text-[11px] block mb-1">Something You Are / Do</span>
                     <span class="en-inline">Static Physiological</span> (بصمة، عين، وجه) أو <span class="en-inline">Dynamic Behavioral</span> (صوت، إيقاع الكتابة <span class="en-inline">Keystroke</span>، مشية).
                 </div>
             </div>
-            <div class="mt-3 p-3 bg-amber-950/20 border border-amber-700/50 rounded text-xs text-slate-300">
-                <strong class="text-amber-300">قاعدة <span class="en-inline">MFA (Multi-Factor Authentication)</span>:</strong> لازم عاملين من <strong>فئتين مختلفتين</strong>! (باسورد + سؤال أمان = ❌ نفس الفئة؛ باسورد + OTP Token = ✅ <span class="en-inline">MFA</span>).
+            <div class="mt-3 p-3 bg-accent-soft border border-accent/40 rounded text-xs text-ink-2"><strong class="text-accent">قاعدة <span class="en-inline">MFA (Multi-Factor Authentication)</span>:</strong> لازم عاملين من <strong>فئتين مختلفتين</strong>! (باسورد + سؤال أمان = × نفس الفئة؛ باسورد + OTP Token =  <span class="en-inline">MFA</span>).
             </div>
             <figure class="concept-fig mt-4 max-w-2xl mx-auto">
                 <img src="assets/lec4/l4_factors.webp" alt="3 Authentication Factors" loading="lazy" />
-                <figcaption><span>🔑 مقارنة عوامل المصادقة الثلاثة (Knowledge / Possession / Inherence)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                <figcaption><span>مقارنة عوامل المصادقة الثلاثة (Knowledge / Possession / Inherence)</span><span class="font-mono text-cool">Zoom</span></figcaption>
             </figure>
         </div>
 
         <!-- Section 2: Password Storage & Precomputed Tables -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🔒</span> 2. تخزين كلمات المرور وخطر <span class="en-inline">Rainbow Tables</span>
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">2. تخزين كلمات المرور وخطر <span class="en-inline">Rainbow Tables</span>
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-300 mb-4">
-                <div class="p-3 bg-rose-950/20 border border-rose-700/40 rounded">
-                    <strong class="text-rose-300 block">❌ 1. <span class="en-inline">Encryption: E(K, P)</span></strong>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-ink-2 mb-4"><div class="p-3 bg-bad-soft border border-bad/40 rounded"><strong class="text-bad block">× 1. <span class="en-inline">Encryption: E(K, P)</span></strong>
                     عيبها القاتل: لازم تخزن مفتاح فك التشفير <span class="en-inline">K</span> على نفس السيستم؛ لو المخترق سرق الـ DB هيسرق <span class="en-inline">K</span> ويفك كل الباسوردات!
                 </div>
-                <div class="p-3 bg-amber-950/20 border border-amber-700/40 rounded">
-                    <strong class="text-amber-300 block">⚠️ 2. <span class="en-inline">Hashing: H(P)</span></strong>
-                    دالة اتجاه واحد لا تُفك. لكن عيبها: نفس الباسورد يطلع نفس الهاش ➔ عرضة لـ <span class="en-inline">Precomputed &amp; Rainbow Tables</span>.
+                <div class="p-3 bg-accent-soft border border-accent/40 rounded"><strong class="text-accent block">Note: 2. <span class="en-inline">Hashing: H(P)</span></strong>
+                    دالة اتجاه واحد لا تُفك. لكن عيبها: نفس الباسورد يطلع نفس الهاش → عرضة لـ <span class="en-inline">Precomputed &amp; Rainbow Tables</span>.
                 </div>
-                <div class="p-3 bg-emerald-950/20 border border-emerald-700/40 rounded">
-                    <strong class="text-emerald-300 block">✅ 3. <span class="en-inline">Salted Hash: Salt || H(P || Salt)</span></strong>
+                <div class="p-3 bg-ok-soft border border-ok/40 rounded"><strong class="text-ok block"> 3. <span class="en-inline">Salted Hash: Salt || H(P || Salt)</span></strong>
                     أفضل حل: بنضيف قيمة عشوائية فريدة (<span class="en-inline">Salt</span>) لكل مستخدم قبل الهاش. بيدمر الـ <span class="en-inline">Rainbow Tables</span> تماماً!
                 </div>
             </div>
-            <div class="p-3 bg-slate-950/80 border border-cyan-500/30 rounded-xl text-xs text-slate-300">
-                <strong class="text-cyan-300 block mb-1">📐 معادلة حساب مساحة <span class="en-inline">Precomputed Table</span> (فاينال 2025):</strong>
-                <span class="en-inline font-mono text-emerald-300">Total Storage = (Charset Size N)^(Length L) × (Password Bytes + Hash Bytes)</span><br/>
+            <div class="p-3 bg-paper-3 border border-cool/30 rounded-[var(--radius-card)] text-xs text-ink-2"><strong class="text-cool block mb-1">معادلة حساب مساحة <span class="en-inline">Precomputed Table</span> (فاينال 2025):</strong>
+                <span class="en-inline font-mono text-ok">Total Storage = (Charset Size N)^(Length L) × (Password Bytes + Hash Bytes)</span><br/>
                 ولتقليل المساحة المهاجم بيستخدم <strong class="en-inline">Rainbow Tables</strong> (سلاسل <span class="en-inline">Hash + Reduction Function</span> وتخزين البداية <span class="en-inline">P₀</span> والنهاية <span class="en-inline">Pₘ</span> فقط — <span class="en-inline">Time-Memory Tradeoff</span>).
             </div>
             <figure class="concept-fig mt-4 max-w-xl mx-auto">
                 <img src="assets/lec4/l4_rainbow.webp" alt="Precomputed Hash & Rainbow Table" loading="lazy" />
-                <figcaption><span>🌈 فكرة الجداول المحسوبة مسبقاً و Rainbow Tables (Time-Memory Tradeoff)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                <figcaption><span>فكرة الجداول المحسوبة مسبقاً و Rainbow Tables (Time-Memory Tradeoff)</span><span class="font-mono text-cool">Zoom</span></figcaption>
             </figure>
         </div>
 
         <!-- Section 3: 8 Password Attacks & Bloom Filter -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>⚔️</span> 3. الـ 8 هجمات على الباسورد والـ <span class="en-inline">Bloom Filter</span>
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">3. الـ 8 هجمات على الباسورد والـ <span class="en-inline">Bloom Filter</span>
             </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-300 mb-3">
-                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>1. <span class="en-inline">Offline Dictionary</span>:</strong> سرقة ملف الهاشات وتجربة قواميس كلمات أوفلاين بالـ GPU بدون قفل حساب.</div>
-                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>2. <span class="en-inline">Brute-Force</span>:</strong> تجربة كل الاحتمالات على حساب واحد أونلاين (الحل: <span class="en-inline">Account Lockout ≤ 5</span>).</div>
-                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>3. <span class="en-inline">Password Spraying</span>:</strong> تجربة باسوردين شائعين على آلاف الحسابات عشان تتفادى الـ <span class="en-inline">Lockout</span>!</div>
-                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>4. <span class="en-inline">Guessing</span>:</strong> تخمين من معلومات الضحية الشخصية (تاريخ ميلاد، اسم حيوان أليف).</div>
-                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>5. <span class="en-inline">Computer Hijacking</span>:</strong> استغلال جهاز مفتوح نساه صاحبه بدون قفل شاشة (<span class="en-inline">Auto-logout</span>).</div>
-                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>6. <span class="en-inline">User Mistakes</span>:</strong> كتابة الباسورد على ورقة أو ترك الـ <span class="en-inline">Defaults</span>.</div>
-                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>7. <span class="en-inline">Credential Stuffing</span>:</strong> إعادة استخدام يوزر وباسورد مسربين من موقع قديم على مواقع تانية.</div>
-                <div class="p-2.5 bg-slate-800/50 rounded border border-slate-700"><strong>8. <span class="en-inline">Eavesdropping</span>:</strong> التنصت على الباسورد على الشبكة (الحل: <span class="en-inline">TLS, OTP, Challenge-Response</span>).</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-ink-2 mb-3"><div class="p-2.5 bg-paper-3 rounded border border-rule-2"><strong>1. <span class="en-inline">Offline Dictionary</span>:</strong> سرقة ملف الهاشات وتجربة قواميس كلمات أوفلاين بالـ GPU بدون قفل حساب.</div>
+                <div class="p-2.5 bg-paper-3 rounded border border-rule-2"><strong>2. <span class="en-inline">Brute-Force</span>:</strong> تجربة كل الاحتمالات على حساب واحد أونلاين (الحل: <span class="en-inline">Account Lockout ≤ 5</span>).</div>
+                <div class="p-2.5 bg-paper-3 rounded border border-rule-2"><strong>3. <span class="en-inline">Password Spraying</span>:</strong> تجربة باسوردين شائعين على آلاف الحسابات عشان تتفادى الـ <span class="en-inline">Lockout</span>!</div>
+                <div class="p-2.5 bg-paper-3 rounded border border-rule-2"><strong>4. <span class="en-inline">Guessing</span>:</strong> تخمين من معلومات الضحية الشخصية (تاريخ ميلاد، اسم حيوان أليف).</div>
+                <div class="p-2.5 bg-paper-3 rounded border border-rule-2"><strong>5. <span class="en-inline">Computer Hijacking</span>:</strong> استغلال جهاز مفتوح نساه صاحبه بدون قفل شاشة (<span class="en-inline">Auto-logout</span>).</div>
+                <div class="p-2.5 bg-paper-3 rounded border border-rule-2"><strong>6. <span class="en-inline">User Mistakes</span>:</strong> كتابة الباسورد على ورقة أو ترك الـ <span class="en-inline">Defaults</span>.</div>
+                <div class="p-2.5 bg-paper-3 rounded border border-rule-2"><strong>7. <span class="en-inline">Credential Stuffing</span>:</strong> إعادة استخدام يوزر وباسورد مسربين من موقع قديم على مواقع تانية.</div>
+                <div class="p-2.5 bg-paper-3 rounded border border-rule-2"><strong>8. <span class="en-inline">Eavesdropping</span>:</strong> التنصت على الباسورد على الشبكة (الحل: <span class="en-inline">TLS, OTP, Challenge-Response</span>).</div>
             </div>
-            <div class="p-3 bg-emerald-950/20 border border-emerald-700/40 rounded text-xs text-slate-300">
-                <strong class="text-emerald-300"><span class="en-inline">Proactive Checking &amp; Bloom Filter</span>:</strong> بنية بيانات احتمالية سريعة لفحص هل الباسورد المختار موجود ضمن قائمة الباسوردات المخترقة أم لا — وتتميز بـ <strong class="en-inline">Zero False Negatives</strong> (مستحيل تعدي باسورد مخترق).
+            <div class="p-3 bg-ok-soft border border-ok/40 rounded text-xs text-ink-2"><strong class="text-ok"><span class="en-inline">Proactive Checking &amp; Bloom Filter</span>:</strong> بنية بيانات احتمالية سريعة لفحص هل الباسورد المختار موجود ضمن قائمة الباسوردات المخترقة أم لا — وتتميز بـ <strong class="en-inline">Zero False Negatives</strong> (مستحيل تعدي باسورد مخترق).
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
-                <figure class="concept-fig">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec4/l4_offline_dict.webp" alt="Offline Dictionary Attack" loading="lazy" />
-                    <figcaption><span>📚 Offline Dictionary</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Offline Dictionary</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec4/l4_bruteforce.webp" alt="Brute-Force Attack" loading="lazy" />
-                    <figcaption><span>🔨 Brute-Force</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Brute-Force</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec4/l4_spraying.webp" alt="Password Spraying" loading="lazy" />
-                    <figcaption><span>💦 Password Spraying</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Password Spraying</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec4/l4_guessing.webp" alt="Password Guessing" loading="lazy" />
-                    <figcaption><span>🎯 Guessing (2025 Top)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Guessing (2025 Top)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
             </div>
         </div>
 
         <!-- Section 4: Challenge-Response, TVP & Kerberos (Exam Focus) -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-cyan-500/40">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🛡️</span> 4. بروتوكولات المصادقة و <span class="en-inline">TVP</span> و <span class="en-inline">Kerberos</span> (هام جداً للامتحان!)
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-cool/40"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">4. بروتوكولات المصادقة و <span class="en-inline">TVP</span> و <span class="en-inline">Kerberos</span> (هام جداً للامتحان!)
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-300">
-                <div class="p-3 bg-slate-800/60 rounded border border-slate-700">
-                    <strong class="text-cyan-300 block mb-1"><span class="en-inline">Challenge-Response</span></strong>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-ink-2"><div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-cool block mb-1"><span class="en-inline">Challenge-Response</span></strong>
                     المدّعي (<span class="en-inline">Prover</span>) يثبت للمحقق (<span class="en-inline">Verifier</span>) إنه عارف السر <strong>بدون ما يبعت السر نفسه</strong> (بيستقبل تحدي/رقم عشوائي <span class="en-inline">R / Nonce</span> ويشفره بمفتاحه السري).
                 </div>
-                <div class="p-3 bg-slate-800/60 rounded border border-slate-700">
-                    <strong class="text-amber-300 block mb-1"><span class="en-inline">Time-Variant Parameters (TVP)</span></strong>
+                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-accent block mb-1"><span class="en-inline">Time-Variant Parameters (TVP)</span></strong>
                     تمنع <span class="en-inline">Replay Attack</span> وتضمن الحداثة (<span class="en-inline">Timeliness</span>):<br/>
                     1. <span class="en-inline">Nonce</span> (رقم عشوائي لمرة واحدة)<br/>
                     2. <span class="en-inline">Timestamp</span> (يحتاج مزامنة ساعات)<br/>
                     3. <span class="en-inline">Sequence Number</span> (عداد رسائل — تحديه: <span class="en-inline">Sync &amp; State</span>).
                 </div>
-                <div class="p-3 bg-slate-800/60 rounded border border-slate-700">
-                    <strong class="text-purple-300 block mb-1"><span class="en-inline">Kerberos Ticket</span></strong>
+                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-cool block mb-1"><span class="en-inline">Kerberos Ticket</span></strong>
                     الـ <span class="en-inline">Ticket-Granting Ticket (TGT)</span> اللي بيصدرها الـ <span class="en-inline">Authentication Server (AS)</span> بتكون مشفرة بمفتاح سري مشترك بين <strong><span class="en-inline">AS</span> و <span class="en-inline">Ticket Granting Server (TGS)</span></strong> فقط (العميل مبيفكهاش!).
                 </div>
             </div>
         </div>
 
         <!-- Section 5: Tokens & Biometrics -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>👁️</span> 5. التوكنز (<span class="en-inline">TOTP vs. HOTP</span>) والقياسات الحيوية (<span class="en-inline">Biometrics</span>)
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">5. التوكنز (<span class="en-inline">TOTP vs. HOTP</span>) والقياسات الحيوية (<span class="en-inline">Biometrics</span>)
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700 space-y-1.5">
-                    <strong class="text-white block"><span class="en-inline">TOTP vs. HOTP</span>:</strong>
-                    <div>• <strong class="text-blue-300 en-inline">TOTP (RFC 6238):</strong> يعتمد على الوقت (يتغير تلقائياً كل 30–60 ثانية): <span class="en-inline font-mono">HMAC(K, floor(time/interval))</span>.</div>
-                    <div>• <strong class="text-purple-300 en-inline">HOTP (RFC 4226):</strong> يعتمد على الحدث/العداد (يتغير لما تدوس زر التوكن): <span class="en-inline font-mono">HMAC(K, counter)</span>.</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-ink-2"><div class="p-3 bg-paper-3 rounded border border-rule-2 space-y-1.5"><strong class="text-ink block"><span class="en-inline">TOTP vs. HOTP</span>:</strong>
+                    <div>• <strong class="text-cool en-inline">TOTP (RFC 6238):</strong> يعتمد على الوقت (يتغير تلقائياً كل 30–60 ثانية): <span class="en-inline font-mono">HMAC(K, floor(time/interval))</span>.</div>
+                    <div>• <strong class="text-cool en-inline">HOTP (RFC 4226):</strong> يعتمد على الحدث/العداد (يتغير لما تدوس زر التوكن): <span class="en-inline font-mono">HMAC(K, counter)</span>.</div>
                 </div>
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700 space-y-1.5">
-                    <strong class="text-white block"><span class="en-inline">Biometrics: FAR, FRR, CER/EER</span>:</strong>
+                <div class="p-3 bg-paper-3 rounded border border-rule-2 space-y-1.5"><strong class="text-ink block"><span class="en-inline">Biometrics: FAR, FRR, CER/EER</span>:</strong>
                     <div>• <span class="en-inline">Verification (1:1)</span>: التحقق من هوية مدّعاة vs <span class="en-inline">Identification (1:N)</span>: البحث في قاعدة البيانات كلها.</div>
-                    <div>• <strong class="text-rose-300 en-inline">FAR (False Acceptance Rate):</strong> قبول الدخلاء بالخطأ (خطر أمني).</div>
-                    <div>• <strong class="text-amber-300 en-inline">FRR (False Rejection Rate):</strong> رفض المستخدم الشرعي بالخطأ (مشكلة إزعاج/Usability).</div>
-                    <div>• <strong class="text-cyan-300 en-inline">EER / CER:</strong> نقطة التساوي <span class="en-inline">FAR = FRR</span> — كل ما قلت، النظام أدق! (رفع الـ Threshold يقلل <span class="en-inline">FAR</span> ويرفع <span class="en-inline">FRR</span>).</div>
+                    <div>• <strong class="text-bad en-inline">FAR (False Acceptance Rate):</strong> قبول الدخلاء بالخطأ (خطر أمني).</div>
+                    <div>• <strong class="text-accent en-inline">FRR (False Rejection Rate):</strong> رفض المستخدم الشرعي بالخطأ (مشكلة إزعاج/Usability).</div>
+                    <div>• <strong class="text-cool en-inline">EER / CER:</strong> نقطة التساوي <span class="en-inline">FAR = FRR</span> — كل ما قلت، النظام أدق! (رفع الـ Threshold يقلل <span class="en-inline">FAR</span> ويرفع <span class="en-inline">FRR</span>).</div>
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
-                <figure class="concept-fig">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec4/l4_tokens.webp" alt="Hardware and Software Tokens" loading="lazy" />
-                    <figcaption><span>📱 أمثلة Hardware &amp; Software Tokens</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                    <figcaption><span>أمثلة Hardware &amp; Software Tokens</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec4/l4_totp_hotp.webp" alt="TOTP vs HOTP" loading="lazy" />
-                    <figcaption><span>⏱️ الفرق بين TOTP و HOTP</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                    <figcaption><span>الفرق بين TOTP و HOTP</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec4/l4_biometrics_far_frr.webp" alt="FAR FRR EER Curve" loading="lazy" />
-                    <figcaption><span>📈 منحنى FAR و FRR ونقطة EER/CER</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                    <figcaption><span>منحنى FAR و FRR ونقطة EER/CER</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
             </div>
         </div>
@@ -188,7 +154,7 @@ LEC4_DATA = {
     "memory_aids": [
         {"title": "3 Authentication Factors", "content": "Knowledge (تعرفه: باسورد/PIN) | Possession (معاك: توكن/كارت) | Inherence (فيك: بصمة/صوت)."},
         {"title": "MFA Rule", "content": "لازم عاملين من فئتين مختلفتين! Password + Security Question مش MFA (الاتنين Knowledge)."},
-        {"title": "Password Storage (E vs H vs Salt)", "content": "Encryption: مفتاح K بيتخزن مع الداتا ❌ | Hash: Rainbow tables ❌ | Salted Hash: Salt عشوائي لكل يوزر ✅."},
+        {"title": "Password Storage (E vs H vs Salt)", "content": "Encryption: مفتاح K بيتخزن مع الداتا × | Hash: Rainbow tables × | Salted Hash: Salt عشوائي لكل يوزر ."},
         {"title": "Spraying vs Stuffing vs Brute Force", "content": "Brute Force: احتمالات كتير على حساب واحد | Spraying: باسوردات شائعة على حسابات كتير (يفلت من Lockout) | Stuffing: تسريبات قديمة على مواقع تانية."},
         {"title": "TOTP vs HOTP", "content": "T = Time (وقت 30-60 ثانية، ساعة) | H = HMAC Counter / Event (دوسة زر، عداد)."},
         {"title": "FAR vs FRR vs EER", "content": "FAR = قبلت حرامي (خطر أمني) | FRR = رفضت صاحب البيت (إزعاج) | EER = نقطة التقاطع FAR = FRR (الأقل أفضل)."},
@@ -196,23 +162,18 @@ LEC4_DATA = {
         {"title": "Kerberos Ticket Key", "content": "التذكرة الصادرة من AS بتكون مشفرة بمفتاح معروف لـ AS و TGS بس (مش العميل!)."}
     ],
     "memory_drills_html": """
-    <div class="p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-4 ar-block">
-        <h3 class="text-lg font-bold text-cyan-300 flex items-center gap-2">
-            <span>🧠</span> إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
+    <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-cool/30 space-y-4 ar-block"><h3 class="text-lg font-bold text-cool flex items-center gap-2">إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
         </h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-300">
-            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-                <strong class="text-amber-300 block">1. افتكرها بجملة: "الـ Salt بيبوظ الرينبو، والـ Spray بيرش على الكل"</strong>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-ink-2"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-accent block">1. افتكرها بجملة: "الـ Salt بيبوظ الرينبو، والـ Spray بيرش على الكل"</strong>
                 <ul class="list-disc list-inside space-y-1">
-                    <li><strong><span class="en-inline">Salting</span>:</strong> بيخلّي نفس الباسورد يطلع هاش مختلف عند كل يوزر ➔ الـ <span class="en-inline">Rainbow Table</span> تبقى عديمة الفائدة.</li>
+                    <li><strong><span class="en-inline">Salting</span>:</strong> بيخلّي نفس الباسورد يطلع هاش مختلف عند كل يوزر → الـ <span class="en-inline">Rainbow Table</span> تبقى عديمة الفائدة.</li>
                     <li><strong><span class="en-inline">FAR vs FRR</span>:</strong> حرف <strong>A</strong> = <span class="en-inline">Accept</span> (حرامي دخل)؛ حرف <strong>R</strong> = <span class="en-inline">Reject</span> (صاحب البيت اتطرد).</li>
                 </ul>
             </div>
-            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-                <strong class="text-emerald-300 block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-ok block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
                 <ul class="space-y-1.5">
-                    <li>✅ احسب بإيدك: <span class="en-inline">62⁸ × (8 + 32) bytes</span> وتأكد إنك بتطلعها بالـ TB والـ PB زي فاينال 2025.</li>
-                    <li>✅ راجع سؤال البروتوكولين في تاب <span class="en-inline">Solved Finals</span> (2025 Q2 و 2023 Q5) عشان تعرف تطلع مين يوثّق مين وإيه الثغرة في 30 ثانية.</li>
+                    <li>احسب بإيدك: <span class="en-inline">62⁸ × (8 + 32) bytes</span> وتأكد إنك بتطلعها بالـ TB والـ PB زي فاينال 2025.</li>
+                    <li>راجع سؤال البروتوكولين في تاب <span class="en-inline">Solved Finals</span> (2025 Q2 و 2023 Q5) عشان تعرف تطلع مين يوثّق مين وإيه الثغرة في 30 ثانية.</li>
                 </ul>
             </div>
         </div>

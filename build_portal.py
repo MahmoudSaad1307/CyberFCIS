@@ -1,13 +1,10 @@
 # -*- coding: utf-8 -*-
 """
 Builds the complete single-page CyberTutor portal in D:\\Tech\\Summariez\\Cyber\\index.html
-Features:
-- All 10 Lectures (L1 - L10) with Arabic explanations + preserved English terminology
-- Per-lecture Memorization Toolkit: 3D recall flashcards + Mnemonics & 3-Min Active Recall Drills
-- Per-lecture Exam Hotspots mapped from the 2023 & 2025 Official Final Exams
-- Instant feedback on every English MCQ with Arabic+English mixed explanations
-- Dedicated "All-Lectures Simulator (200 Qs Shuffled)" with reshuffle & filters
-- Dedicated "Solved Final Exams" tab covering Final 11/01/2025, Final 23/01/2023, and BLP Bonus
+Styled with Hallmark Console (graphite) design system:
+- Zero AI-slop gradients, zero glowing blobs, zero emojis as icons
+- Stepped graphite surfaces, 1px hairline rules, amber operator & cool instrument accents
+- Preserves all 10 Lectures, Memorization Toolkit, 200Q Simulator, and Solved Finals (2025 & 2023 + BLP)
 """
 import json
 import os
@@ -29,6 +26,31 @@ LECTURES = [
 ]
 
 
+def icon_svg(name, cls="w-4 h-4 shrink-0"):
+    paths = {
+        "shield": '<path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.7 7.5 10 4.3-1.3 7.5-5.4 7.5-10v-6L12 2.5Z"/>',
+        "grid": '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+        "file": '<path d="M14 2.5H6a1.5 1.5 0 0 0-1.5 1.5v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8L14 2.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/>',
+        "search": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+        "check-circle": '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
+        "book": '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/>',
+        "layers": '<path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
+        "check-square": '<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
+        "shuffle": '<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>',
+        "rotate": '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+        "flip": '<path d="M17 2.5 21 6.5l-4 4"/><path d="M3 11.5v-2a4 4 0 0 1 4-4h14"/><path d="m7 21.5-4-4 4-4"/><path d="M21 12.5v2a4 4 0 0 1-4 4H3"/>',
+        "eye": '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5-9.5-6.5-9.5-6.5Z"/><circle cx="12" cy="12" r="2.5"/>',
+        "zap": '<path d="M13 2.5 4.5 13h6.5l-1 8.5L19.5 11H13V2.5Z"/>',
+        "arrow-up": '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>',
+        "close": '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    }
+    body = paths.get(name, "")
+    return (
+        f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        f'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{body}</svg>'
+    )
+
+
 def generate_html():
     lectures_json = json.dumps(LECTURES, ensure_ascii=False)
     exam_mcqs_json = json.dumps(EXAM_MCQS, ensure_ascii=False)
@@ -41,14 +63,14 @@ def generate_html():
     total_cards = sum(len(lec["memory_aids"]) for lec in LECTURES)
 
     nav_buttons_desktop = "\n".join(
-        f'''                    <button onclick="switchLecture({i})" id="nav-btn-{i}" class="lec-nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent">
+        f'''                    <button type="button" onclick="switchLecture({i})" id="nav-btn-{i}" class="lec-nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium transition-colors duration-150 text-muted hover:text-ink hover:bg-paper-2 border border-transparent">
                         L{lec["number"]}: {lec["short_label"]}
                     </button>'''
         for i, lec in enumerate(LECTURES)
     )
 
     nav_buttons_mobile = "\n".join(
-        f'''                <button onclick="switchLecture({i})" id="m-nav-btn-{i}" class="m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono text-slate-400 hover:bg-slate-800">L{lec["number"]}: {lec["short_label"]}</button>'''
+        f'''                <button type="button" onclick="switchLecture({i})" id="m-nav-btn-{i}" class="m-lec-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium text-muted hover:text-ink hover:bg-paper-2 border border-transparent">L{lec["number"]}: {lec["short_label"]}</button>'''
         for i, lec in enumerate(LECTURES)
     )
 
@@ -62,8 +84,13 @@ def generate_html():
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberTutor — Cybersecurity Exam Coach &amp; Memory Portal (10 Lectures + Solved Finals)</title>
-    <!-- Tailwind CSS CDN -->
+    <title>CyberTutor: Cybersecurity Exam Coach &amp; Memory Portal (10 Lectures + Solved Finals)</title>
+    <meta name="description" content="Bilingual Arabic and English cybersecurity study portal covering 10 lectures, recall flashcards, a 200-question simulator, and solved Ain Shams University final exams.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;700&family=Cairo:wght@400;500;600;700&family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./base.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {{
@@ -71,68 +98,40 @@ def generate_html():
             theme: {{
                 extend: {{
                     colors: {{
-                        cyber: {{
-                            950: '#050811',
-                            900: '#090f1f',
-                            850: '#0d152b',
-                            800: '#121d3a',
-                            750: '#182548',
-                            700: '#1e2e58',
-                            cyan: '#00f0ff',
-                            rose: '#ff3366',
-                            emerald: '#00ffaa',
-                            amber: '#ffb703',
-                            indigo: '#818cf8',
-                            purple: '#a855f7'
-                        }}
+                        paper: 'var(--color-paper)',
+                        'paper-2': 'var(--color-paper-2)',
+                        'paper-3': 'var(--color-paper-3)',
+                        ink: 'var(--color-ink)',
+                        'ink-2': 'var(--color-ink-2)',
+                        muted: 'var(--color-muted)',
+                        rule: 'var(--color-rule)',
+                        'rule-2': 'var(--color-rule-2)',
+                        accent: 'var(--color-accent)',
+                        'accent-ink': 'var(--color-accent-ink)',
+                        'accent-soft': 'var(--color-accent-soft)',
+                        cool: 'var(--color-cool)',
+                        'cool-soft': 'var(--color-cool-soft)',
+                        ok: 'var(--color-ok)',
+                        'ok-soft': 'var(--color-ok-soft)',
+                        bad: 'var(--color-bad)',
+                        'bad-soft': 'var(--color-bad-soft)'
                     }},
                     fontFamily: {{
-                        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-                        sans: ['"Inter"', '"Cairo"', 'system-ui', 'sans-serif'],
-                        arabic: ['"Cairo"', '"Inter"', 'system-ui', 'sans-serif']
-                    }},
-                    animation: {{
-                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'slide-down': 'slideDown 0.25s ease-out forwards',
-                        'pop-in': 'popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
-                    }},
-                    keyframes: {{
-                        pulseGlow: {{
-                            '0%, 100%': {{ opacity: '1', filter: 'drop-shadow(0 0 12px rgba(0,240,255,0.4))' }},
-                            '50%': {{ opacity: '.7', filter: 'drop-shadow(0 0 4px rgba(0,240,255,0.15))' }},
-                        }},
-                        slideDown: {{
-                            '0%': {{ opacity: '0', transform: 'translateY(-8px)' }},
-                            '100%': {{ opacity: '1', transform: 'translateY(0)' }},
-                        }},
-                        popIn: {{
-                            '0%': {{ opacity: '0', transform: 'scale(0.96)' }},
-                            '100%': {{ opacity: '1', transform: 'scale(1)' }},
-                        }}
+                        sans: ['var(--font-body)'],
+                        display: ['var(--font-display)'],
+                        mono: ['var(--font-outlier)'],
+                        arabic: ['var(--font-body)']
                     }}
                 }}
             }}
         }}
     </script>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root {{
-            color-scheme: dark;
-        }}
-        body {{
-            font-family: 'Inter', 'Cairo', sans-serif;
-            background-color: #050811;
-            color: #e2e8f0;
-            overflow-x: hidden;
-        }}
-        .font-mono {{
-            font-family: 'JetBrains Mono', monospace;
-        }}
+        /* Hallmark · shape: app screen · genre: modern-minimal · theme: Console (by request) · redesign: full
+         * nav: sticky top bar + lecture strip · signature: 200-question exam simulator and interactive MCQ engine · states: default, hover, focus-visible, active, disabled, correct, incorrect, mastered · console: graphite
+         * axes: dark/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · v2.0.0 */
+        /* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V4 · weakest: S, replaced generic cyan/purple gradients and emoji icons with Console graphite panels, 1px hairline rules, amber operator accents, and 1px stroke SVG glyphs */
         .ar-block {{
-            font-family: 'Cairo', 'Inter', sans-serif;
             direction: rtl;
             text-align: right;
             line-height: 1.8;
@@ -141,9 +140,8 @@ def generate_html():
             direction: ltr;
             unicode-bidi: isolate;
             display: inline-block;
-            font-family: 'JetBrains Mono', 'Inter', sans-serif;
+            font-family: var(--font-body);
         }}
-        /* Perspective for 3D flip card */
         .perspective-1000 {{
             perspective: 1000px;
         }}
@@ -160,84 +158,81 @@ def generate_html():
         .flipped {{
             transform: rotateY(180deg);
         }}
-        /* Cyber glow & border utilities */
-        .glow-cyan {{
-            box-shadow: 0 0 25px -4px rgba(0, 240, 255, 0.28);
-        }}
-        .glow-purple {{
-            box-shadow: 0 0 25px -4px rgba(168, 85, 247, 0.3);
-        }}
-        .glow-emerald {{
-            box-shadow: 0 0 20px -3px rgba(0, 255, 170, 0.25);
-        }}
-        .glow-border-cyan {{
-            border-color: rgba(0, 240, 255, 0.45);
-            box-shadow: 0 0 15px -3px rgba(0, 240, 255, 0.2);
-        }}
-        /* Custom scrollbar */
         ::-webkit-scrollbar {{
             width: 7px;
             height: 7px;
         }}
         ::-webkit-scrollbar-track {{
-            background: #090f1f;
+            background: var(--color-paper-3);
         }}
         ::-webkit-scrollbar-thumb {{
-            background: #1e293b;
+            background: var(--color-rule-2);
             border-radius: 4px;
         }}
         ::-webkit-scrollbar-thumb:hover {{
-            background: #0ea5e9;
+            background: var(--color-muted);
         }}
         .scrollbar-none::-webkit-scrollbar {{
             display: none;
         }}
         .option-card {{
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
         }}
         .option-card:hover:not(.locked) {{
             transform: translateY(-1px);
         }}
         .concept-fig {{
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(51, 65, 85, 0.8);
-            border-radius: 0.75rem;
-            padding: 0.5rem;
+            background: var(--color-paper-3);
+            border: var(--rule-hair) solid var(--color-rule);
+            border-radius: var(--radius-card);
+            padding: var(--space-xs);
             cursor: zoom-in;
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
         }}
         .concept-fig:hover {{
-            transform: translateY(-2px);
-            border-color: rgba(0, 240, 255, 0.55);
-            box-shadow: 0 8px 20px -6px rgba(0, 240, 255, 0.25);
+            transform: translateY(-1px);
+            border-color: var(--color-cool);
         }}
         .concept-fig img {{
-            background: #ffffff;
-            border-radius: 0.5rem;
+            background: var(--stage-light);
+            border-radius: var(--radius-pill);
             width: 100%;
             max-height: 220px;
             object-fit: contain;
             display: block;
         }}
         .concept-fig figcaption {{
-            margin-top: 0.4rem;
-            font-size: 11px;
-            color: #94a3b8;
+            margin-top: var(--space-xs);
+            font-size: var(--text-xs);
+            color: var(--color-muted);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 0.5rem;
+            gap: var(--space-xs);
+        }}
+        .overlay-scrim {{
+            background: var(--color-overlay);
+        }}
+        .fig-stage {{
+            background: var(--stage-light);
         }}
         #floatingHUD {{
-            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+            transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+        }}
+        @keyframes slideDown {{
+            0% {{ opacity: 0; transform: translateY(-6px); }}
+            100% {{ opacity: 1; transform: translateY(0); }}
+        }}
+        .animate-slide-down {{
+            animation: slideDown var(--dur-short) var(--ease-out) forwards;
         }}
         @media print {{
             header, #floatingHUD, .lec-nav-btn, .tab-btn, button {{
                 display: none !important;
             }}
             body {{
-                background: white !important;
-                color: black !important;
+                background: var(--print-paper) !important;
+                color: var(--print-ink) !important;
             }}
             .tab-panel {{
                 display: block !important;
@@ -245,107 +240,104 @@ def generate_html():
         }}
     </style>
 </head>
-<body class="bg-[#050811] text-slate-200 min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="bg-paper text-ink min-h-screen flex flex-col antialiased">
 
     <!-- Top Sticky Header -->
-    <header class="sticky top-0 z-50 bg-[#050811]/95 backdrop-blur-xl border-b border-slate-800/80 shadow-lg shadow-black/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <header class="sticky top-0 z-[300] bg-paper-3 border-b border-rule">
+        <div class="max-w-[var(--container)] mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 gap-3">
-                <!-- Brand / Logo -->
+                <!-- Brand / Wordmark -->
                 <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchLecture(0)">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-cyan-500/25 font-mono text-lg border border-cyan-300/40 transform hover:scale-105 transition-transform">
-                        🛡️
+                    <div class="w-9 h-9 rounded-[var(--radius-pill)] bg-paper-2 border border-rule-2 flex items-center justify-center text-accent">
+                        {icon_svg("shield", "w-5 h-5")}
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="font-extrabold text-lg tracking-tight text-white font-mono">Cyber<span class="text-cyan-400">Tutor</span></span>
-                            <span class="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-cyan-950/90 border border-cyan-500/50 text-cyan-300">10 Lecs</span>
+                            <span class="font-semibold text-base tracking-tight text-ink">CyberTutor</span>
+                            <span class="text-xs px-2 py-0.5 rounded-[var(--radius-chip)] bg-paper-2 border border-rule text-muted num">10 Lecs</span>
                         </div>
-                        <p class="text-[11px] text-slate-400 hidden sm:block">INF423 · Ain Shams University</p>
+                        <p class="text-xs text-muted hidden sm:block">INF423, Ain Shams University</p>
                     </div>
                 </div>
 
                 <!-- Special Mode Tabs + Search + Live Score -->
-                <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto scrollbar-none">
-                    <button onclick="switchToSimulator()" id="nav-btn-sim" class="lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-purple-300 hover:text-white bg-purple-950/40 hover:bg-purple-900/60 border border-purple-500/40 flex items-center gap-1.5">
-                        <span>🎲</span>
+                <div class="flex items-center gap-2 sm:gap-2.5 overflow-x-auto scrollbar-none">
+                    <button type="button" onclick="switchToSimulator()" id="nav-btn-sim" class="lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium transition-colors duration-150 text-ink bg-paper-2 hover:border-rule-2 border border-rule flex items-center gap-1.5">
+                        {icon_svg("grid", "w-3.5 h-3.5 text-cool")}
                         <span>{total_lec_mcqs}Q Simulator</span>
                     </button>
 
-                    <button onclick="switchToExams()" id="nav-btn-exams" class="lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-emerald-300 hover:text-white bg-emerald-950/40 hover:bg-emerald-900/60 border border-emerald-500/40 flex items-center gap-1.5">
-                        <span>📝</span>
-                        <span>Solved Finals (2025 &amp; 2023)</span>
+                    <button type="button" onclick="switchToExams()" id="nav-btn-exams" class="lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium transition-colors duration-150 text-ink bg-paper-2 hover:border-rule-2 border border-rule flex items-center gap-1.5">
+                        {icon_svg("file", "w-3.5 h-3.5 text-ok")}
+                        <span>Solved Finals 25/23</span>
                     </button>
 
-                    <div class="relative hidden lg:block w-48 xl:w-56">
-                        <input type="text" id="globalSearch" placeholder="Search (BLP, Evil Twin, RSA)..."
-                            class="w-full bg-slate-900/90 border border-slate-700/80 rounded-lg pl-3 pr-8 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 font-mono"
+                    <div class="relative hidden lg:block w-52 xl:w-60">
+                        <input type="text" id="globalSearch" placeholder="Search (BLP, Evil Twin, RSA)…" aria-label="Search lectures and exams"
+                            class="w-full bg-paper border border-rule rounded-[var(--radius-pill)] pl-3 pr-8 py-1.5 text-xs text-ink placeholder-muted focus:outline-none focus:border-accent"
                             oninput="handleSearch(this.value)">
-                        <span class="absolute right-2.5 top-2 text-slate-500 text-xs">🔍</span>
+                        <span class="absolute right-2.5 top-2 text-muted pointer-events-none">{icon_svg("search", "w-3.5 h-3.5")}</span>
                     </div>
 
                     <!-- Live Overall Answered Counter -->
-                    <div id="headerOverallStats" class="px-3 py-1 bg-slate-900/90 rounded-lg border border-slate-800 text-[11px] font-mono hidden sm:flex items-center gap-2 cursor-pointer shrink-0" onclick="switchToSimulator()" title="Click to view full exam simulator">
-                        <span class="flex items-center gap-1 text-emerald-400 font-bold" id="headerScoreLive">
-                            <span>⚡</span> <span id="headerCorrectCount">0</span>/{total_lec_mcqs}
+                    <div id="headerOverallStats" class="px-3 py-1.5 bg-paper-2 rounded-[var(--radius-pill)] border border-rule text-xs hidden sm:flex items-center gap-2 cursor-pointer shrink-0 hover:border-rule-2 transition-colors" onclick="switchToSimulator()" title="Click to view full exam simulator">
+                        <span class="flex items-center gap-1.5 text-ok font-semibold measured" id="headerScoreLive">
+                            {icon_svg("check-circle", "w-3.5 h-3.5")}
+                            <span><span id="headerCorrectCount">0</span>/{total_lec_mcqs}</span>
                         </span>
-                        <span class="text-slate-500">|</span>
-                        <span class="text-cyan-400 font-medium" id="headerAccuracyLive">0% Acc</span>
+                        <span class="text-rule-2">|</span>
+                        <span class="text-cool font-medium measured" id="headerAccuracyLive">0% Acc</span>
                     </div>
                 </div>
             </div>
 
             <!-- Desktop 10-Lecture Strip -->
-            <nav class="hidden md:flex items-center gap-1 py-2 border-t border-slate-800/70 overflow-x-auto scrollbar-none" id="lectureNav">
+            <nav class="hidden md:flex items-center gap-1 py-2 border-t border-rule overflow-x-auto scrollbar-none" id="lectureNav" aria-label="Lecture navigation">
 {nav_buttons_desktop}
             </nav>
 
             <!-- Mobile lecture scroll bar -->
-            <div class="flex md:hidden overflow-x-auto py-2 gap-1.5 border-t border-slate-800/60 -mx-4 px-4 scrollbar-none" id="mobileLectureNav">
+            <div class="flex md:hidden overflow-x-auto py-2 gap-1.5 border-t border-rule -mx-4 px-4 scrollbar-none" id="mobileLectureNav">
 {nav_buttons_mobile}
-                <button onclick="switchToSimulator()" id="m-nav-btn-sim" class="m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-purple-950/60 text-purple-300 border border-purple-500/40 font-semibold">🎲 {total_lec_mcqs}Q Exam</button>
-                <button onclick="switchToExams()" id="m-nav-btn-exams" class="m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 font-semibold">📝 Solved Finals</button>
+                <button type="button" onclick="switchToSimulator()" id="m-nav-btn-sim" class="m-lec-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium bg-paper-2 text-ink border border-rule">{total_lec_mcqs}Q Exam</button>
+                <button type="button" onclick="switchToExams()" id="m-nav-btn-exams" class="m-lec-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium bg-paper-2 text-ink border border-rule">Solved Finals</button>
             </div>
         </div>
     </header>
 
-    <!-- Hero / Course Banner -->
-    <div class="relative bg-gradient-to-b from-[#090f1f] via-[#070c1a] to-[#050811] border-b border-slate-800/80 py-6 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div class="absolute -right-20 -top-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto relative z-10">
+    <!-- Course Overview Header Band -->
+    <div class="bg-paper-2 border-b border-rule py-6 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[var(--container)] mx-auto">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/70 border border-cyan-500/40 text-cyan-300 text-xs font-mono mb-2">
-                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                        <span>🎓 Ain Shams University · FCIS · INF423 Cyber Security</span>
+                <div class="space-y-2">
+                    <div class="text-xs text-cool font-medium">
+                        Ain Shams University, FCIS, INF423 Cyber Security
                     </div>
-                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white mb-2">
-                        Cybersecurity <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400">Complete 10-Lecture Coach</span>
+                    <h1 class="text-2xl sm:text-3xl font-medium text-ink">
+                        Cybersecurity Complete 10-Lecture Coach
                     </h1>
-                    <p class="ar-block text-slate-300 text-xs sm:text-sm max-w-3xl">
-                        شرح مبسط بالعربي لكل المفاهيم مع الحفاظ على المصطلحات الإنجليزية (<span class="en-inline text-cyan-300">English Terminology</span>) كما هي، + طرق حفظ سريعة وخطوات عملية في كل محاضرة + حل كامل ومبسط لامتحاني <span class="en-inline text-emerald-300 font-bold">Final 2025 &amp; Final 2023</span> وتحديد أهم نقاط الامتحان في كل محاضرة.
+                    <p class="ar-block text-ink-2 text-xs sm:text-sm max-w-3xl">
+                        شرح مبسط بالعربي لكل المفاهيم مع الحفاظ على المصطلحات الإنجليزية (<span class="en-inline text-cool">English Terminology</span>) كما هي، مع طرق حفظ سريعة وخطوات عملية في كل محاضرة، وحل كامل ومبسط لامتحاني <span class="en-inline text-ok font-semibold">Final 2025 &amp; Final 2023</span> وتحديد أهم نقاط الامتحان في كل محاضرة.
                     </p>
                 </div>
 
-                <!-- Quick Exam Metrics Cards -->
-                <div class="grid grid-cols-4 gap-2 text-center shrink-0">
-                    <div class="p-2.5 sm:p-3 bg-slate-900/80 border border-slate-800 rounded-xl hover:border-cyan-500/40 transition-colors">
-                        <div class="text-lg sm:text-xl font-bold font-mono text-cyan-400">{len(LECTURES)}</div>
-                        <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Lectures</div>
+                <!-- Ruled Tally Strip (Console style, 1px seams) -->
+                <div class="grid grid-cols-4 bg-paper-3 border border-rule rounded-[var(--radius-card)] divide-x divide-rule text-center shrink-0">
+                    <div class="px-4 py-3">
+                        <div class="text-lg sm:text-xl font-medium measured text-cool">{len(LECTURES)}</div>
+                        <div class="text-xs text-muted mt-0.5">Lectures</div>
                     </div>
-                    <div class="p-2.5 sm:p-3 bg-slate-900/80 border border-slate-800 rounded-xl hover:border-emerald-500/40 transition-colors">
-                        <div class="text-lg sm:text-xl font-bold font-mono text-emerald-400">{total_mcqs}</div>
-                        <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Total MCQs</div>
+                    <div class="px-4 py-3">
+                        <div class="text-lg sm:text-xl font-medium measured text-ok">{total_mcqs}</div>
+                        <div class="text-xs text-muted mt-0.5">Total MCQs</div>
                     </div>
-                    <div class="p-2.5 sm:p-3 bg-slate-900/80 border border-slate-800 rounded-xl hover:border-purple-500/40 transition-colors">
-                        <div class="text-lg sm:text-xl font-bold font-mono text-purple-400" id="heroStreakDisplay">🔥 0</div>
-                        <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Best Streak</div>
+                    <div class="px-4 py-3">
+                        <div class="text-lg sm:text-xl font-medium measured text-accent" id="heroStreakDisplay">0</div>
+                        <div class="text-xs text-muted mt-0.5">Best Streak</div>
                     </div>
-                    <div class="p-2.5 sm:p-3 bg-slate-900/80 border border-slate-800 rounded-xl hover:border-amber-500/40 transition-colors">
-                        <div class="text-lg sm:text-xl font-bold font-mono text-amber-400" id="heroMasteredCount">0/{total_cards}</div>
-                        <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Mastered</div>
+                    <div class="px-4 py-3">
+                        <div class="text-lg sm:text-xl font-medium measured text-ink" id="heroMasteredCount">0/{total_cards}</div>
+                        <div class="text-xs text-muted mt-0.5">Mastered</div>
                     </div>
                 </div>
             </div>
@@ -353,7 +345,7 @@ def generate_html():
     </div>
 
     <!-- Main Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 pb-24">
+    <main class="flex-1 max-w-[var(--container)] w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 pb-24">
 
         <!-- ========================================== -->
         <!-- VIEW 1: INDIVIDUAL LECTURE MODE (L1 - L10) -->
@@ -361,33 +353,36 @@ def generate_html():
         <div id="view-lecture" class="space-y-6">
 
             <!-- Current Lecture Header Card -->
-            <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900/90 to-[#0d162d] border border-slate-800 glow-border-cyan relative overflow-hidden">
-                <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-cyan-500/10 to-transparent pointer-events-none"></div>
-
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
+            <div class="p-5 sm:p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
                     <div>
-                        <span id="currentLecBadge" class="inline-block px-3 py-1 rounded-md bg-cyan-950/80 border border-cyan-500/50 text-cyan-300 font-mono text-xs font-semibold mb-2">
-                            L1: Foundations
-                        </span>
-                        <h2 id="currentLecTitle" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                        <h2 id="currentLecTitle" class="text-2xl sm:text-3xl font-medium text-ink">
                             Lecture 1: Introduction to Cybersecurity
                         </h2>
-                        <p id="currentLecMeta" class="text-xs text-slate-400 font-mono mt-1">
-                            Instructor: Dr. Alshaimaa Abo-alian · Ain Shams University
-                        </p>
+                        <div class="flex flex-wrap items-center gap-2.5 mt-1.5">
+                            <span id="currentLecBadge" class="inline-block px-2 py-0.5 rounded-[var(--radius-chip)] bg-cool-soft border border-cool/40 text-cool text-xs font-medium">
+                                L1: Foundations
+                            </span>
+                            <p id="currentLecMeta" class="text-xs text-muted">
+                                Instructor: Dr. Alshaimaa Abo-alian, Ain Shams University
+                            </p>
+                        </div>
                     </div>
 
                     <!-- Lecture Content Switcher Tabs (Summary / Memory / Quiz) -->
-                    <div class="flex items-center gap-1.5 p-1.5 bg-slate-950/80 border border-slate-800 rounded-xl shrink-0 self-start md:self-auto">
-                        <button onclick="switchTab('summary')" id="tab-btn-summary" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 bg-cyan-500 text-slate-950 shadow-md">
-                            📖 الشرح والملخص
+                    <div class="flex items-center gap-1.5 p-1 bg-paper-3 border border-rule rounded-[var(--radius-pill)] shrink-0 self-start md:self-auto">
+                        <button type="button" onclick="switchTab('summary')" id="tab-btn-summary" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-[var(--radius-chip)] text-xs font-semibold transition-colors duration-150 bg-accent text-accent-ink flex items-center gap-1.5">
+                            {icon_svg("book", "w-3.5 h-3.5")}
+                            <span>الشرح والملخص</span>
                         </button>
-                        <button onclick="switchTab('memory')" id="tab-btn-memory" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800">
-                            🧠 طرق الحفظ
+                        <button type="button" onclick="switchTab('memory')" id="tab-btn-memory" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-[var(--radius-chip)] text-xs font-medium transition-colors duration-150 text-ink-2 hover:text-ink hover:bg-paper-2 flex items-center gap-1.5">
+                            {icon_svg("layers", "w-3.5 h-3.5")}
+                            <span>طرق الحفظ</span>
                         </button>
-                        <button onclick="switchTab('mcq')" id="tab-btn-mcq" class="tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-1.5">
-                            <span>🎯 Quiz</span>
-                            <span id="tabQuizPill" class="px-1.5 py-0.2 bg-cyan-950 text-cyan-300 border border-cyan-600/40 rounded text-[10px] font-mono">20 Qs</span>
+                        <button type="button" onclick="switchTab('mcq')" id="tab-btn-mcq" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-[var(--radius-chip)] text-xs font-medium transition-colors duration-150 text-ink-2 hover:text-ink hover:bg-paper-2 flex items-center gap-1.5">
+                            {icon_svg("check-square", "w-3.5 h-3.5")}
+                            <span>Quiz</span>
+                            <span id="tabQuizPill" class="px-1.5 py-0.5 bg-paper-2 text-cool border border-rule rounded-[var(--radius-chip)] text-xs measured">20 Qs</span>
                         </button>
                     </div>
                 </div>
@@ -401,24 +396,26 @@ def generate_html():
             <!-- TAB 2: MEMORY & MEMORIZATION AIDS -->
             <section id="panel-memory" class="tab-panel hidden space-y-6">
                 <!-- Flashcard Controls Toolbar -->
-                <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="p-4 sm:p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <div class="flex items-center gap-2">
-                            <h3 class="text-lg font-bold text-cyan-400 flex items-center gap-2">
-                                <span>⚡</span> High-Speed Recall Flashcards
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <h3 class="text-lg font-medium text-ink">
+                                High-Speed Recall Flashcards
                             </h3>
-                            <span id="flashcardMasteryPill" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-950/80 text-amber-300 border border-amber-500/40">
+                            <span id="flashcardMasteryPill" class="px-2.5 py-0.5 rounded-[var(--radius-chip)] text-xs font-medium bg-accent-soft text-accent border border-accent/40 measured">
                                 0 Mastered
                             </span>
                         </div>
-                        <p class="ar-block text-xs text-slate-400 mt-0.5">اضغط على أي كارت علشان تقلبه وتفتكر المفهوم، واضغط ⭐ عشان تعلمه كـ <span class="en-inline text-amber-300">Mastered</span>.</p>
+                        <p class="ar-block text-xs text-muted mt-1">اضغط على أي كارت علشان تقلبه وتفتكر المفهوم، واضغط علامة النجمة عشان تعلمه كـ <span class="en-inline text-accent">Mastered</span>.</p>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="flipAllCards()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-cyan-300 border border-slate-700 transition-colors">
-                            🔄 Flip All
+                        <button type="button" onclick="flipAllCards()" class="whitespace-nowrap px-3.5 py-1.5 rounded-[var(--radius-pill)] bg-paper-3 hover:border-rule-2 text-xs font-medium text-cool border border-rule transition-colors flex items-center gap-1.5">
+                            {icon_svg("flip", "w-3.5 h-3.5")}
+                            <span>Flip All</span>
                         </button>
-                        <button onclick="resetAllCards()" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300 border border-slate-700 transition-colors">
-                            ↩️ Reset Flips
+                        <button type="button" onclick="resetAllCards()" class="whitespace-nowrap px-3.5 py-1.5 rounded-[var(--radius-pill)] bg-paper-3 hover:border-rule-2 text-xs font-medium text-ink-2 border border-rule transition-colors flex items-center gap-1.5">
+                            {icon_svg("rotate", "w-3.5 h-3.5")}
+                            <span>Reset Flips</span>
                         </button>
                     </div>
                 </div>
@@ -430,40 +427,42 @@ def generate_html():
                 <div id="memoryDrillsContainer"></div>
             </section>
 
-            <!-- TAB 3: MULTIPLE CHOICE QUESTIONS (ENGLISH MCQS WITH ARABIC+ENGLISH EXPLANATIONS) -->
+            <!-- TAB 3: MULTIPLE CHOICE QUESTIONS -->
             <section id="panel-mcq" class="tab-panel hidden space-y-6">
-                <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                        <div class="flex items-center gap-3">
-                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
-                                <span class="text-cyan-400">20 High-Yield English MCQs</span>
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <h3 class="text-xl font-medium text-ink">
+                                High-Yield English MCQs
                             </h3>
-                            <span id="lecQuizLiveScore" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">
+                            <span id="lecQuizLiveScore" class="px-3 py-1 rounded-[var(--radius-chip)] text-xs font-medium bg-ok-soft text-ok border border-ok/40 measured">
                                 0 / 20 Correct (0%)
                             </span>
                         </div>
-                        <p class="text-xs text-slate-400 mt-1">
-                            <span class="text-emerald-400 font-semibold">⚡ Instant Feedback:</span> Questions &amp; options in English (exam format) with concise Arabic+English explanations.
+                        <p class="text-xs text-muted mt-1">
+                            <span class="text-ok font-semibold">Instant Feedback:</span> Questions &amp; options in English (exam format) with concise Arabic+English explanations.
                         </p>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="resetCurrentLectureQuiz()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 font-semibold text-slate-300 text-xs font-mono border border-slate-700 transition-colors flex items-center gap-1.5">
-                            <span>🔄 Reset Quiz</span>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="resetCurrentLectureQuiz()" class="whitespace-nowrap px-3.5 py-2 rounded-[var(--radius-pill)] bg-paper-3 hover:border-rule-2 font-medium text-ink-2 text-xs border border-rule transition-colors flex items-center gap-1.5">
+                            {icon_svg("rotate", "w-3.5 h-3.5")}
+                            <span>Reset Quiz</span>
                         </button>
-                        <button onclick="revealAllLectureExplanations()" class="px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 font-semibold text-cyan-300 text-xs font-mono border border-cyan-500/30 transition-colors flex items-center gap-1.5">
-                            <span>👀 Reveal All Explanations</span>
+                        <button type="button" onclick="revealAllLectureExplanations()" class="whitespace-nowrap px-3.5 py-2 rounded-[var(--radius-pill)] bg-paper-3 hover:border-rule-2 font-medium text-cool text-xs border border-cool/40 transition-colors flex items-center gap-1.5">
+                            {icon_svg("eye", "w-3.5 h-3.5")}
+                            <span>Reveal All Explanations</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Quick Jump Question Navigator Pills (1 to 20) -->
-                <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800">
-                    <div class="flex items-center justify-between mb-2.5">
-                        <span class="text-xs font-mono text-slate-400 uppercase tracking-wider font-semibold">Quick Jump Navigator (20 Questions):</span>
-                        <div class="flex items-center gap-3 text-[11px] font-mono">
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Correct</span>
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Incorrect</span>
-                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-700 inline-block"></span> Unanswered</span>
+                <!-- Quick Jump Question Navigator Pills -->
+                <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule">
+                    <div class="flex items-center justify-between mb-2.5 flex-wrap gap-2">
+                        <span class="text-xs text-muted font-medium">Quick Jump Navigator (20 Questions):</span>
+                        <div class="flex items-center gap-3 text-xs text-muted">
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-ok inline-block"></span> Correct</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-bad inline-block"></span> Incorrect</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-paper-2 border border-rule inline-block"></span> Unanswered</span>
                         </div>
                     </div>
                     <div id="lecQuestionNavGrid" class="flex flex-wrap gap-1.5"></div>
@@ -478,55 +477,55 @@ def generate_html():
         <!-- VIEW 2: GLOBAL 200-QUESTION SHUFFLED EXAM SIMULATOR (ALL LECS) -->
         <!-- ============================================================== -->
         <div id="view-simulator" class="hidden space-y-6">
-            <div class="p-6 rounded-2xl bg-gradient-to-r from-purple-950/60 via-slate-900 to-indigo-950/50 border border-purple-500/40 glow-purple relative overflow-hidden">
-                <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-purple-500/10 to-transparent pointer-events-none"></div>
-
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
+            <div class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                     <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-purple-950/90 border border-purple-500/50 text-purple-300 font-mono text-xs font-semibold mb-2">
-                            <span>🎲 All {len(LECTURES)} Lectures Aggregated</span>
-                            <span>•</span>
+                        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-[var(--radius-chip)] bg-cool-soft border border-cool/40 text-cool text-xs font-medium mb-2">
+                            <span>All {len(LECTURES)} Lectures Aggregated</span>
+                            <span class="text-rule-2">|</span>
                             <span id="simulatorSeedBadge">Randomized Exam Order</span>
                         </div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
-                            <span>All-Lectures Grand Exam Simulator ({total_lec_mcqs} Qs)</span>
+                        <h2 class="text-2xl sm:text-3xl font-medium text-ink">
+                            All-Lectures Grand Exam Simulator ({total_lec_mcqs} Qs)
                         </h2>
-                        <p class="text-xs sm:text-sm text-slate-300 font-mono mt-1 max-w-2xl">
-                            {total_lec_mcqs} high-yield English MCQs across Lectures 1 through 10 with instant feedback, lecture source badges, and concise Arabic+English justifications.
+                        <p class="text-xs sm:text-sm text-ink-2 mt-1.5 max-w-2xl">
+                            {total_lec_mcqs} high-yield English MCQs across Lectures 1 through 10 with instant feedback, lecture source tags, and concise Arabic+English justifications.
                         </p>
                     </div>
 
                     <div class="flex items-center gap-2.5 shrink-0 self-start lg:self-auto">
-                        <button onclick="reshuffleSimulatorQuestions()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs font-mono shadow-lg shadow-purple-600/25 transition-all flex items-center gap-2">
-                            <span>🔀 Reshuffle Order</span>
+                        <button type="button" onclick="reshuffleSimulatorQuestions()" class="whitespace-nowrap px-4 py-2 rounded-[var(--radius-pill)] bg-accent hover:opacity-90 text-accent-ink font-semibold text-xs transition-opacity flex items-center gap-2">
+                            {icon_svg("shuffle", "w-3.5 h-3.5")}
+                            <span>Reshuffle Order</span>
                         </button>
-                        <button onclick="resetSimulatorProgress()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs font-mono border border-slate-700 transition-colors flex items-center gap-1.5">
-                            <span>🔄 Reset All</span>
+                        <button type="button" onclick="resetSimulatorProgress()" class="whitespace-nowrap px-4 py-2 rounded-[var(--radius-pill)] bg-paper-3 hover:border-rule-2 text-ink-2 font-medium text-xs border border-rule transition-colors flex items-center gap-1.5">
+                            {icon_svg("rotate", "w-3.5 h-3.5")}
+                            <span>Reset All</span>
                         </button>
                     </div>
                 </div>
             </div>
 
             <!-- Simulator Filter & Stats Toolbar -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="p-4 sm:p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div class="flex flex-wrap items-center gap-1.5" id="simFilterChips">
-                    <button onclick="setSimFilter('all')" id="sim-flt-all" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-cyan-500 text-slate-950 font-bold">
-                        All (<span id="simCountAll">{total_lec_mcqs}</span>)
+                    <button type="button" onclick="setSimFilter('all')" id="sim-flt-all" class="whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-semibold transition-colors bg-accent text-accent-ink">
+                        All (<span id="simCountAll" class="measured">{total_lec_mcqs}</span>)
                     </button>
-                    <button onclick="setSimFilter('unanswered')" id="sim-flt-unanswered" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all text-slate-400 hover:bg-slate-800 border border-slate-800">
-                        Unanswered (<span id="simCountUnanswered">{total_lec_mcqs}</span>)
+                    <button type="button" onclick="setSimFilter('unanswered')" id="sim-flt-unanswered" class="whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium transition-colors text-ink-2 hover:text-ink bg-paper-3 border border-rule">
+                        Unanswered (<span id="simCountUnanswered" class="measured">{total_lec_mcqs}</span>)
                     </button>
-                    <button onclick="setSimFilter('incorrect')" id="sim-flt-incorrect" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all text-rose-400 hover:bg-slate-800 border border-slate-800">
-                        Missed / Review (<span id="simCountIncorrect">0</span>)
+                    <button type="button" onclick="setSimFilter('incorrect')" id="sim-flt-incorrect" class="whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium transition-colors text-bad hover:bg-bad-soft bg-paper-3 border border-rule">
+                        Missed / Review (<span id="simCountIncorrect" class="measured">0</span>)
                     </button>
-                    <button onclick="setSimFilter('correct')" id="sim-flt-correct" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all text-emerald-400 hover:bg-slate-800 border border-slate-800">
-                        Correct (<span id="simCountCorrect">0</span>)
+                    <button type="button" onclick="setSimFilter('correct')" id="sim-flt-correct" class="whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium transition-colors text-ok hover:bg-ok-soft bg-paper-3 border border-rule">
+                        Correct (<span id="simCountCorrect" class="measured">0</span>)
                     </button>
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-mono text-slate-400">Source:</span>
-                    <select id="simLecFilterSelect" onchange="setSimLectureFilter(this.value)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-cyan-500">
+                    <label for="simLecFilterSelect" class="text-xs text-muted font-medium">Source:</label>
+                    <select id="simLecFilterSelect" onchange="setSimLectureFilter(this.value)" class="bg-paper-3 border border-rule rounded-[var(--radius-pill)] px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-accent">
                         <option value="all">All Lectures (1 - 10)</option>
 {sim_lecture_options}
                     </select>
@@ -534,14 +533,14 @@ def generate_html():
             </div>
 
             <!-- Simulator Jump Matrix -->
-            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800">
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule">
                 <div class="flex items-center justify-between mb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="text-xs font-mono text-slate-300 font-semibold uppercase tracking-wider">Exam Matrix ({total_lec_mcqs} Questions):</span>
-                        <span id="simMatrixProgress" class="text-xs font-mono text-cyan-400">0 answered</span>
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xs text-ink-2 font-medium">Exam Matrix ({total_lec_mcqs} Questions):</span>
+                        <span id="simMatrixProgress" class="text-xs text-cool measured">0 answered</span>
                     </div>
-                    <button onclick="toggleMatrixExpand()" id="matrixToggleBtn" class="text-xs font-mono text-slate-400 hover:text-cyan-300">
-                        ▲ Collapse Matrix
+                    <button type="button" onclick="toggleMatrixExpand()" id="matrixToggleBtn" class="text-xs text-muted hover:text-ink transition-colors">
+                        Collapse Matrix
                     </button>
                 </div>
                 <div id="simMatrixContainer" class="flex flex-wrap gap-1 max-h-56 overflow-y-auto pr-1"></div>
@@ -554,52 +553,50 @@ def generate_html():
         <!-- VIEW 3: OFFICIAL FINAL EXAMS SOLVED HUB (2025 & 2023 + BLP)    -->
         <!-- ============================================================== -->
         <div id="view-exams" class="hidden space-y-6">
-            <div class="p-6 sm:p-7 rounded-2xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-cyan-950/60 border border-emerald-500/40 glow-emerald relative overflow-hidden">
-                <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-emerald-500/10 to-transparent pointer-events-none"></div>
-
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
+            <div class="p-6 sm:p-7 rounded-[var(--radius-card)] bg-paper-2 border border-rule">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                     <div>
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-emerald-950/90 border border-emerald-500/50 text-emerald-300 font-mono text-xs font-semibold mb-2.5">
-                            <span>🎓 Ain Shams University · FCIS · Official Final Exams</span>
-                        </div>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                        <h2 class="text-2xl sm:text-3xl font-medium text-ink">
                             Solved Final Exams (11/01/2025 &amp; 23/01/2023)
                         </h2>
-                        <p class="ar-block text-xs sm:text-sm text-slate-300 mt-1.5 max-w-3xl">
-                            حلول نموذجية مختصرة ومباشرة لكل سؤال في امتحاني الفاينال (<span class="en-inline text-cyan-300">Final 2025</span> و <span class="en-inline text-amber-300">Final 2023</span>) مع شرح واضح بالعربي للمفاهيم والخطوات الرياضية و<span class="en-inline text-emerald-300">SQL DCL</span>، بالإضافة لمسألة <span class="en-inline text-purple-300">Bell-LaPadula</span>.
+                        <p class="text-xs text-ok mt-1 font-medium">
+                            Ain Shams University, FCIS, Official Final Exams
+                        </p>
+                        <p class="ar-block text-xs sm:text-sm text-ink-2 mt-1.5 max-w-3xl">
+                            حلول نموذجية مختصرة ومباشرة لكل سؤال في امتحاني الفاينال (<span class="en-inline text-cool">Final 2025</span> و <span class="en-inline text-accent">Final 2023</span>) مع شرح واضح بالعربي للمفاهيم والخطوات الرياضية و<span class="en-inline text-ok">SQL DCL</span>، بالإضافة لمسألة <span class="en-inline text-ink">Bell-LaPadula</span>.
                         </p>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-2.5 text-center shrink-0">
-                        <div class="p-3 bg-slate-900/90 border border-slate-800 rounded-xl">
-                            <div class="text-xl font-bold font-mono text-emerald-400">2</div>
-                            <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Full Finals</div>
+                    <div class="grid grid-cols-3 bg-paper-3 border border-rule rounded-[var(--radius-card)] divide-x divide-rule text-center shrink-0">
+                        <div class="px-4 py-3">
+                            <div class="text-xl font-medium measured text-ok">2</div>
+                            <div class="text-xs text-muted mt-0.5">Full Finals</div>
                         </div>
-                        <div class="p-3 bg-slate-900/90 border border-slate-800 rounded-xl">
-                            <div class="text-xl font-bold font-mono text-cyan-400">20</div>
-                            <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">T/F + MCQs</div>
+                        <div class="px-4 py-3">
+                            <div class="text-xl font-medium measured text-cool">20</div>
+                            <div class="text-xs text-muted mt-0.5">T/F + MCQs</div>
                         </div>
-                        <div class="p-3 bg-slate-900/90 border border-slate-800 rounded-xl">
-                            <div class="text-xl font-bold font-mono text-amber-400">7</div>
-                            <div class="text-[10px] text-slate-400 uppercase tracking-wider mt-0.5">Written Qs</div>
+                        <div class="px-4 py-3">
+                            <div class="text-xl font-medium measured text-accent">7</div>
+                            <div class="text-xs text-muted mt-0.5">Written Qs</div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Quick Jump Anchor Pills -->
-            <div class="sticky top-24 z-30 bg-[#050811]/95 backdrop-blur-md p-2.5 rounded-xl border border-slate-800 flex flex-wrap items-center gap-2">
-                <span class="text-xs font-mono text-slate-400 px-2 font-semibold">Jump to:</span>
-                <a href="#exam2025-q1" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-800">2025 Q1: 10 T/F</a>
-                <a href="#exam2025-q2" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-800">2025 Q2: Auth Protocol</a>
-                <a href="#exam2025-q3" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-800">2025 Q3: 62⁸ Rainbow</a>
-                <a href="#exam2025-q4" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-slate-800">2025 Q4: DB Matrix &amp; SQL</a>
-                <a href="#exam2023-q1" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-800">2023 Q1: 10 MCQs</a>
-                <a href="#exam2023-q2" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-800">2023 Q2: RSA Math</a>
-                <a href="#exam2023-q3" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-800">2023 Q3: Diffie-Hellman</a>
-                <a href="#exam2023-q4" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-800">2023 Q4: Schema SQL DCL</a>
-                <a href="#exam2023-q5" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-800">2023 Q5: Auth Protocol</a>
-                <a href="#exam-sec-blp" class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-slate-800">Bonus: BLP Matrix</a>
+            <div class="sticky top-28 z-[200] bg-paper-3 p-2.5 rounded-[var(--radius-card)] border border-rule flex flex-wrap items-center gap-2">
+                <span class="text-xs text-muted px-2 font-medium">Jump to:</span>
+                <a href="#exam2025-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q1: 10 T/F</a>
+                <a href="#exam2025-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q2: Auth Protocol</a>
+                <a href="#exam2025-q3" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q3: 62⁸ Rainbow</a>
+                <a href="#exam2025-q4" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q4: DB Matrix &amp; SQL</a>
+                <a href="#exam2023-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q1: 10 MCQs</a>
+                <a href="#exam2023-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q2: RSA Math</a>
+                <a href="#exam2023-q3" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q3: Diffie-Hellman</a>
+                <a href="#exam2023-q4" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q4: Schema SQL DCL</a>
+                <a href="#exam2023-q5" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q5: Auth Protocol</a>
+                <a href="#exam-sec-blp" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-ok border border-rule transition-colors">Bonus: BLP Matrix</a>
             </div>
 
             {exams_sections_html}
@@ -608,51 +605,55 @@ def generate_html():
     </main>
 
     <!-- FLOATING REAL-TIME HUD -->
-    <div id="floatingHUD" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-slate-950/95 backdrop-blur-md border border-slate-800 rounded-2xl px-5 py-3 shadow-2xl shadow-black/80 flex items-center gap-4 sm:gap-6 max-w-[95vw]">
-        <div class="flex items-center gap-2 font-mono text-xs">
-            <span class="text-slate-400">Solved:</span>
-            <span id="hudAnswered" class="font-bold text-white">0/20</span>
+    <div id="floatingHUD" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[250] bg-paper-3 border border-rule-2 rounded-[var(--radius-card)] px-5 py-3 flex items-center gap-4 sm:gap-6 max-w-[95vw]">
+        <div class="flex items-center gap-2 text-xs">
+            <span class="text-muted">Solved:</span>
+            <span id="hudAnswered" class="font-semibold text-ink measured">0/20</span>
         </div>
-        <div class="w-px h-5 bg-slate-800"></div>
-        <div class="flex items-center gap-2 font-mono text-xs">
-            <span class="text-slate-400">Score:</span>
-            <span id="hudScore" class="font-bold text-emerald-400">0</span>
-            <span id="hudAccuracy" class="text-cyan-400 text-[11px]">(0%)</span>
+        <div class="w-px h-5 bg-rule"></div>
+        <div class="flex items-center gap-2 text-xs">
+            <span class="text-muted">Score:</span>
+            <span id="hudScore" class="font-semibold text-ok measured">0</span>
+            <span id="hudAccuracy" class="text-cool text-xs measured">(0%)</span>
         </div>
-        <div class="w-px h-5 bg-slate-800"></div>
-        <div class="flex items-center gap-1.5 font-mono text-xs">
-            <span id="hudStreakFlame" class="text-sm">🔥</span>
-            <span id="hudStreak" class="font-bold text-amber-400">0 Streak</span>
+        <div class="w-px h-5 bg-rule"></div>
+        <div class="flex items-center gap-1.5 text-xs">
+            <span id="hudStreakFlame" class="text-accent">{icon_svg("zap", "w-3.5 h-3.5")}</span>
+            <span id="hudStreak" class="font-semibold text-accent measured">0 Streak</span>
         </div>
-        <div class="w-px h-5 bg-slate-800 hidden sm:block"></div>
-        <button onclick="scrollToTop()" class="hidden sm:flex items-center gap-1 text-[11px] font-mono text-slate-400 hover:text-cyan-300 transition-colors">
-            <span>↑ Top</span>
+        <div class="w-px h-5 bg-rule hidden sm:block"></div>
+        <button type="button" onclick="scrollToTop()" class="hidden sm:flex items-center gap-1 text-xs text-muted hover:text-ink transition-colors whitespace-nowrap">
+            {icon_svg("arrow-up", "w-3.5 h-3.5")}
+            <span>Top</span>
         </button>
     </div>
 
-    <!-- IMAGE LIGHTBOX MODAL (Click-to-Zoom for Concept Visuals) -->
-    <div id="imgLightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 cursor-zoom-out">
-        <div onclick="event.stopPropagation()" class="relative max-w-5xl w-full bg-slate-900 border border-cyan-500/40 rounded-2xl p-3 sm:p-5 shadow-2xl cursor-default">
+    <!-- IMAGE LIGHTBOX MODAL -->
+    <div id="imgLightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-[400] hidden overlay-scrim flex items-center justify-center p-4 sm:p-8 cursor-zoom-out">
+        <div onclick="event.stopPropagation()" class="relative max-w-5xl w-full bg-paper-2 border border-rule-2 rounded-[var(--radius-card)] p-3 sm:p-5 cursor-default">
             <div class="flex items-center justify-between gap-3 mb-3">
-                <span id="lightboxCaption" class="ar-block text-xs sm:text-sm font-bold text-cyan-300"></span>
-                <button onclick="closeLightbox()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-xs font-mono text-white transition-colors shrink-0">✕ Close (ESC)</button>
+                <span id="lightboxCaption" class="ar-block text-xs sm:text-sm font-semibold text-cool"></span>
+                <button type="button" onclick="closeLightbox()" class="whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] bg-paper-3 hover:border-bad text-xs text-ink border border-rule transition-colors shrink-0 flex items-center gap-1.5">
+                    {icon_svg("close", "w-3.5 h-3.5")}
+                    <span>Close (ESC)</span>
+                </button>
             </div>
-            <div class="bg-white rounded-xl p-2 flex items-center justify-center max-h-[78vh] overflow-auto">
-                <img id="lightboxImg" src="" alt="Concept Visual" class="max-h-[74vh] w-auto object-contain rounded" />
+            <div class="fig-stage rounded-[var(--radius-pill)] p-2 flex items-center justify-center max-h-[78vh] overflow-auto">
+                <img id="lightboxImg" data-src="placeholder" alt="Concept visual" class="max-h-[74vh] w-auto object-contain rounded" />
             </div>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer class="mt-16 border-t border-slate-800/80 bg-slate-950/90 py-8 px-4 sm:px-6 lg:px-8 text-xs text-slate-400">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+    <footer class="mt-16 border-t border-rule bg-paper-3 py-8 px-4 sm:px-6 lg:px-8 text-xs text-muted">
+        <div class="max-w-[var(--container)] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-2">
-                <span class="font-mono text-cyan-400 font-bold">CyberTutor Portal</span>
-                <span>•</span>
+                <span class="text-ink font-semibold">CyberTutor Portal</span>
+                <span class="text-rule-2">|</span>
                 <span>Faculty of Computers &amp; Information Sciences, Ain Shams University</span>
             </div>
             <div>
-                INF423 Cyber Security · <strong class="text-slate-300">Dr. Alshaimaa Abo-alian &amp; Prof. Walaa Khaled</strong>
+                INF423 Cyber Security, <strong class="text-ink-2">Dr. Alshaimaa Abo-alian &amp; Prof. Walaa Khaled</strong>
             </div>
         </div>
     </footer>
@@ -664,6 +665,17 @@ def generate_html():
         const EXAM_TF_2025 = {exam_tf_json};
         const TOTAL_LEC_MCQS = LECTURES_DATA.reduce((sum, l) => sum + l.mcqs.length, 0);
         const TOTAL_FLASHCARDS = LECTURES_DATA.reduce((sum, l) => sum + l.memory_aids.length, 0);
+
+        const SVG_CHECK = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5"/></svg>';
+        const SVG_CROSS = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+        const SVG_STAR = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.2l-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>';
+        const SVG_STAR_OUTLINE = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.2l-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>';
+        const SVG_FLIP = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2.5 21 6.5l-4 4"/><path d="M3 11.5v-2a4 4 0 0 1 4-4h14"/><path d="m7 21.5-4-4 4-4"/><path d="M21 12.5v2a4 4 0 0 1-4 4H3"/></svg>';
+        const SVG_BOOK = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>';
+        const SVG_LAYERS = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>';
+        const SVG_CHECK_SQ = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>';
+        const SVG_GRID = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>';
+        const SVG_FILE = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H6a1.5 1.5 0 0 0-1.5 1.5v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V8L14 2.5Z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/></svg>';
 
         let currentMode = 'lecture';
         let currentLecIndex = 0;
@@ -724,7 +736,7 @@ def generate_html():
 
             document.getElementById('currentLecBadge').innerText = lec.badge;
             document.getElementById('currentLecTitle').innerText = `Lecture ${{lec.number}}: ${{lec.title}}`;
-            document.getElementById('currentLecMeta').innerText = `Instructor: ${{lec.instructor}} · ${{lec.faculty}}`;
+            document.getElementById('currentLecMeta').innerText = `Instructor: ${{lec.instructor}}, ${{lec.faculty}}`;
             document.getElementById('tabQuizPill').innerText = `${{lec.mcqs.length}} Qs`;
 
             updateNavPills();
@@ -769,32 +781,32 @@ def generate_html():
                 const btn = document.getElementById(`nav-btn-${{i}}`);
                 const mBtn = document.getElementById(`m-nav-btn-${{i}}`);
                 if (currentMode === 'lecture' && i === currentLecIndex) {{
-                    if (btn) btn.className = "lec-nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-semibold transition-all duration-200 bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm";
-                    if (mBtn) mBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/40";
+                    if (btn) btn.className = "lec-nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-[var(--radius-pill)] text-xs font-semibold transition-colors duration-150 bg-accent-soft text-accent border border-accent/50";
+                    if (mBtn) mBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-semibold bg-accent-soft text-accent border border-accent/50";
                 }} else {{
-                    if (btn) btn.className = "lec-nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[11px] font-mono font-medium transition-all duration-200 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent";
-                    if (mBtn) mBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono text-slate-400 hover:bg-slate-800";
+                    if (btn) btn.className = "lec-nav-btn whitespace-nowrap px-2.5 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium transition-colors duration-150 text-muted hover:text-ink hover:bg-paper-2 border border-transparent";
+                    if (mBtn) mBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium text-muted hover:text-ink hover:bg-paper-2 border border-transparent";
                 }}
             }}
 
             const simBtn = document.getElementById('nav-btn-sim');
             const mSimBtn = document.getElementById('m-nav-btn-sim');
             if (currentMode === 'simulator') {{
-                simBtn.className = "lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all duration-200 text-white bg-purple-600 border border-purple-400 shadow-md shadow-purple-500/30 flex items-center gap-1.5";
-                if (mSimBtn) mSimBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-purple-600 text-white border border-purple-400 font-bold";
+                simBtn.className = "lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-semibold transition-colors duration-150 bg-accent text-accent-ink border border-accent flex items-center gap-1.5";
+                if (mSimBtn) mSimBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-semibold bg-accent text-accent-ink border border-accent";
             }} else {{
-                simBtn.className = "lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-purple-300 hover:text-white bg-purple-950/40 hover:bg-purple-900/60 border border-purple-500/40 flex items-center gap-1.5";
-                if (mSimBtn) mSimBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-purple-950/60 text-purple-300 border border-purple-500/40 font-semibold";
+                simBtn.className = "lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium transition-colors duration-150 text-ink bg-paper-2 hover:border-rule-2 border border-rule flex items-center gap-1.5";
+                if (mSimBtn) mSimBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium bg-paper-2 text-ink border border-rule";
             }}
 
             const examsBtn = document.getElementById('nav-btn-exams');
             const mExamsBtn = document.getElementById('m-nav-btn-exams');
             if (currentMode === 'exams') {{
-                examsBtn.className = "lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition-all duration-200 text-white bg-emerald-600 border border-emerald-400 shadow-md shadow-emerald-500/30 flex items-center gap-1.5";
-                if (mExamsBtn) mExamsBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-emerald-600 text-white border border-emerald-400 font-bold";
+                examsBtn.className = "lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-semibold transition-colors duration-150 bg-accent text-accent-ink border border-accent flex items-center gap-1.5";
+                if (mExamsBtn) mExamsBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-semibold bg-accent text-accent-ink border border-accent";
             }} else {{
-                examsBtn.className = "lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all duration-200 text-emerald-300 hover:text-white bg-emerald-950/40 hover:bg-emerald-900/60 border border-emerald-500/40 flex items-center gap-1.5";
-                if (mExamsBtn) mExamsBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1 rounded-md text-xs font-mono bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 font-semibold";
+                examsBtn.className = "lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium transition-colors duration-150 text-ink bg-paper-2 hover:border-rule-2 border border-rule flex items-center gap-1.5";
+                if (mExamsBtn) mExamsBtn.className = "m-lec-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium bg-paper-2 text-ink border border-rule";
             }}
         }}
 
@@ -806,10 +818,10 @@ def generate_html():
                 const btn = document.getElementById(`tab-btn-${{t}}`);
                 if (t === tabId) {{
                     panel.classList.remove('hidden');
-                    btn.className = "tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 bg-cyan-500 text-slate-950 shadow-md";
+                    btn.className = "tab-btn whitespace-nowrap px-3.5 py-2 rounded-[var(--radius-chip)] text-xs font-semibold transition-colors duration-150 bg-accent text-accent-ink flex items-center gap-1.5";
                 }} else {{
                     panel.classList.add('hidden');
-                    btn.className = "tab-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 text-slate-300 hover:text-white hover:bg-slate-800";
+                    btn.className = "tab-btn whitespace-nowrap px-3.5 py-2 rounded-[var(--radius-chip)] text-xs font-medium transition-colors duration-150 text-ink-2 hover:text-ink hover:bg-paper-2 flex items-center gap-1.5";
                 }}
             }});
             updateFloatingHUD();
@@ -846,35 +858,38 @@ def generate_html():
                 card.id = `flashcard-${{cardKey}}`;
 
                 card.innerHTML = `
-                    <div class="card-inner relative w-full h-full duration-500 transform-style-3d rounded-xl transition-transform border ${{isMastered ? 'border-amber-500/60' : 'border-slate-800'}} group-hover:border-cyan-500/50">
+                    <div class="card-inner relative w-full h-full duration-500 transform-style-3d rounded-[var(--radius-card)] transition-transform border ${{isMastered ? 'border-accent' : 'border-rule'}} group-hover:border-rule-2">
                         <!-- Front -->
-                        <div class="absolute inset-0 w-full h-full bg-slate-900/90 rounded-xl p-5 flex flex-col justify-between backface-hidden border border-slate-800" onclick="toggleCardFlip(this.parentElement)">
+                        <div class="absolute inset-0 w-full h-full bg-paper-2 rounded-[var(--radius-card)] p-5 flex flex-col justify-between backface-hidden" onclick="toggleCardFlip(this.parentElement)">
                             <div>
                                 <div class="flex items-center justify-between mb-2">
-                                    <span class="text-[10px] font-mono text-cyan-400 uppercase tracking-widest">Card #${{idx + 1}}</span>
-                                    <button onclick="event.stopPropagation(); toggleMasterCard('${{cardKey}}')" class="text-xs p-1 rounded hover:bg-slate-800 transition-colors" title="${{isMastered ? 'Unmark Mastered' : 'Mark as Mastered'}}">
-                                        <span class="${{isMastered ? 'text-amber-400' : 'text-slate-600 hover:text-amber-300'}}">★</span>
+                                    <span class="text-xs text-cool font-medium measured">Card #${{idx + 1}}</span>
+                                    <button type="button" onclick="event.stopPropagation(); toggleMasterCard('${{cardKey}}')" class="p-1 rounded-[var(--radius-chip)] hover:bg-paper-3 transition-colors ${{isMastered ? 'text-accent' : 'text-muted hover:text-accent'}}" title="${{isMastered ? 'Unmark Mastered' : 'Mark as Mastered'}}" aria-label="Toggle mastered">
+                                        ${{isMastered ? SVG_STAR : SVG_STAR_OUTLINE}}
                                     </button>
                                 </div>
-                                <h4 class="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors">${{aid.title}}</h4>
+                                <h4 class="text-sm font-semibold text-ink group-hover:text-accent transition-colors">${{aid.title}}</h4>
                             </div>
-                            <div class="text-[11px] text-slate-500 font-mono flex items-center justify-between">
+                            <div class="text-xs text-muted flex items-center justify-between">
                                 <span>Click to flip</span>
-                                <span>↻</span>
+                                ${{SVG_FLIP}}
                             </div>
                         </div>
                         <!-- Back -->
-                        <div class="absolute inset-0 w-full h-full bg-[#091224] rounded-xl p-4 flex flex-col justify-between rotate-y-180 backface-hidden border border-cyan-500/40 glow-border-cyan overflow-y-auto" onclick="toggleCardFlip(this.parentElement)">
+                        <div class="absolute inset-0 w-full h-full bg-paper-3 rounded-[var(--radius-card)] p-4 flex flex-col justify-between rotate-y-180 backface-hidden border border-cool/50 overflow-y-auto" onclick="toggleCardFlip(this.parentElement)">
                             <div>
                                 <div class="flex items-center justify-between mb-1.5">
-                                    <span class="text-[10px] font-mono text-emerald-400 uppercase tracking-widest font-semibold">حفظ سريع</span>
-                                    <button onclick="event.stopPropagation(); toggleMasterCard('${{cardKey}}')" class="text-xs p-1 rounded hover:bg-slate-800 transition-colors">
-                                        <span class="${{isMastered ? 'text-amber-400' : 'text-slate-600 hover:text-amber-300'}}">★</span>
+                                    <span class="text-xs text-ok font-semibold">حفظ سريع</span>
+                                    <button type="button" onclick="event.stopPropagation(); toggleMasterCard('${{cardKey}}')" class="p-1 rounded-[var(--radius-chip)] hover:bg-paper-2 transition-colors ${{isMastered ? 'text-accent' : 'text-muted hover:text-accent'}}" aria-label="Toggle mastered">
+                                        ${{isMastered ? SVG_STAR : SVG_STAR_OUTLINE}}
                                     </button>
                                 </div>
-                                <p class="ar-block text-xs text-slate-200 leading-relaxed">${{aid.content}}</p>
+                                <p class="ar-block text-xs text-ink-2 leading-relaxed">${{aid.content}}</p>
                             </div>
-                            <div class="text-[10px] text-slate-500 font-mono text-right mt-2">Click to flip back ↻</div>
+                            <div class="text-xs text-muted flex items-center justify-end gap-1 mt-2">
+                                <span>Click to flip back</span>
+                                ${{SVG_FLIP}}
+                            </div>
                         </div>
                     </div>
                 `;
@@ -936,12 +951,13 @@ def generate_html():
                 container.appendChild(qCard);
 
                 const navBtn = document.createElement('button');
+                navBtn.type = 'button';
                 navBtn.id = `lec-nav-pill-${{qIdx}}`;
-                let pillColor = "bg-slate-800 text-slate-400 hover:bg-slate-700";
+                let pillColor = "bg-paper-2 text-muted hover:text-ink border border-rule";
                 if (answeredData) {{
-                    pillColor = answeredData.isCorrect ? "bg-emerald-600 text-white font-bold" : "bg-rose-600 text-white font-bold";
+                    pillColor = answeredData.isCorrect ? "bg-ok-soft text-ok border border-ok font-semibold" : "bg-bad-soft text-bad border border-bad font-semibold";
                 }}
-                navBtn.className = `w-8 h-8 rounded-lg text-xs font-mono flex items-center justify-center transition-all ${{pillColor}}`;
+                navBtn.className = `w-8 h-8 rounded-[var(--radius-chip)] text-xs measured flex items-center justify-center transition-colors ${{pillColor}}`;
                 navBtn.innerText = qIdx + 1;
                 navBtn.onclick = () => {{
                     document.getElementById(`lec_q_${{currentLecIndex}}_${{qIdx}}`).scrollIntoView({{ behavior: 'smooth', block: 'center' }});
@@ -956,37 +972,37 @@ def generate_html():
             const {{ globalKey, displayNum, mcq, answeredData, sourceBadge, cardPrefix }} = props;
             const card = document.createElement('div');
             card.id = cardPrefix;
-            card.className = "p-5 rounded-2xl bg-slate-900/90 border border-slate-800 transition-all duration-300 relative";
+            card.className = "p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule transition-colors duration-200 relative";
 
             const letters = ['A', 'B', 'C', 'D'];
             let optionsHtml = '';
 
             letters.forEach((letter, optIdx) => {{
                 const optText = mcq.options[optIdx];
-                let cardStyle = "border-slate-800 bg-slate-800/40 text-slate-300 hover:border-slate-700 hover:bg-slate-800/80";
-                let badgeHtml = `<span class="w-6 h-6 rounded-md bg-slate-800 border border-slate-700 font-mono text-xs flex items-center justify-center font-bold text-slate-400">${{letter}}</span>`;
+                let cardStyle = "border-rule bg-paper-3 text-ink-2 hover:border-rule-2 hover:text-ink";
+                let badgeHtml = `<span class="w-6 h-6 rounded-[var(--radius-chip)] bg-paper-2 border border-rule measured text-xs flex items-center justify-center font-semibold text-muted">${{letter}}</span>`;
                 let cursorStyle = "cursor-pointer";
 
                 if (answeredData) {{
-                    cursorStyle = "cursor-default pointer-events-none";
+                    cursorStyle = "cursor-default pointer-events-none locked";
                     if (letter === mcq.ans) {{
-                        cardStyle = "border-emerald-500 bg-emerald-950/60 text-emerald-200 font-medium ring-1 ring-emerald-500/60 glow-emerald";
-                        badgeHtml = `<span class="w-6 h-6 rounded-md bg-emerald-500 text-slate-950 font-mono text-xs flex items-center justify-center font-bold">✓</span>`;
+                        cardStyle = "border-ok bg-ok-soft text-ink font-medium";
+                        badgeHtml = `<span class="w-6 h-6 rounded-[var(--radius-chip)] bg-ok text-accent-ink text-xs flex items-center justify-center font-bold">${{SVG_CHECK}}</span>`;
                     }} else if (answeredData.ans === letter && !answeredData.isCorrect) {{
-                        cardStyle = "border-rose-500 bg-rose-950/60 text-rose-200 ring-1 ring-rose-500/60";
-                        badgeHtml = `<span class="w-6 h-6 rounded-md bg-rose-500 text-white font-mono text-xs flex items-center justify-center font-bold">✗</span>`;
+                        cardStyle = "border-bad bg-bad-soft text-ink";
+                        badgeHtml = `<span class="w-6 h-6 rounded-[var(--radius-chip)] bg-bad text-accent-ink text-xs flex items-center justify-center font-bold">${{SVG_CROSS}}</span>`;
                     }} else {{
-                        cardStyle = "border-slate-850 bg-slate-900/40 text-slate-500 opacity-60";
+                        cardStyle = "border-rule bg-paper-3 text-muted opacity-60";
                     }}
                 }}
 
                 optionsHtml += `
                     <div onclick="handleInstantAnswer('${{globalKey}}', '${{letter}}', '${{cardPrefix}}')"
-                         class="option-card p-3 rounded-xl border ${{cardStyle}} ${{cursorStyle}} flex items-center gap-3 text-xs sm:text-sm select-none">
+                         class="option-card p-3 rounded-[var(--radius-pill)] border ${{cardStyle}} ${{cursorStyle}} flex items-center gap-3 text-xs sm:text-sm select-none">
                         ${{badgeHtml}}
                         <span class="flex-1">${{optText}}</span>
-                        ${{answeredData && letter === mcq.ans ? '<span class="text-[10px] font-mono uppercase bg-emerald-500 text-slate-950 px-2 py-0.5 rounded font-bold">Correct</span>' : ''}}
-                        ${{answeredData && answeredData.ans === letter && !answeredData.isCorrect ? '<span class="text-[10px] font-mono uppercase bg-rose-500 text-white px-2 py-0.5 rounded font-bold">Your Choice</span>' : ''}}
+                        ${{answeredData && letter === mcq.ans ? '<span class="text-xs bg-ok text-accent-ink px-2 py-0.5 rounded-[var(--radius-chip)] font-semibold">Correct</span>' : ''}}
+                        ${{answeredData && answeredData.ans === letter && !answeredData.isCorrect ? '<span class="text-xs bg-bad text-accent-ink px-2 py-0.5 rounded-[var(--radius-chip)] font-semibold">Your Choice</span>' : ''}}
                     </div>
                 `;
             }});
@@ -995,17 +1011,18 @@ def generate_html():
             if (answeredData) {{
                 const isCorrect = answeredData.isCorrect;
                 explanationHtml = `
-                    <div class="mt-4 p-4 rounded-xl ${{isCorrect ? 'bg-emerald-950/30 border border-emerald-500/40' : 'bg-rose-950/30 border border-rose-500/40'}} animate-slide-down text-xs sm:text-sm">
+                    <div class="mt-4 p-4 rounded-[var(--radius-pill)] ${{isCorrect ? 'bg-ok-soft border border-ok/50' : 'bg-bad-soft border border-bad/50'}} animate-slide-down text-xs sm:text-sm">
                         <div class="flex items-center justify-between gap-2 mb-1.5">
-                            <span class="font-mono font-bold ${{isCorrect ? 'text-emerald-400' : 'text-rose-400'}} flex items-center gap-1.5">
-                                <span>${{isCorrect ? '✅ Correct!' : '❌ Incorrect.'}}</span>
-                                <span>Correct Answer: [${{mcq.ans}}]</span>
+                            <span class="font-semibold ${{isCorrect ? 'text-ok' : 'text-bad'}} flex items-center gap-1.5">
+                                ${{isCorrect ? SVG_CHECK : SVG_CROSS}}
+                                <span>${{isCorrect ? 'Correct.' : 'Incorrect.'}}</span>
+                                <span class="measured">Answer: [${{mcq.ans}}]</span>
                             </span>
-                            <button onclick="retryQuestion('${{globalKey}}', '${{cardPrefix}}')" class="text-[11px] font-mono text-slate-400 hover:text-cyan-300 underline">
+                            <button type="button" onclick="retryQuestion('${{globalKey}}', '${{cardPrefix}}')" class="text-xs text-muted hover:text-ink underline">
                                 Try Again
                             </button>
                         </div>
-                        <p class="ar-block text-slate-200 leading-relaxed">${{mcq.explanation}}</p>
+                        <p class="ar-block text-ink-2 leading-relaxed">${{mcq.explanation}}</p>
                     </div>
                 `;
             }}
@@ -1013,14 +1030,14 @@ def generate_html():
             card.innerHTML = `
                 <div class="flex items-start justify-between gap-3 mb-3">
                     <div class="flex items-center gap-2">
-                        <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-xs font-bold text-cyan-400">
+                        <span class="px-2 py-0.5 rounded-[var(--radius-chip)] bg-paper-3 border border-rule measured text-xs font-semibold text-cool">
                             #${{displayNum}}
                         </span>
-                        <span class="text-[11px] font-mono text-slate-400">${{sourceBadge}}</span>
+                        <span class="text-xs text-muted">${{sourceBadge}}</span>
                     </div>
-                    ${{answeredData ? (answeredData.isCorrect ? '<span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/40">✓ Solved</span>' : '<span class="text-xs font-mono text-rose-400 font-bold bg-rose-950/80 px-2 py-0.5 rounded border border-rose-500/40">✗ Missed</span>') : '<span class="text-[10px] font-mono text-slate-500">Not Answered</span>'}}
+                    ${{answeredData ? (answeredData.isCorrect ? '<span class="text-xs text-ok font-semibold bg-ok-soft px-2 py-0.5 rounded-[var(--radius-chip)] border border-ok/40">Solved</span>' : '<span class="text-xs text-bad font-semibold bg-bad-soft px-2 py-0.5 rounded-[var(--radius-chip)] border border-bad/40">Missed</span>') : '<span class="text-xs text-muted">Not Answered</span>'}}
                 </div>
-                <h4 class="text-sm sm:text-base font-semibold text-slate-100 mb-3 leading-snug">${{mcq.q}}</h4>
+                <h4 class="text-sm sm:text-base font-medium text-ink mb-3 leading-snug">${{mcq.q}}</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     ${{optionsHtml}}
                 </div>
@@ -1049,8 +1066,8 @@ def generate_html():
 
             const oldCard = document.getElementById(cardPrefix);
             if (oldCard) {{
-                const displayNum = oldCard.querySelector('span.text-cyan-400')?.innerText?.replace('#', '') || (qIdx + 1);
-                const sourceBadge = oldCard.querySelector('span.text-slate-400')?.innerText || `Question #${{mcq.id}}`;
+                const displayNum = oldCard.querySelector('span.text-cool')?.innerText?.replace('#', '') || (qIdx + 1);
+                const sourceBadge = oldCard.querySelector('span.text-muted')?.innerText || `Question #${{mcq.id}}`;
                 const newCard = buildQuestionCardHtml({{
                     globalKey: globalKey,
                     displayNum: displayNum,
@@ -1064,11 +1081,11 @@ def generate_html():
 
             if (currentMode === 'lecture') {{
                 const pill = document.getElementById(`lec-nav-pill-${{qIdx}}`);
-                if (pill) pill.className = `w-8 h-8 rounded-lg text-xs font-mono flex items-center justify-center transition-all ${{isCorrect ? 'bg-emerald-600 text-white font-bold' : 'bg-rose-600 text-white font-bold'}}`;
+                if (pill) pill.className = `w-8 h-8 rounded-[var(--radius-chip)] text-xs measured flex items-center justify-center transition-colors ${{isCorrect ? 'bg-ok-soft text-ok border border-ok font-semibold' : 'bg-bad-soft text-bad border border-bad font-semibold'}}`;
                 updateLectureQuizScoreBadge();
             }} else if (currentMode === 'simulator') {{
                 const simPill = document.getElementById(`sim-matrix-pill-${{globalKey}}`);
-                if (simPill) simPill.className = `w-7 h-7 rounded text-[10px] font-mono flex items-center justify-center transition-all ${{isCorrect ? 'bg-emerald-600 text-white font-bold' : 'bg-rose-600 text-white font-bold'}}`;
+                if (simPill) simPill.className = `w-7 h-7 rounded-[var(--radius-chip)] text-xs measured flex items-center justify-center transition-colors ${{isCorrect ? 'bg-ok-soft text-ok border border-ok font-semibold' : 'bg-bad-soft text-bad border border-bad font-semibold'}}`;
                 updateSimulatorStats();
             }}
 
@@ -1086,8 +1103,8 @@ def generate_html():
 
             const oldCard = document.getElementById(cardPrefix);
             if (oldCard) {{
-                const displayNum = oldCard.querySelector('span.text-cyan-400')?.innerText?.replace('#', '') || (qIdx + 1);
-                const sourceBadge = oldCard.querySelector('span.text-slate-400')?.innerText || `Question #${{mcq.id}}`;
+                const displayNum = oldCard.querySelector('span.text-cool')?.innerText?.replace('#', '') || (qIdx + 1);
+                const sourceBadge = oldCard.querySelector('span.text-muted')?.innerText || `Question #${{mcq.id}}`;
                 const newCard = buildQuestionCardHtml({{
                     globalKey: globalKey,
                     displayNum: displayNum,
@@ -1101,11 +1118,11 @@ def generate_html():
 
             if (currentMode === 'lecture') {{
                 const pill = document.getElementById(`lec-nav-pill-${{qIdx}}`);
-                if (pill) pill.className = "w-8 h-8 rounded-lg text-xs font-mono flex items-center justify-center transition-all bg-slate-800 text-slate-400 hover:bg-slate-700";
+                if (pill) pill.className = "w-8 h-8 rounded-[var(--radius-chip)] text-xs measured flex items-center justify-center transition-colors bg-paper-2 text-muted hover:text-ink border border-rule";
                 updateLectureQuizScoreBadge();
             }} else if (currentMode === 'simulator') {{
                 const simPill = document.getElementById(`sim-matrix-pill-${{globalKey}}`);
-                if (simPill) simPill.className = "w-7 h-7 rounded text-[10px] font-mono flex items-center justify-center transition-all bg-slate-800 text-slate-400 hover:bg-slate-700";
+                if (simPill) simPill.className = "w-7 h-7 rounded-[var(--radius-chip)] text-xs measured flex items-center justify-center transition-colors bg-paper-2 text-muted hover:text-ink border border-rule";
                 updateSimulatorStats();
             }}
             updateAllStats();
@@ -1145,12 +1162,8 @@ def generate_html():
             }});
             const pct = totalQ > 0 ? Math.round((correct / totalQ) * 100) : 0;
             const scoreEl = document.getElementById('lecQuizLiveScore');
-            if (scoreEl) scoreEl.innerText = `${{correct}} / ${{totalQ}} Correct (${{pct}}%) · ${{answered}}/${{totalQ}} Answered`;
+            if (scoreEl) scoreEl.innerText = `${{correct}} / ${{totalQ}} Correct (${{pct}}%), ${{answered}}/${{totalQ}} Answered`;
         }}
-
-        // ==========================================
-        // 200-QUESTION SHUFFLED SIMULATOR LOGIC
-        // ==========================================
 
         function renderSimulatorView() {{
             const container = document.getElementById('simQuestionsContainer');
@@ -1182,15 +1195,16 @@ def generate_html():
 
             simulatorQuestions.forEach((item, idx) => {{
                 const answeredData = userAnswers[item.globalKey];
-                let pillColor = "bg-slate-850 text-slate-500 border border-slate-800";
+                let pillColor = "bg-paper-2 text-muted border border-rule";
                 if (answeredData) {{
-                    pillColor = answeredData.isCorrect ? "bg-emerald-600 text-white font-bold" : "bg-rose-600 text-white font-bold";
+                    pillColor = answeredData.isCorrect ? "bg-ok-soft text-ok border border-ok font-semibold" : "bg-bad-soft text-bad border border-bad font-semibold";
                 }}
                 const pill = document.createElement('button');
+                pill.type = 'button';
                 pill.id = `sim-matrix-pill-${{item.globalKey}}`;
-                pill.className = `w-7 h-7 rounded text-[10px] font-mono flex items-center justify-center transition-all ${{pillColor}} hover:scale-110`;
+                pill.className = `w-7 h-7 rounded-[var(--radius-chip)] text-xs measured flex items-center justify-center transition-colors ${{pillColor}} hover:border-rule-2`;
                 pill.innerText = idx + 1;
-                pill.title = `Q${{idx + 1}} (L${{item.lecNumber}}): ${{item.q.substring(0, 45)}}...`;
+                pill.title = `Q${{idx + 1}} (L${{item.lecNumber}}): ${{item.q.substring(0, 45)}}…`;
                 pill.onclick = () => {{
                     const cardEl = document.getElementById(`sim_card_${{item.globalKey}}`);
                     if (!cardEl) {{
@@ -1229,8 +1243,8 @@ def generate_html():
             simCurrentFilter = filterType;
             ['all', 'unanswered', 'incorrect', 'correct'].forEach(t => {{
                 const btn = document.getElementById(`sim-flt-${{t}}`);
-                if (t === filterType) btn.className = "px-3 py-1.5 rounded-lg text-xs font-mono transition-all bg-cyan-500 text-slate-950 font-bold shadow-md";
-                else btn.className = "px-3 py-1.5 rounded-lg text-xs font-mono transition-all text-slate-400 hover:bg-slate-800 border border-slate-800";
+                if (t === filterType) btn.className = "whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-semibold transition-colors bg-accent text-accent-ink";
+                else btn.className = "whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium transition-colors text-ink-2 hover:text-ink bg-paper-3 border border-rule";
             }});
             renderSimulatorView();
         }}
@@ -1246,10 +1260,10 @@ def generate_html():
             matrixExpanded = !matrixExpanded;
             if (matrixExpanded) {{
                 mat.classList.remove('hidden');
-                btn.innerText = "▲ Collapse Matrix";
+                btn.innerText = "Collapse Matrix";
             }} else {{
                 mat.classList.add('hidden');
-                btn.innerText = "▼ Expand Matrix";
+                btn.innerText = "Expand Matrix";
             }}
         }}
 
@@ -1275,10 +1289,6 @@ def generate_html():
             document.getElementById('simMatrixProgress').innerText = `${{answered}}/${{total}} Answered (${{answered > 0 ? Math.round(correct/answered*100) : 0}}% Acc)`;
         }}
 
-        // ==========================================
-        // FINAL EXAMS INTERACTIVE T/F (2025) & MCQs (2023)
-        // ==========================================
-
         function renderExamTF() {{
             const container = document.getElementById('examTF2025Container');
             if (!container) return;
@@ -1287,40 +1297,40 @@ def generate_html():
             EXAM_TF_2025.forEach((item, idx) => {{
                 const answeredData = examTFAnswers[idx];
                 const card = document.createElement('div');
-                card.className = "p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3";
+                card.className = "p-4 rounded-[var(--radius-pill)] bg-paper-3 border border-rule space-y-3";
 
                 const opts = ['True', 'False'];
                 const optsHtml = opts.map(opt => {{
-                    let cls = "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 cursor-pointer";
+                    let cls = "border-rule bg-paper-2 text-ink-2 hover:border-rule-2 cursor-pointer";
                     if (answeredData) {{
                         cls = "cursor-default pointer-events-none ";
-                        if (opt === item.ans) cls += "border-emerald-500 bg-emerald-950/60 text-emerald-200 font-bold";
-                        else if (answeredData.ans === opt && !answeredData.isCorrect) cls += "border-rose-500 bg-rose-950/60 text-rose-200";
-                        else cls += "border-slate-850 bg-slate-900/30 text-slate-500 opacity-60";
+                        if (opt === item.ans) cls += "border-ok bg-ok-soft text-ink font-semibold";
+                        else if (answeredData.ans === opt && !answeredData.isCorrect) cls += "border-bad bg-bad-soft text-ink";
+                        else cls += "border-rule bg-paper-3 text-muted opacity-60";
                     }}
-                    return `<button onclick="handleExamTFSelect(${{idx}}, '${{opt}}')" class="px-4 py-2 rounded-lg border text-xs font-mono transition-all ${{cls}}">${{opt}}</button>`;
+                    return `<button type="button" onclick="handleExamTFSelect(${{idx}}, '${{opt}}')" class="px-4 py-1.5 rounded-[var(--radius-pill)] border text-xs transition-colors ${{cls}}">${{opt}}</button>`;
                 }}).join('');
 
                 let expHtml = '';
                 if (answeredData) {{
                     const ok = answeredData.isCorrect;
                     expHtml = `
-                        <div class="p-3 rounded-lg ${{ok ? 'bg-emerald-950/30 border border-emerald-500/40' : 'bg-rose-950/30 border border-rose-500/40'}} text-xs space-y-1">
+                        <div class="p-3 rounded-[var(--radius-pill)] ${{ok ? 'bg-ok-soft border border-ok/50' : 'bg-bad-soft border border-bad/50'}} text-xs space-y-1">
                             <div class="flex items-center justify-between">
-                                <span class="font-mono font-bold ${{ok ? 'text-emerald-400' : 'text-rose-400'}}">${{ok ? '✅ Correct!' : '❌ Incorrect'}} (Answer: ${{item.ans}})</span>
-                                <span class="text-[10px] font-mono text-cyan-300">${{item.lecture_ref}}</span>
+                                <span class="font-semibold ${{ok ? 'text-ok' : 'text-bad'}} flex items-center gap-1.5">${{ok ? SVG_CHECK : SVG_CROSS}} ${{ok ? 'Correct' : 'Incorrect'}} (Answer: ${{item.ans}})</span>
+                                <span class="text-xs text-cool">${{item.lecture_ref}}</span>
                             </div>
-                            <p class="ar-block text-slate-200">${{item.explanation}}</p>
+                            <p class="ar-block text-ink-2">${{item.explanation}}</p>
                         </div>
                     `;
                 }}
 
                 card.innerHTML = `
                     <div class="flex items-start justify-between gap-2">
-                        <div class="text-xs sm:text-sm font-semibold text-slate-100">
-                            <span class="font-mono text-cyan-400 mr-2">${{item.id}}.</span>${{item.q}}
+                        <div class="text-xs sm:text-sm font-medium text-ink">
+                            <span class="measured text-cool mr-2">${{item.id}}.</span>${{item.q}}
                         </div>
-                        <span class="text-[10px] font-mono text-slate-400 shrink-0">${{item.lecture_ref}}</span>
+                        <span class="text-xs text-muted shrink-0">${{item.lecture_ref}}</span>
                     </div>
                     <div class="flex items-center gap-2">${{optsHtml}}</div>
                     ${{expHtml}}
@@ -1358,37 +1368,37 @@ def generate_html():
                 const answeredData = examMCQAnswers[idx];
                 const card = document.createElement('div');
                 card.id = `exam_mcq_card_${{idx}}`;
-                card.className = "p-5 rounded-2xl bg-slate-950/80 border border-slate-800 transition-all duration-300";
+                card.className = "p-5 rounded-[var(--radius-card)] bg-paper-3 border border-rule transition-colors duration-200";
 
                 const letters = ['A', 'B', 'C', 'D'];
                 let optionsHtml = '';
 
                 letters.forEach((letter, optIdx) => {{
                     const optText = mcq.options[optIdx];
-                    let cardStyle = "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700 hover:bg-slate-850";
-                    let badgeHtml = `<span class="w-6 h-6 rounded-md bg-slate-800 border border-slate-700 font-mono text-xs flex items-center justify-center font-bold text-slate-400">${{letter}}</span>`;
+                    let cardStyle = "border-rule bg-paper-2 text-ink-2 hover:border-rule-2 hover:text-ink";
+                    let badgeHtml = `<span class="w-6 h-6 rounded-[var(--radius-chip)] bg-paper-3 border border-rule measured text-xs flex items-center justify-center font-semibold text-muted">${{letter}}</span>`;
                     let cursorStyle = "cursor-pointer";
 
                     if (answeredData) {{
-                        cursorStyle = "cursor-default pointer-events-none";
+                        cursorStyle = "cursor-default pointer-events-none locked";
                         if (letter === mcq.ans) {{
-                            cardStyle = "border-emerald-500 bg-emerald-950/60 text-emerald-200 font-medium ring-1 ring-emerald-500/60 glow-emerald";
-                            badgeHtml = `<span class="w-6 h-6 rounded-md bg-emerald-500 text-slate-950 font-mono text-xs flex items-center justify-center font-bold">✓</span>`;
+                            cardStyle = "border-ok bg-ok-soft text-ink font-medium";
+                            badgeHtml = `<span class="w-6 h-6 rounded-[var(--radius-chip)] bg-ok text-accent-ink text-xs flex items-center justify-center font-bold">${{SVG_CHECK}}</span>`;
                         }} else if (answeredData.ans === letter && !answeredData.isCorrect) {{
-                            cardStyle = "border-rose-500 bg-rose-950/60 text-rose-200 ring-1 ring-rose-500/60";
-                            badgeHtml = `<span class="w-6 h-6 rounded-md bg-rose-500 text-white font-mono text-xs flex items-center justify-center font-bold">✗</span>`;
+                            cardStyle = "border-bad bg-bad-soft text-ink";
+                            badgeHtml = `<span class="w-6 h-6 rounded-[var(--radius-chip)] bg-bad text-accent-ink text-xs flex items-center justify-center font-bold">${{SVG_CROSS}}</span>`;
                         }} else {{
-                            cardStyle = "border-slate-850 bg-slate-900/30 text-slate-500 opacity-60";
+                            cardStyle = "border-rule bg-paper-3 text-muted opacity-60";
                         }}
                     }}
 
                     optionsHtml += `
                         <div onclick="handleExamMCQSelect(${{idx}}, '${{letter}}')"
-                             class="option-card p-3 rounded-xl border ${{cardStyle}} ${{cursorStyle}} flex items-center gap-3 text-xs sm:text-sm select-none">
+                             class="option-card p-3 rounded-[var(--radius-pill)] border ${{cardStyle}} ${{cursorStyle}} flex items-center gap-3 text-xs sm:text-sm select-none">
                             ${{badgeHtml}}
                             <span class="flex-1">${{optText}}</span>
-                            ${{answeredData && letter === mcq.ans ? '<span class="text-[10px] font-mono uppercase bg-emerald-500 text-slate-950 px-2 py-0.5 rounded font-bold">Correct</span>' : ''}}
-                            ${{answeredData && answeredData.ans === letter && !answeredData.isCorrect ? '<span class="text-[10px] font-mono uppercase bg-rose-500 text-white px-2 py-0.5 rounded font-bold">Your Choice</span>' : ''}}
+                            ${{answeredData && letter === mcq.ans ? '<span class="text-xs bg-ok text-accent-ink px-2 py-0.5 rounded-[var(--radius-chip)] font-semibold">Correct</span>' : ''}}
+                            ${{answeredData && answeredData.ans === letter && !answeredData.isCorrect ? '<span class="text-xs bg-bad text-accent-ink px-2 py-0.5 rounded-[var(--radius-chip)] font-semibold">Your Choice</span>' : ''}}
                         </div>
                     `;
                 }});
@@ -1397,18 +1407,19 @@ def generate_html():
                 if (answeredData) {{
                     const isCorrect = answeredData.isCorrect;
                     explanationHtml = `
-                        <div class="mt-4 p-4 rounded-xl ${{isCorrect ? 'bg-emerald-950/30 border border-emerald-500/40' : 'bg-rose-950/30 border border-rose-500/40'}} animate-slide-down text-xs sm:text-sm">
+                        <div class="mt-4 p-4 rounded-[var(--radius-pill)] ${{isCorrect ? 'bg-ok-soft border border-ok/50' : 'bg-bad-soft border border-bad/50'}} animate-slide-down text-xs sm:text-sm">
                             <div class="flex items-center justify-between gap-2 mb-2">
-                                <span class="font-mono font-bold ${{isCorrect ? 'text-emerald-400' : 'text-rose-400'}} flex items-center gap-1.5">
-                                    <span>${{isCorrect ? '✅ Correct Answer!' : '❌ Incorrect.'}}</span>
-                                    <span>(Official Answer: [${{mcq.ans}}])</span>
+                                <span class="font-semibold ${{isCorrect ? 'text-ok' : 'text-bad'}} flex items-center gap-1.5">
+                                    ${{isCorrect ? SVG_CHECK : SVG_CROSS}}
+                                    <span>${{isCorrect ? 'Correct Answer.' : 'Incorrect.'}}</span>
+                                    <span class="measured">(Official Answer: [${{mcq.ans}}])</span>
                                 </span>
-                                <button onclick="retryExamMCQ(${{idx}})" class="text-[11px] font-mono text-slate-400 hover:text-cyan-300 underline">
+                                <button type="button" onclick="retryExamMCQ(${{idx}})" class="text-xs text-muted hover:text-ink underline">
                                     Try Again
                                 </button>
                             </div>
-                            <div class="ar-block text-slate-200 leading-relaxed mb-2">${{mcq.explanation}}</div>
-                            <div class="text-[11px] font-mono text-cyan-400 bg-cyan-950/50 p-2 rounded border border-cyan-800/40">
+                            <div class="ar-block text-ink-2 leading-relaxed mb-2">${{mcq.explanation}}</div>
+                            <div class="text-xs text-cool bg-cool-soft p-2.5 rounded-[var(--radius-chip)] border border-cool/30">
                                 <strong>Tested Concept:</strong> ${{mcq.concept}}
                             </div>
                         </div>
@@ -1418,14 +1429,14 @@ def generate_html():
                 card.innerHTML = `
                     <div class="flex items-start justify-between gap-3 mb-2">
                         <div class="flex items-center gap-2">
-                            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 font-mono text-xs font-bold text-amber-400">
+                            <span class="px-2 py-0.5 rounded-[var(--radius-chip)] bg-paper-2 border border-rule measured text-xs font-semibold text-accent">
                                 2023 Q1 (${{mcq.id}})
                             </span>
-                            <span class="text-[11px] font-mono text-slate-400">${{mcq.concept}}</span>
+                            <span class="text-xs text-muted">${{mcq.concept}}</span>
                         </div>
-                        ${{answeredData ? (answeredData.isCorrect ? '<span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-950 px-2 py-0.5 rounded border border-emerald-500/40">✓ Solved</span>' : '<span class="text-xs font-mono text-rose-400 font-bold bg-rose-950 px-2 py-0.5 rounded border border-rose-500/40">✗ Missed</span>') : '<span class="text-[10px] font-mono text-slate-500">Not Answered</span>'}}
+                        ${{answeredData ? (answeredData.isCorrect ? '<span class="text-xs text-ok font-semibold bg-ok-soft px-2 py-0.5 rounded-[var(--radius-chip)] border border-ok/40">Solved</span>' : '<span class="text-xs text-bad font-semibold bg-bad-soft px-2 py-0.5 rounded-[var(--radius-chip)] border border-bad/40">Missed</span>') : '<span class="text-xs text-muted">Not Answered</span>'}}
                     </div>
-                    <h4 class="text-sm sm:text-base font-semibold text-slate-100 mb-3 leading-snug">${{mcq.q}}</h4>
+                    <h4 class="text-sm sm:text-base font-medium text-ink mb-3 leading-snug">${{mcq.q}}</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         ${{optionsHtml}}
                     </div>
@@ -1473,10 +1484,6 @@ def generate_html():
             if (el) el.innerText = `${{correct}} / ${{EXAM_MCQS.length}} Correct (${{answered}}/${{EXAM_MCQS.length}} Solved)`;
         }}
 
-        // ==========================================
-        // GLOBAL LIVE STATS & FLOATING HUD
-        // ==========================================
-
         function updateAllStats() {{
             let answered = 0;
             let correct = 0;
@@ -1494,7 +1501,7 @@ def generate_html():
             const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
             document.getElementById('headerCorrectCount').innerText = correct;
             document.getElementById('headerAccuracyLive').innerText = `${{accuracy}}% Acc`;
-            document.getElementById('heroStreakDisplay').innerText = `🔥 ${{currentStreak}}`;
+            document.getElementById('heroStreakDisplay').innerText = `${{currentStreak}}`;
             updateFloatingHUD();
         }}
 
@@ -1542,7 +1549,7 @@ def generate_html():
             document.getElementById('hudStreak').innerText = `${{currentStreak}} Streak`;
 
             const flame = document.getElementById('hudStreakFlame');
-            flame.className = currentStreak >= 5 ? "text-base animate-bounce" : "text-sm";
+            flame.className = currentStreak >= 5 ? "text-accent" : "text-muted";
         }}
 
         function scrollToTop() {{
@@ -1562,8 +1569,10 @@ def generate_html():
 
         function closeLightbox() {{
             const modal = document.getElementById('imgLightboxModal');
+            const img = document.getElementById('lightboxImg');
             if (!modal) return;
             modal.classList.add('hidden');
+            if (img) img.removeAttribute('src');
             document.body.style.overflow = '';
         }}
 

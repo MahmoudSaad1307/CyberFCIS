@@ -9,174 +9,145 @@ LEC9_DATA = {
     "faculty": "Faculty of Computer & Information Sciences, Ain Shams University",
     "badge": "L9: OSI Attacks, MITM, DNS & DDoS",
     "summary_html": """
-    <div class="space-y-6 ar-block">
-        <!-- Exam Hotspots Banner -->
-        <div class="p-5 rounded-xl bg-gradient-to-l from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/50">
-            <h3 class="text-lg font-bold text-amber-300 mb-2 flex items-center gap-2">
-                <span>🎯</span> توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L9</span>)
+    <div class="space-y-6 ar-block"><!-- Exam Hotspots Banner -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-accent/50"><h3 class="text-lg font-bold text-accent mb-2 flex items-center gap-2">توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L9</span>)
             </h3>
-            <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-200">
+            <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-ink-2">
                 <li><strong>ربط الهجمات بطبقات الـ <span class="en-inline">OSI Model</span> (سؤال كلاسيكي!):</strong> L2 (<span class="en-inline">ARP Poisoning, MAC Flooding/Cloning, Evil Twin</span>) · L3 (<span class="en-inline">ICMP Flood, Smurf, Ping of Death</span>) · L4 (<span class="en-inline">SYN Flood, UDP Flood</span>) · L5 (<span class="en-inline">Session Hijacking/Replay</span>) · L6 (<span class="en-inline">SSL Stripping</span>) · L7 (<span class="en-inline">HTTP Flood, Slowloris, RUDY, DNS Amplification, MITB</span>).</li>
                 <li><strong>أنواع الـ <span class="en-inline">DDoS</span> الـ 3 (جاءت في سؤال سلايد L10):</strong> <span class="en-inline">Volumetric</span> (استهلاك الباندويث: UDP/ICMP/DNS Amp) vs <span class="en-inline">Protocol</span> (استنزاف جداول الاتصال: SYN Flood) vs <span class="en-inline">Application L7</span> (استهلاك موارد السيرفر: HTTP Flood/Slowloris/R.U.D.Y.).</li>
-                <li><strong>الفرق بين <span class="en-inline">MITM</span> و <span class="en-inline">MITB</span> و <span class="en-inline">SSL Stripping</span>:</strong> <span class="en-inline">SSL Stripping</span> بينزل الاتصال من HTTPS لـ HTTP (والحل: <strong class="text-emerald-300 en-inline">HSTS</strong>)، بينما <span class="en-inline">MITB</span> عبارة عن Trojan جوه المتصفح بيعدل المعاملة قبل التشفير.</li>
-                <li><strong><span class="en-inline">DNS Hijacking</span> vs <span class="en-inline">DNS Poisoning</span>:</strong> الأول بيغير إعدادات/تسجيل الـ DNS، التاني بيسمم الكاش (<span class="en-inline">Resolver Cache</span>) — وحله <strong class="text-emerald-300 en-inline">DNSSEC</strong>.</li>
+                <li><strong>الفرق بين <span class="en-inline">MITM</span> و <span class="en-inline">MITB</span> و <span class="en-inline">SSL Stripping</span>:</strong> <span class="en-inline">SSL Stripping</span> بينزل الاتصال من HTTPS لـ HTTP (والحل: <strong class="text-ok en-inline">HSTS</strong>)، بينما <span class="en-inline">MITB</span> عبارة عن Trojan جوه المتصفح بيعدل المعاملة قبل التشفير.</li>
+                <li><strong><span class="en-inline">DNS Hijacking</span> vs <span class="en-inline">DNS Poisoning</span>:</strong> الأول بيغير إعدادات/تسجيل الـ DNS، التاني بيسمم الكاش (<span class="en-inline">Resolver Cache</span>) — وحله <strong class="text-ok en-inline">DNSSEC</strong>.</li>
             </ul>
         </div>
 
         <!-- Section 1: OSI Model -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🌐</span> 1. طبقات الـ <span class="en-inline">OSI Model</span> (7 طبقات) وأهم الهجمات
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">1. طبقات الـ <span class="en-inline">OSI Model</span> (7 طبقات) وأهم الهجمات
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300 mb-3">
-                <div class="p-3 bg-blue-950/20 border border-blue-800/40 rounded">
-                    <strong class="text-blue-300 block mb-1"><span class="en-inline">Host Layers (Layers 4–7)</span></strong>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-ink-2 mb-3"><div class="p-3 bg-cool-soft border border-cool/40 rounded"><strong class="text-cool block mb-1"><span class="en-inline">Host Layers (Layers 4–7)</span></strong>
                     تضرب <span class="en-inline">Confidentiality &amp; Integrity</span> مباشرة:<br/>
                     • <strong>L7 <span class="en-inline">Application</span>:</strong> <span class="en-inline">HTTP Flood, Slowloris, RUDY, DNS Poisoning/Amp, MITB</span>.<br/>
-                    • <strong>L6 <span class="en-inline">Presentation</span>:</strong> التشفير والترجمة ➔ <span class="en-inline">SSL Stripping</span>.<br/>
-                    • <strong>L5 <span class="en-inline">Session</span>:</strong> إدارة الجلسات ➔ <span class="en-inline">Session Hijacking / Replay</span>.<br/>
-                    • <strong>L4 <span class="en-inline">Transport</span>:</strong> TCP/UDP ➔ <span class="en-inline">SYN Flood, UDP Flood</span>.
+                    • <strong>L6 <span class="en-inline">Presentation</span>:</strong> التشفير والترجمة → <span class="en-inline">SSL Stripping</span>.<br/>
+                    • <strong>L5 <span class="en-inline">Session</span>:</strong> إدارة الجلسات → <span class="en-inline">Session Hijacking / Replay</span>.<br/>
+                    • <strong>L4 <span class="en-inline">Transport</span>:</strong> TCP/UDP → <span class="en-inline">SYN Flood, UDP Flood</span>.
                 </div>
-                <div class="p-3 bg-purple-950/20 border border-purple-800/40 rounded">
-                    <strong class="text-purple-300 block mb-1"><span class="en-inline">Media Layers (Layers 1–3)</span></strong>
+                <div class="p-3 bg-cool-soft border border-cool/40 rounded"><strong class="text-cool block mb-1"><span class="en-inline">Media Layers (Layers 1–3)</span></strong>
                     تسمح بالاعتراض أو التوجيه أو تعطيل الاتصال:<br/>
-                    • <strong>L3 <span class="en-inline">Network</span>:</strong> الـ IP والتوجيه ➔ <span class="en-inline">ICMP Flood, Ping of Death, Smurf</span>.<br/>
-                    • <strong>L2 <span class="en-inline">Data Link</span>:</strong> الـ Frames والـ MAC ➔ <span class="en-inline">ARP Poisoning, MAC Flooding/Cloning, Evil Twin, Deauth</span>.<br/>
-                    • <strong>L1 <span class="en-inline">Physical</span>:</strong> الإشارات والكابلات ➔ <span class="en-inline">RF Jamming</span>.
+                    • <strong>L3 <span class="en-inline">Network</span>:</strong> الـ IP والتوجيه → <span class="en-inline">ICMP Flood, Ping of Death, Smurf</span>.<br/>
+                    • <strong>L2 <span class="en-inline">Data Link</span>:</strong> الـ Frames والـ MAC → <span class="en-inline">ARP Poisoning, MAC Flooding/Cloning, Evil Twin, Deauth</span>.<br/>
+                    • <strong>L1 <span class="en-inline">Physical</span>:</strong> الإشارات والكابلات → <span class="en-inline">RF Jamming</span>.
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
-                <figure class="concept-fig">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec9/l9_osi.webp" alt="OSI 7 Layers Model" loading="lazy" />
-                    <figcaption><span>🌐 طبقات نموذج OSI الـ 7 (Host vs Media Layers)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                    <figcaption><span>طبقات نموذج OSI الـ 7 (Host vs Media Layers)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec9/l9_encap.webp" alt="Encapsulation and Decapsulation" loading="lazy" />
-                    <figcaption><span>📦 التغليف وفك التغليف (Encapsulation &amp; Decapsulation)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                    <figcaption><span>التغليف وفك التغليف (Encapsulation &amp; Decapsulation)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
             </div>
         </div>
 
         <!-- Section 2: On-Path Attacks & ARP Poisoning -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🕵️</span> 2. هجمات <span class="en-inline">On-Path Attacks</span> و <span class="en-inline">ARP Poisoning</span>
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">2. هجمات <span class="en-inline">On-Path Attacks</span> و <span class="en-inline">ARP Poisoning</span>
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300">
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700">
-                    <strong class="text-cyan-300 block"><span class="en-inline">Man-in-the-Middle (MITM) &amp; ARP Poisoning</span></strong>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-ink-2"><div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-cool block"><span class="en-inline">Man-in-the-Middle (MITM) &amp; ARP Poisoning</span></strong>
                     المهاجم بيقف في النص بين الطرفين ويتنصت أو يعدل البيانات (عن طريق <span class="en-inline">ARP Poisoning, DNS Spoofing, Fake Wi-Fi</span>). بروتوكول <strong class="en-inline">ARP</strong> (اللي بيحول IP لـ MAC) مفيهوش مصادقة، فالمهاجم يبعت ردود ARP مزيفة يربط فيها IP الراوتر بـ MAC جهازه!
                 </div>
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700">
-                    <strong class="text-amber-300 block"><span class="en-inline">SSL Stripping (L6) &amp; HSTS</span></strong>
-                    هجوم MITM بيجبر الضحية تنزل من اتصال مشفر <span class="en-inline">HTTPS</span> لاتصال مكشوف <span class="en-inline">HTTP</span>. الدفاع: <strong class="text-emerald-300 en-inline">HSTS (HTTP Strict Transport Security)</strong> اللي بيجبر المتصفح يتصل بـ HTTPS فقط.
+                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-accent block"><span class="en-inline">SSL Stripping (L6) &amp; HSTS</span></strong>
+                    هجوم MITM بيجبر الضحية تنزل من اتصال مشفر <span class="en-inline">HTTPS</span> لاتصال مكشوف <span class="en-inline">HTTP</span>. الدفاع: <strong class="text-ok en-inline">HSTS (HTTP Strict Transport Security)</strong> اللي بيجبر المتصفح يتصل بـ HTTPS فقط.
                 </div>
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700">
-                    <strong class="text-purple-300 block"><span class="en-inline">Session Replay (L5)</span></strong>
+                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-cool block"><span class="en-inline">Session Replay (L5)</span></strong>
                     سرقة الـ <span class="en-inline">Session ID</span> (مثل Cookie أو Token) وانتحال شخصية المستخدم بدون باسورد. الدفاع: <span class="en-inline">Session ID ≥ 128-bit</span> ومهوش بـ <span class="en-inline">SHA-256</span> ومربوط بوقت وبـ IP/بيانات المستخدم مع طلب إعادة مصادقة للعمليات الحساسة.
                 </div>
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700">
-                    <strong class="text-rose-300 block"><span class="en-inline">Man-in-the-Browser (MITB — L7)</span></strong>
+                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-bad block"><span class="en-inline">Man-in-the-Browser (MITB — L7)</span></strong>
                     <span class="en-inline">Trojan</span> أو إضافة خبيثة جوه المتصفح بتراقب بصمت لحد ما تفتح موقع البنك، وتعدل رقم الحساب والمبلغ <strong>قبل التشفير والإرسال</strong> وتغير رد السيرفر لإخفاء الجريمة!
                 </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
-                <figure class="concept-fig">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec9/l9_mitm.webp" alt="Man in the Middle Attack" loading="lazy" />
-                    <figcaption><span>🕵️ Man-in-the-Middle (MITM)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Man-in-the-Middle (MITM)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec9/l9_ssl_strip.webp" alt="SSL Stripping Downgrade" loading="lazy" />
-                    <figcaption><span>🔓 SSL Stripping (HTTPS → HTTP)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>SSL Stripping (HTTPS → HTTP)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec9/l9_mitb.webp" alt="Man in the Browser Attack" loading="lazy" />
-                    <figcaption><span>🌐 Man-in-the-Browser (MITB)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Man-in-the-Browser (MITB)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec9/l9_arp.webp" alt="ARP Poisoning Flow" loading="lazy" />
-                    <figcaption><span>🔀 ARP Poisoning (L2 Spoofing)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>ARP Poisoning (L2 Spoofing)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
             </div>
         </div>
 
         <!-- Section 3: DNS Attacks -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>📖</span> 3. هجمات الـ <span class="en-inline">DNS</span> (تسميم دليل الهاتف)
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">3. هجمات الـ <span class="en-inline">DNS</span> (تسميم دليل الهاتف)
             </h3>
-            <p class="text-xs text-slate-300 mb-3">الـ <span class="en-inline">DNS</span> (بورت 53 UDP) غير مشفر ولا موثق بطبيعته. أهدافه: <span class="en-inline">URL Redirection</span> أو تخريب سمعة الدومين (<span class="en-inline">Domain Reputation Attack</span>).</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300">
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700">
-                    <strong class="text-cyan-300 block"><span class="en-inline">DNS Hijacking</span></strong>
+            <p class="text-xs text-ink-2 mb-3">الـ <span class="en-inline">DNS</span> (بورت 53 UDP) غير مشفر ولا موثق بطبيعته. أهدافه: <span class="en-inline">URL Redirection</span> أو تخريب سمعة الدومين (<span class="en-inline">Domain Reputation Attack</span>).</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-ink-2"><div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-cool block"><span class="en-inline">DNS Hijacking</span></strong>
                     السيطرة على إعدادات الـ DNS (في الجهاز/الراوتر) أو اختراق حساب الـ <span class="en-inline">Registrar</span> لتغيير الـ Name Servers. الوقاية: <span class="en-inline">MFA</span> عند الـ Registrar وإخفاء بيانات <span class="en-inline">WHOIS</span>.
                 </div>
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700">
-                    <strong class="text-rose-300 block"><span class="en-inline">DNS Cache Poisoning</span></strong>
-                    حقن إجابات مزيفة في كاش خادم الـ DNS أو تعديل ملف الـ <span class="en-inline">hosts</span>. الوقاية: <strong class="text-emerald-300 en-inline">DNSSEC</strong> (توقيع رقمي) + جعل ملف <span class="en-inline">hosts</span> للقراءة فقط.
+                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-bad block"><span class="en-inline">DNS Cache Poisoning</span></strong>
+                    حقن إجابات مزيفة في كاش خادم الـ DNS أو تعديل ملف الـ <span class="en-inline">hosts</span>. الوقاية: <strong class="text-ok en-inline">DNSSEC</strong> (توقيع رقمي) + جعل ملف <span class="en-inline">hosts</span> للقراءة فقط.
                 </div>
             </div>
             <figure class="concept-fig mt-4 max-w-2xl mx-auto">
                 <img src="assets/lec9/l9_dns_attacks.webp" alt="DNS Hijacking vs Poisoning" loading="lazy" />
-                <figcaption><span>📖 توضيح هجمات الـ DNS (URL Redirection &amp; Cache Poisoning)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                <figcaption><span>توضيح هجمات الـ DNS (URL Redirection &amp; Cache Poisoning)</span><span class="font-mono text-cool">Zoom</span></figcaption>
             </figure>
         </div>
 
         <!-- Section 4: DoS & DDoS -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🌊</span> 4. هجمات حجب الخدمة (<span class="en-inline">DoS &amp; DDoS</span>) — 3 فئات
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">4. هجمات حجب الخدمة (<span class="en-inline">DoS &amp; DDoS</span>) — 3 فئات
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-300">
-                <div class="p-3 bg-blue-950/20 border border-blue-800/40 rounded space-y-1">
-                    <strong class="text-blue-300 block">1. <span class="en-inline">Volumetric Attacks</span></strong>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-ink-2"><div class="p-3 bg-cool-soft border border-cool/40 rounded space-y-1"><strong class="text-cool block">1. <span class="en-inline">Volumetric Attacks</span></strong>
                     الهدف: استهلاك الـ <strong class="en-inline">Bandwidth</strong> بكمية ترافيك ضخمة:<br/>
                     • <span class="en-inline">UDP Flood</span> (بورتات عشوائية).<br/>
                     • <span class="en-inline">ICMP (Ping) Flood</span>.<br/>
                     • <span class="en-inline">DNS Amplification (Reflection)</span>: طلب صغير بـ IP الضحية لـ Open DNS يطلع رد ضخم يغرق الضحية.
                 </div>
-                <div class="p-3 bg-amber-950/20 border border-amber-800/40 rounded space-y-1">
-                    <strong class="text-amber-300 block">2. <span class="en-inline">Protocol Attacks</span></strong>
+                <div class="p-3 bg-accent-soft border border-accent/40 rounded space-y-1"><strong class="text-accent block">2. <span class="en-inline">Protocol Attacks</span></strong>
                     الهدف: استنزاف جداول الاتصال (<span class="en-inline">SYN Backlog</span>) وموارد الأجهزة:<br/>
                     • <span class="en-inline">SYN Flood</span>: فتح اتصالات <span class="en-inline">Half-open</span> بدون إكمال الـ Handshake.<br/>
                     • <span class="en-inline">Ping of Death</span>: باكت ICMP أكبر من الحجم المسموح.<br/>
                     • <span class="en-inline">Smurf Attack</span>: Ping بـ IP الضحية على عنوان الـ Broadcast.
                 </div>
-                <div class="p-3 bg-rose-950/20 border border-rose-800/40 rounded space-y-1">
-                    <strong class="text-rose-300 block">3. <span class="en-inline">Application-Layer (L7)</span></strong>
+                <div class="p-3 bg-bad-soft border border-bad/40 rounded space-y-1"><strong class="text-bad block">3. <span class="en-inline">Application-Layer (L7)</span></strong>
                     الأصعب في الكشف لأن الترافيك قليل وشبه طبيعي:<br/>
                     • <span class="en-inline">HTTP Flood</span> (آلاف طلبات GET/POST).<br/>
                     • <span class="en-inline">Low-and-Slow</span>: <strong class="en-inline">Slowloris</strong> (يبعت Headers ناقصة ببطء)، و<strong class="en-inline">R.U.D.Y. (Slow POST)</strong> (يبعت الـ Body بايت بايت).
                 </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
-                <figure class="concept-fig">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec9/l9_ddos_types.webp" alt="DoS vs DDoS" loading="lazy" />
-                    <figcaption><span>🌊 DoS vs DDoS (Botnet)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>DoS vs DDoS (Botnet)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec9/l9_dns_amp.webp" alt="DNS Amplification Reflection" loading="lazy" />
-                    <figcaption><span>📣 DNS Amplification (Reflection)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>DNS Amplification (Reflection)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec9/l9_syn_flood.webp" alt="SYN Flood Attack" loading="lazy" />
-                    <figcaption><span>🤝 SYN Flood (Half-open)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>SYN Flood (Half-open)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec9/l9_ping_death.webp" alt="Ping of Death" loading="lazy" />
-                    <figcaption><span>💥 Ping of Death</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Ping of Death</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec9/l9_smurf.webp" alt="Smurf Broadcast Attack" loading="lazy" />
-                    <figcaption><span>📡 Smurf Broadcast Attack</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Smurf Broadcast Attack</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec9/l9_slowloris.webp" alt="Slowloris Attack" loading="lazy" />
-                    <figcaption><span>🦥 Slowloris (Slow Headers)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Slowloris (Slow Headers)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig sm:col-span-2">
                     <img src="assets/lec9/l9_rudy.webp" alt="R.U.D.Y. Slow POST Attack" loading="lazy" />
-                    <figcaption><span>🐌 R.U.D.Y. (Slow POST byte-by-byte)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>R.U.D.Y. (Slow POST byte-by-byte)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
             </div>
         </div>
@@ -184,30 +155,25 @@ LEC9_DATA = {
     """,
     "memory_aids": [
         {"title": "Host vs Media Layers (OSI)", "content": "Media (1-3): Physical, Data Link, Network. Host (4-7): Transport, Session, Presentation, Application."},
-        {"title": "SSL Stripping Defense", "content": "SSL Stripping بينزل من HTTPS لـ HTTP ➔ الحل الأكيد هو HSTS."},
+        {"title": "SSL Stripping Defense", "content": "SSL Stripping بينزل من HTTPS لـ HTTP → الحل الأكيد هو HSTS."},
         {"title": "MITM vs MITB", "content": "MITM = في السكة على الشبكة (ARP/DNS). MITB = Trojan جوه المتصفح نفسه يعدل المعاملة قبل التشفير."},
         {"title": "Volumetric vs Protocol vs L7 DDoS", "content": "Volumetric = يخنق الباندويث (UDP/ICMP/DNS Amp). Protocol = يملى الجداول (SYN Flood/Smurf). L7 = يمسك خيوط السيرفر ببطء (Slowloris/RUDY)."},
         {"title": "Slowloris vs R.U.D.Y.", "content": "Slowloris = يبعت HTTP Headers ناقصة ببطء. R.U.D.Y. (Slow POST) = يبعت جسم الـ POST بايت بايت."},
-        {"title": "DNS Amplification = Reflection", "content": "طلب صغير بـ Spoofed Victim IP ➔ سيرفر DNS يرد برد كبير جداً على الضحية."},
+        {"title": "DNS Amplification = Reflection", "content": "طلب صغير بـ Spoofed Victim IP → سيرفر DNS يرد برد كبير جداً على الضحية."},
         {"title": "ARP Weakness", "content": "بروتوكول ARP مفيهوش Authentication، فالمهاجم بيبعت Fake ARP reply يربط IP الجيتواي بـ MAC جهازه."},
         {"title": "DNS Hijacking vs Poisoning", "content": "Hijacking = تغيير إعدادات/تسجيل الـ DNS. Poisoning = تسميم الـ Cache بتاع الـ Resolver (حله DNSSEC)."}
     ],
     "memory_drills_html": """
-    <div class="p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-4 ar-block">
-        <h3 class="text-lg font-bold text-cyan-300 flex items-center gap-2">
-            <span>🧠</span> إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
+    <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-cool/30 space-y-4 ar-block"><h3 class="text-lg font-bold text-cool flex items-center gap-2">إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
         </h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-300">
-            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-                <strong class="text-amber-300 block">1. احفظ طبقات الـ OSI من تحت لفوق بجملة:</strong>
-                <p class="font-mono text-cyan-300" dir="ltr">Please Do Not Throw Sausage Pizza Away</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-ink-2"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-accent block">1. احفظ طبقات الـ OSI من تحت لفوق بجملة:</strong>
+                <p class="font-mono text-cool" dir="ltr">Please Do Not Throw Sausage Pizza Away</p>
                 <p>L1 Physical · L2 Data Link · L3 Network · L4 Transport · L5 Session · L6 Presentation · L7 Application — واربط <strong>S</strong>SL بـ L6، و<strong>S</strong>ession Replay بـ L5، و<strong>S</strong>YN Flood بـ L4!</p>
             </div>
-            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-                <strong class="text-emerald-300 block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-ok block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
                 <ul class="space-y-1.5">
-                    <li>✅ صنف 9 هجمات DDoS في دماغك تحت 3 أعمدة (<span class="en-inline">Volumetric / Protocol / L7</span>).</li>
-                    <li>✅ افتكر دايماً: أي هجوم فيه كلمة <strong><span class="en-inline">DNS</span></strong> حله <span class="en-inline">DNSSEC</span>، وأي <strong><span class="en-inline">SSL Stripping</span></strong> حله <span class="en-inline">HSTS</span>.</li>
+                    <li>صنف 9 هجمات DDoS في دماغك تحت 3 أعمدة (<span class="en-inline">Volumetric / Protocol / L7</span>).</li>
+                    <li>افتكر دايماً: أي هجوم فيه كلمة <strong><span class="en-inline">DNS</span></strong> حله <span class="en-inline">DNSSEC</span>، وأي <strong><span class="en-inline">SSL Stripping</span></strong> حله <span class="en-inline">HSTS</span>.</li>
                 </ul>
             </div>
         </div>

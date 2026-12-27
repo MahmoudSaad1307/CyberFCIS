@@ -9,159 +9,131 @@ LEC5_DATA = {
     "faculty": "Faculty of Computer & Information Sciences, Ain Shams University",
     "badge": "L5: DAC, MAC, RBAC, ABAC & SQL DCL",
     "summary_html": """
-    <div class="space-y-6 ar-block">
-        <!-- Exam Hotspots Banner -->
-        <div class="p-5 rounded-xl bg-gradient-to-l from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/50">
-            <h3 class="text-lg font-bold text-amber-300 mb-2 flex items-center gap-2">
-                <span>🎯</span> توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L5</span>)
+    <div class="space-y-6 ar-block"><!-- Exam Hotspots Banner -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-accent/50"><h3 class="text-lg font-bold text-accent mb-2 flex items-center gap-2">توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L5</span>)
             </h3>
-            <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-200">
+            <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-ink-2">
                 <li><strong>مسألة الـ <span class="en-inline">SQL DCL &amp; Access Matrix</span> (مضمونة 15 درجة في امتحاني 2025 Q4 و 2023 Q4!):</strong> تحديد نوع الموديل (<span class="en-inline">DAC</span>) وعيوبه (مثل <span class="en-inline">Trojan Horse</span>)، استخراج <span class="en-inline">ACLs</span>، كتابة أوامر <span class="en-inline">GRANT</span> (على مستوى الـ <span class="en-inline">Account</span> أو <span class="en-inline">Relation</span> أو <span class="en-inline">Column</span>، أو <span class="en-inline">CREATE VIEW</span> لفلترة الصفوف، أو <span class="en-inline">CREATE ROLE</span>)، والفرق بين <span class="en-inline">REVOKE CASCADE</span> و <span class="en-inline">RESTRICT</span>.</li>
                 <li><strong>نموذج <span class="en-inline">Bell-LaPadula (BLP / MAC)</span> (امتحان 2023 Q1.v + أسئلة سابقة):</strong> مقارنة <span class="en-inline">Clearance(Subject)</span> مع <span class="en-inline">Classification(Object)</span> بقاعدة <strong class="en-inline">WURD</strong> (<span class="en-inline">No Read Up / No Write Down</span>).</li>
                 <li><strong>هياكل الـ <span class="en-inline">DAC</span> (امتحان 2023 Q1.ix):</strong> الـ <span class="en-inline">ACL</span> مرتبطة بالـ <span class="en-inline">Object</span> (عمود في المصفوفة)، والـ <span class="en-inline">Capability List</span> مرتبطة بالـ <span class="en-inline">Subject</span> (صف في المصفوفة).</li>
-                <li><strong>نقاط اللابات في امتحان 2025 (Q1.1 &amp; Q1.2):</strong> في <span class="en-inline">Server-level Auditing</span> يتم تسجيل أي تغييرات في صلاحيات المستخدمين والـ <span class="en-inline">Roles</span> (<strong class="text-emerald-300">True</strong>). وفي <span class="en-inline">Inferential (Blind) SQL Injection</span> المهاجم مبيستلمش بيانات مباشرة من قاعدة البيانات لكنه بيستنتجها من سلوك الموقع (<strong class="text-emerald-300">True</strong> — وتكررت في 2023 Q1.x!).</li>
+                <li><strong>نقاط اللابات في امتحان 2025 (Q1.1 &amp; Q1.2):</strong> في <span class="en-inline">Server-level Auditing</span> يتم تسجيل أي تغييرات في صلاحيات المستخدمين والـ <span class="en-inline">Roles</span> (<strong class="text-ok">True</strong>). وفي <span class="en-inline">Inferential (Blind) SQL Injection</span> المهاجم مبيستلمش بيانات مباشرة من قاعدة البيانات لكنه بيستنتجها من سلوك الموقع (<strong class="text-ok">True</strong> — وتكررت في 2023 Q1.x!).</li>
             </ul>
         </div>
 
         <!-- Section 1: Foundations & AAA -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🏛️</span> 1. أساسيات الـ <span class="en-inline">Access Control</span> وإطار <span class="en-inline">AAA</span>
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">1. أساسيات الـ <span class="en-inline">Access Control</span> وإطار <span class="en-inline">AAA</span>
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div class="space-y-2">
-                    <p>وظيفة الـ <strong class="en-inline text-cyan-300">Access Control</strong> حماية الموارد المشتركة من الوصول غير المصرح به بـ 3 أهداف: <span class="en-inline">Keep Outsiders Out</span>، <span class="en-inline">Keep Insiders In-Bounds</span>، و<span class="en-inline">Enable Legitimate Work</span>.</p>
-                    <div class="p-3 bg-slate-800/60 rounded border border-slate-700">
-                        <strong class="text-white block mb-1">المصطلحات الـ 3:</strong>
-                        • <strong class="text-cyan-300 en-inline">Subject</strong>: الكيان الفاعل اللي بيطلب الوصول (مستخدم، برنامج).<br/>
-                        • <strong class="text-cyan-300 en-inline">Object</strong>: المورد المحمي (ملف، جدول DB، طابعة).<br/>
-                        • <strong class="text-cyan-300 en-inline">Access Right</strong>: نوع العملية (<span class="en-inline">Read, Write, Execute, Delete</span>).
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-ink-2"><div class="space-y-2"><p>وظيفة الـ <strong class="en-inline text-cool">Access Control</strong> حماية الموارد المشتركة من الوصول غير المصرح به بـ 3 أهداف: <span class="en-inline">Keep Outsiders Out</span>، <span class="en-inline">Keep Insiders In-Bounds</span>، و<span class="en-inline">Enable Legitimate Work</span>.</p>
+                    <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-ink block mb-1">المصطلحات الـ 3:</strong>
+                        • <strong class="text-cool en-inline">Subject</strong>: الكيان الفاعل اللي بيطلب الوصول (مستخدم، برنامج).<br/>
+                        • <strong class="text-cool en-inline">Object</strong>: المورد المحمي (ملف، جدول DB، طابعة).<br/>
+                        • <strong class="text-cool en-inline">Access Right</strong>: نوع العملية (<span class="en-inline">Read, Write, Execute, Delete</span>).
                     </div>
                 </div>
-                <div class="space-y-2">
-                    <div class="p-2.5 bg-blue-950/20 border border-blue-800/40 rounded"><strong class="text-blue-300 en-inline">Authentication:</strong> التحقق من صحة هوية المستخدم.</div>
-                    <div class="p-2.5 bg-purple-950/20 border border-purple-800/40 rounded"><strong class="text-purple-300 en-inline">Authorization:</strong> منح أو رفض صلاحية الوصول لمورد معين.</div>
-                    <div class="p-2.5 bg-teal-950/20 border border-teal-800/40 rounded"><strong class="text-teal-300 en-inline">Auditing:</strong> مراجعة السجلات (<span class="en-inline">Logs / SIEM</span>) للتأكد من الالتزام واكتشاف الاختراقات — وفي <span class="en-inline">Server-level Auditing</span> في قواعد البيانات بتتسجل تغييرات الـ <span class="en-inline">User &amp; Role Privileges</span>.</div>
+                <div class="space-y-2"><div class="p-2.5 bg-cool-soft border border-cool/40 rounded"><strong class="text-cool en-inline">Authentication:</strong> التحقق من صحة هوية المستخدم.</div>
+                    <div class="p-2.5 bg-cool-soft border border-cool/40 rounded"><strong class="text-cool en-inline">Authorization:</strong> منح أو رفض صلاحية الوصول لمورد معين.</div>
+                    <div class="p-2.5 bg-cool-soft border border-cool/40 rounded"><strong class="text-cool en-inline">Auditing:</strong> مراجعة السجلات (<span class="en-inline">Logs / SIEM</span>) للتأكد من الالتزام واكتشاف الاختراقات — وفي <span class="en-inline">Server-level Auditing</span> في قواعد البيانات بتتسجل تغييرات الـ <span class="en-inline">User &amp; Role Privileges</span>.</div>
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
-                <figure class="concept-fig">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec5/l5_aaa_siem.webp" alt="AAA and SIEM Architecture" loading="lazy" />
-                    <figcaption><span>🧾 إطار AAA ومركزية السجلات في SIEM</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                    <figcaption><span>إطار AAA ومركزية السجلات في SIEM</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec5/l5_components.webp" alt="Enforcement Mechanism and Decision Function" loading="lazy" />
-                    <figcaption><span>⚙️ مكونات النظام: Enforcement Mechanism &amp; Decision Function</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                    <figcaption><span>مكونات النظام: Enforcement Mechanism &amp; Decision Function</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
             </div>
         </div>
 
         <!-- Section 2: 4 Models & DAC Structures -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>📋</span> 2. نماذج التحكم الـ 4 و <span class="en-inline">DAC + SQL DCL</span>
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">2. نماذج التحكم الـ 4 و <span class="en-inline">DAC + SQL DCL</span>
             </h3>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs mb-4">
-                <div class="p-2.5 bg-slate-800/60 rounded border border-cyan-500/30"><strong class="text-cyan-300 en-inline">DAC</strong><p class="text-slate-300 mt-1">مالك البيانات (<span class="en-inline">Owner</span>) هو اللي بيحدد الصلاحيات (عيبه: عرضة لـ <span class="en-inline">Trojan Horse</span>).</p></div>
-                <div class="p-2.5 bg-slate-800/60 rounded border border-purple-500/30"><strong class="text-purple-300 en-inline">MAC</strong><p class="text-slate-300 mt-1">السلطة المركزية/OS بتفرضها حسب <span class="en-inline">Clearance &amp; Classification</span>.</p></div>
-                <div class="p-2.5 bg-slate-800/60 rounded border border-blue-500/30"><strong class="text-blue-300 en-inline">RBAC</strong><p class="text-slate-300 mt-1">الصلاحيات بتروح للـ <span class="en-inline">Roles</span> والموظف ياخد <span class="en-inline">Role</span>.</p></div>
-                <div class="p-2.5 bg-slate-800/60 rounded border border-emerald-500/30"><strong class="text-emerald-300 en-inline">ABAC</strong><p class="text-slate-300 mt-1">قرار ديناميكي وقت التنفيذ حسب سمات <span class="en-inline">Subject/Object/Action/Environment</span>.</p></div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs mb-4"><div class="p-2.5 bg-paper-3 rounded border border-cool/30"><strong class="text-cool en-inline">DAC</strong><p class="text-ink-2 mt-1">مالك البيانات (<span class="en-inline">Owner</span>) هو اللي بيحدد الصلاحيات (عيبه: عرضة لـ <span class="en-inline">Trojan Horse</span>).</p></div>
+                <div class="p-2.5 bg-paper-3 rounded border border-cool/30"><strong class="text-cool en-inline">MAC</strong><p class="text-ink-2 mt-1">السلطة المركزية/OS بتفرضها حسب <span class="en-inline">Clearance &amp; Classification</span>.</p></div>
+                <div class="p-2.5 bg-paper-3 rounded border border-cool/30"><strong class="text-cool en-inline">RBAC</strong><p class="text-ink-2 mt-1">الصلاحيات بتروح للـ <span class="en-inline">Roles</span> والموظف ياخد <span class="en-inline">Role</span>.</p></div>
+                <div class="p-2.5 bg-paper-3 rounded border border-ok/30"><strong class="text-ok en-inline">ABAC</strong><p class="text-ink-2 mt-1">قرار ديناميكي وقت التنفيذ حسب سمات <span class="en-inline">Subject/Object/Action/Environment</span>.</p></div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div class="p-3 bg-slate-800/40 rounded border border-slate-700 space-y-1.5">
-                    <strong class="text-white block">هياكل تمثيل <span class="en-inline">DAC</span> الـ 4:</strong>
-                    <div>• <strong class="text-cyan-300 en-inline">Access Matrix:</strong> جدول 2D (صفوف = <span class="en-inline">Subjects</span>، أعمدة = <span class="en-inline">Objects</span>).</div>
-                    <div>• <strong class="text-cyan-300 en-inline">Access Control List (ACL):</strong> عمود من المصفوفة متخزن مع كل <strong class="en-inline">Object</strong> (مين يقدر يدخل عليّ؟).</div>
-                    <div>• <strong class="text-cyan-300 en-inline">Capability List (C-List):</strong> صف من المصفوفة شايله كل <strong class="en-inline">Subject</strong> (أنا أقدر أدخل على إيه؟ ولازم يكون <span class="en-inline">Unforgeable</span>).</div>
-                    <div>• <strong class="text-cyan-300 en-inline">Authorization Table:</strong> ثلاثيات <span class="en-inline">(Subject, Right, Object)</span>.</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-ink-2"><div class="p-3 bg-paper-3 rounded border border-rule-2 space-y-1.5"><strong class="text-ink block">هياكل تمثيل <span class="en-inline">DAC</span> الـ 4:</strong>
+                    <div>• <strong class="text-cool en-inline">Access Matrix:</strong> جدول 2D (صفوف = <span class="en-inline">Subjects</span>، أعمدة = <span class="en-inline">Objects</span>).</div>
+                    <div>• <strong class="text-cool en-inline">Access Control List (ACL):</strong> عمود من المصفوفة متخزن مع كل <strong class="en-inline">Object</strong> (مين يقدر يدخل عليّ؟).</div>
+                    <div>• <strong class="text-cool en-inline">Capability List (C-List):</strong> صف من المصفوفة شايله كل <strong class="en-inline">Subject</strong> (أنا أقدر أدخل على إيه؟ ولازم يكون <span class="en-inline">Unforgeable</span>).</div>
+                    <div>• <strong class="text-cool en-inline">Authorization Table:</strong> ثلاثيات <span class="en-inline">(Subject, Right, Object)</span>.</div>
                 </div>
-                <div class="p-3 bg-slate-950/90 rounded border border-slate-700 space-y-1.5 font-mono text-[11px]" dir="ltr">
-                    <span class="text-amber-300 font-bold block">-- SQL DCL (Exam Must-Know):</span>
-                    <span class="text-cyan-300">GRANT SELECT, DELETE ON Project TO A WITH GRANT OPTION;</span><br/>
-                    <span class="text-emerald-300">GRANT SELECT (col3) ON Table1 TO Bob;</span> <span class="text-slate-400">-- Column-level</span><br/>
-                    <span class="text-purple-300">CREATE VIEW LowSal AS SELECT W.* FROM WORKS_ON W JOIN EMPLOYEE E ON W.Essn=E.SSN WHERE E.Salary &lt;= 3000;</span><br/>
-                    <span class="text-rose-300">REVOKE DELETE ON Project FROM A CASCADE;</span> <span class="text-slate-400">-- Revokes dependents too</span><br/>
-                    <span class="text-amber-300">REVOKE DELETE ON Project FROM A RESTRICT;</span> <span class="text-slate-400">-- Fails if dependents exist</span>
+                <div class="p-3 bg-paper-3 rounded border border-rule-2 space-y-1.5 font-mono text-[11px]" dir="ltr"><span class="text-accent font-bold block">-- SQL DCL (Exam Must-Know):</span>
+                    <span class="text-cool">GRANT SELECT, DELETE ON Project TO A WITH GRANT OPTION;</span><br/>
+                    <span class="text-ok">GRANT SELECT (col3) ON Table1 TO Bob;</span> <span class="text-muted">-- Column-level</span><br/>
+                    <span class="text-cool">CREATE VIEW LowSal AS SELECT W.* FROM WORKS_ON W JOIN EMPLOYEE E ON W.Essn=E.SSN WHERE E.Salary &lt;= 3000;</span><br/>
+                    <span class="text-bad">REVOKE DELETE ON Project FROM A CASCADE;</span> <span class="text-muted">-- Revokes dependents too</span><br/>
+                    <span class="text-accent">REVOKE DELETE ON Project FROM A RESTRICT;</span> <span class="text-muted">-- Fails if dependents exist</span>
                 </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
-                <figure class="concept-fig">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec5/l5_matrix.webp" alt="Access Control Matrix" loading="lazy" />
-                    <figcaption><span>📊 Access Matrix (2D)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Access Matrix (2D)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec5/l5_acl.webp" alt="Access Control List (ACL)" loading="lazy" />
-                    <figcaption><span>📋 ACL (Per Object)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>ACL (Per Object)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec5/l5_clist.webp" alt="Capability List" loading="lazy" />
-                    <figcaption><span>🎫 Capability List (Per Subject)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Capability List (Per Subject)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec5/l5_sql_families.webp" alt="4 SQL Command Families" loading="lazy" />
-                    <figcaption><span>🗄️ SQL Families (DCL = GRANT/REVOKE)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>SQL Families (DCL = GRANT/REVOKE)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
             </div>
         </div>
 
         <!-- Section 3: MAC & Bell-LaPadula -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>🔒</span> 3. نموذج <span class="en-inline">MAC</span> و <span class="en-inline">Bell-LaPadula (BLP)</span>
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">3. نموذج <span class="en-inline">MAC</span> و <span class="en-inline">Bell-LaPadula (BLP)</span>
             </h3>
-            <p class="text-xs text-slate-300 mb-3">
-                الترتيب من الأعلى للأقل: <span class="en-inline font-mono text-amber-300">Top Secret (TS) &gt; Secret (S) &gt; Confidential (C) &gt; Restricted &gt; Unclassified (U)</span>. يهدف <span class="en-inline">BLP</span> لحماية الـ <strong class="text-cyan-300 en-inline">Confidentiality</strong> فقط بقاعدة <strong class="text-emerald-300 en-inline">WURD (Write Up, Read Down)</strong>:
+            <p class="text-xs text-ink-2 mb-3">
+                الترتيب من الأعلى للأقل: <span class="en-inline font-mono text-accent">Top Secret (TS) &gt; Secret (S) &gt; Confidential (C) &gt; Restricted &gt; Unclassified (U)</span>. يهدف <span class="en-inline">BLP</span> لحماية الـ <strong class="text-cool en-inline">Confidentiality</strong> فقط بقاعدة <strong class="text-ok en-inline">WURD (Write Up, Read Down)</strong>:
             </p>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300">
-                <div class="p-3 bg-blue-950/20 border border-blue-700/50 rounded">
-                    <strong class="text-blue-300 block"><span class="en-inline">Simple Security Property — "No Read Up"</span></strong>
-                    <code class="en-inline font-mono text-blue-200 block my-1">Clearance(S) ≥ Classification(O)</code>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-ink-2"><div class="p-3 bg-cool-soft border border-cool/40 rounded"><strong class="text-cool block"><span class="en-inline">Simple Security Property — "No Read Up"</span></strong>
+                    <code class="en-inline font-mono text-cool block my-1">Clearance(S) ≥ Classification(O)</code>
                     المستخدم يقرأ فقط في مستواه أو أقل منه (ممنوع يقرأ حاجة أعلى من تصريحه).
                 </div>
-                <div class="p-3 bg-purple-950/20 border border-purple-700/50 rounded">
-                    <strong class="text-purple-300 block"><span class="en-inline">★-Property (Star) — "No Write Down"</span></strong>
-                    <code class="en-inline font-mono text-purple-200 block my-1">Clearance(S) ≤ Classification(O)</code>
+                <div class="p-3 bg-cool-soft border border-cool/40 rounded"><strong class="text-cool block"><span class="en-inline">★-Property (Star) — "No Write Down"</span></strong>
+                    <code class="en-inline font-mono text-cool block my-1">Clearance(S) ≤ Classification(O)</code>
                     المستخدم يكتب فقط في مستواه أو أعلى منه (عشان ميسرّبش أسرار لمستوى أقل!).
                 </div>
             </div>
             <figure class="concept-fig mt-4 max-w-md mx-auto">
                 <img src="assets/lec5/l5_blp.webp" alt="Bell-LaPadula WURD Model" loading="lazy" />
-                <figcaption><span>🔒 رسم توضيحي لقواعد Bell-LaPadula (No Read Up / No Write Down)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                <figcaption><span>رسم توضيحي لقواعد Bell-LaPadula (No Read Up / No Write Down)</span><span class="font-mono text-cool">Zoom</span></figcaption>
             </figure>
         </div>
 
         <!-- Section 4: RBAC, ABAC & SQL Injection Types -->
-        <div class="p-5 rounded-xl bg-slate-900/80 border border-slate-800">
-            <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
-                <span>⚡</span> 4. قيود <span class="en-inline">RBAC</span> و <span class="en-inline">ABAC</span> وأنواع <span class="en-inline">SQL Injection</span>
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">4. قيود <span class="en-inline">RBAC</span> و <span class="en-inline">ABAC</span> وأنواع <span class="en-inline">SQL Injection</span>
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                <div class="p-3 bg-slate-800/50 rounded border border-slate-700 space-y-1.5">
-                    <strong class="text-white block">قيود <span class="en-inline">RBAC Constraints</span> + <span class="en-inline">ABAC</span>:</strong>
-                    <div>• <strong class="text-cyan-300 en-inline">Mutually Exclusive (Separation of Duties):</strong> منع جمع دورين متعارضين (زي إنشاء واعتماد الفاتورة).</div>
-                    <div>• <strong class="text-cyan-300 en-inline">Prerequisite:</strong> لازم ياخد <span class="en-inline">Role A</span> قبل <span class="en-inline">Role B</span>.</div>
-                    <div>• <strong class="text-cyan-300 en-inline">Cardinality:</strong> تحديد أقصى عدد مستخدمين في الـ Role (زي <span class="en-inline">Dean = 1</span>).</div>
-                    <div>• <strong class="text-emerald-300 en-inline">ABAC Policy Language:</strong> أشهرها <span class="en-inline">XACML</span> (XML)، و<span class="en-inline">AWS IAM / ALFA</span>.</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-ink-2"><div class="p-3 bg-paper-3 rounded border border-rule-2 space-y-1.5"><strong class="text-ink block">قيود <span class="en-inline">RBAC Constraints</span> + <span class="en-inline">ABAC</span>:</strong>
+                    <div>• <strong class="text-cool en-inline">Mutually Exclusive (Separation of Duties):</strong> منع جمع دورين متعارضين (زي إنشاء واعتماد الفاتورة).</div>
+                    <div>• <strong class="text-cool en-inline">Prerequisite:</strong> لازم ياخد <span class="en-inline">Role A</span> قبل <span class="en-inline">Role B</span>.</div>
+                    <div>• <strong class="text-cool en-inline">Cardinality:</strong> تحديد أقصى عدد مستخدمين في الـ Role (زي <span class="en-inline">Dean = 1</span>).</div>
+                    <div>• <strong class="text-ok en-inline">ABAC Policy Language:</strong> أشهرها <span class="en-inline">XACML</span> (XML)، و<span class="en-inline">AWS IAM / ALFA</span>.</div>
                 </div>
-                <div class="p-3 bg-rose-950/20 rounded border border-rose-700/40 space-y-1.5">
-                    <strong class="text-rose-300 block">أنواع <span class="en-inline">SQL Injection</span> (جاءت في امتحاني 2025 و 2023!):</strong>
-                    <div>• <strong class="text-white en-inline">In-band (Classic):</strong> مثل <span class="en-inline">Error-based</span> و <span class="en-inline">Union-based</span> (البيانات بترجع مباشرة في الصفحة).</div>
-                    <div>• <strong class="text-amber-300 en-inline">Inferential / Blind SQLi:</strong> مفيش نقل فعلي للبيانات (<span class="en-inline">No direct feedback / transfer</span>)، لكن المهاجم بيستنتج الداتا من سلوك الموقع أو زمن الاستجابة (<span class="en-inline">Boolean / Time-based</span>).</div>
-                    <div>• <strong class="text-white en-inline">Out-of-band:</strong> استخراج البيانات عبر قناة خارجية (مثل <span class="en-inline">DNS / HTTP</span>).</div>
+                <div class="p-3 bg-bad-soft rounded border border-bad/40 space-y-1.5"><strong class="text-bad block">أنواع <span class="en-inline">SQL Injection</span> (جاءت في امتحاني 2025 و 2023!):</strong>
+                    <div>• <strong class="text-ink en-inline">In-band (Classic):</strong> مثل <span class="en-inline">Error-based</span> و <span class="en-inline">Union-based</span> (البيانات بترجع مباشرة في الصفحة).</div>
+                    <div>• <strong class="text-accent en-inline">Inferential / Blind SQLi:</strong> مفيش نقل فعلي للبيانات (<span class="en-inline">No direct feedback / transfer</span>)، لكن المهاجم بيستنتج الداتا من سلوك الموقع أو زمن الاستجابة (<span class="en-inline">Boolean / Time-based</span>).</div>
+                    <div>• <strong class="text-ink en-inline">Out-of-band:</strong> استخراج البيانات عبر قناة خارجية (مثل <span class="en-inline">DNS / HTTP</span>).</div>
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
-                <figure class="concept-fig">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec5/l5_rbac.webp" alt="RBAC Users-Roles-Permissions" loading="lazy" />
-                    <figcaption><span>👔 RBAC (Users → Roles → Permissions)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>RBAC (Users → Roles → Permissions)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec5/l5_rbac_hier.webp" alt="Hierarchical RBAC" loading="lazy" />
-                    <figcaption><span>🪜 Hierarchical RBAC Inheritance</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>Hierarchical RBAC Inheritance</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
                 <figure class="concept-fig">
                     <img src="assets/lec5/l5_abac.webp" alt="ABAC Context Attributes" loading="lazy" />
-                    <figcaption><span>⚡ ABAC (Subject + Object + Action + Env)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                    <figcaption><span>ABAC (Subject + Object + Action + Env)</span><span class="font-mono text-cool">Zoom</span></figcaption>
                 </figure>
             </div>
         </div>
@@ -178,24 +150,19 @@ LEC5_DATA = {
         {"title": "Server-Level Auditing", "content": "في SQL Server Auditing، أي تعديل في صلاحيات المستخدمين والـ Roles بيتسجل على مستوى السيرفر."}
     ],
     "memory_drills_html": """
-    <div class="p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/30 space-y-4 ar-block">
-        <h3 class="text-lg font-bold text-cyan-300 flex items-center gap-2">
-            <span>🧠</span> إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
+    <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-cool/30 space-y-4 ar-block"><h3 class="text-lg font-bold text-cool flex items-center gap-2">إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
         </h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-300">
-            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-                <strong class="text-amber-300 block">1. كلمة السر لحل أي جدول <span class="en-inline">Bell-LaPadula</span> في 10 ثواني:</strong>
-                <p>افتكر كلمة <strong class="en-inline text-cyan-300 text-base">WURD</strong>:</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-ink-2"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-accent block">1. كلمة السر لحل أي جدول <span class="en-inline">Bell-LaPadula</span> في 10 ثواني:</strong>
+                <p>افتكر كلمة <strong class="en-inline text-cool text-base">WURD</strong>:</p>
                 <ul class="list-disc list-inside space-y-1">
                     <li><strong>WU (Write Up):</strong> مسموح تكتب في مستواك أو <strong>أعلى</strong> (فـ TS يكتب في TS بس، و U يكتب في كل حاجة!).</li>
                     <li><strong>RD (Read Down):</strong> مسموح تقرأ في مستواك أو <strong>أقل</strong> (فـ TS يقرأ كل حاجة، و U يقرأ U بس!).</li>
                 </ul>
             </div>
-            <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
-                <strong class="text-emerald-300 block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-ok block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
                 <ul class="space-y-1.5">
-                    <li>✅ طبّق WURD على مسألة الجامعة في تاب <span class="en-inline">Solved Finals (Bonus BLP)</span>.</li>
-                    <li>✅ اكتب بإيدك جمل <span class="en-inline">SQL DCL</span> بتاعت فاينال 2025 و 2023 (<span class="en-inline">GRANT, WITH GRANT OPTION, CREATE ROLE, CREATE VIEW, REVOKE CASCADE/RESTRICT</span>).</li>
+                    <li>طبّق WURD على مسألة الجامعة في تاب <span class="en-inline">Solved Finals (Bonus BLP)</span>.</li>
+                    <li>اكتب بإيدك جمل <span class="en-inline">SQL DCL</span> بتاعت فاينال 2025 و 2023 (<span class="en-inline">GRANT, WITH GRANT OPTION, CREATE ROLE, CREATE VIEW, REVOKE CASCADE/RESTRICT</span>).</li>
                 </ul>
             </div>
         </div>
