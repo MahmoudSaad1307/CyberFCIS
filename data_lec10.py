@@ -44,6 +44,24 @@ LEC10_DATA = {
                     المهاجم ينسخ الـ MAC بتاع جهاز مصرح له (مثل طابعة أو لابتوب) عشان يتخطى الـ <span class="en-inline">MAC Filtering</span>، ولما يتصل السويتش يحدّث الـ CAM Table فيحوّل الترافيك للمهاجم!
                 </div>
             </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_mac_addr.webp" alt="MAC Address Structure" loading="lazy" />
+                    <figcaption><span>🔢 تركيب الـ MAC Address</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_cam_switch.webp" alt="Switch CAM Table" loading="lazy" />
+                    <figcaption><span>🔀 آلية عمل الـ Switch و CAM Table</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_mac_flood.webp" alt="MAC Flooding Fail-Open" loading="lazy" />
+                    <figcaption><span>🌊 MAC Flooding (Fail-open Hub)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_mac_clone.webp" alt="MAC Cloning Spoofing" loading="lazy" />
+                    <figcaption><span>🎭 MAC Cloning / Spoofing</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+            </div>
         </div>
 
         <!-- Section 2: Wireless & Bluetooth Attacks -->
@@ -74,6 +92,32 @@ LEC10_DATA = {
                     • <strong class="en-inline">Bluejacking:</strong> إرسال رسائل إعلانية مزعجة (<span class="en-inline">Spam</span>) عبر البلوتوث.
                 </div>
             </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_evil_twin.webp" alt="Evil Twin Fake Wi-Fi" loading="lazy" />
+                    <figcaption><span>👯 Evil Twin Attack (SSID مزيف)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_rogue_ap.webp" alt="Rogue AP Behind Firewall" loading="lazy" />
+                    <figcaption><span>🚪 Rogue AP (يتخطى الفايروول!)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_deauth.webp" alt="Deauthentication Attack" loading="lazy" />
+                    <figcaption><span>🔌 Deauth Attack (حله 802.11w)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_jamming.webp" alt="RF Jamming Attack" loading="lazy" />
+                    <figcaption><span>📶 RF Jamming (Layer 1 DoS)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_bluesnarfing.webp" alt="Bluesnarfing Bluetooth Theft" loading="lazy" />
+                    <figcaption><span>🔵 Bluesnarfing (سرقة بيانات)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_bluejacking.webp" alt="Bluejacking Bluetooth Spam" loading="lazy" />
+                    <figcaption><span>📩 Bluejacking (رسائل مزعجة)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+            </div>
         </div>
 
         <!-- Section 3: Network Secure Design -->
@@ -102,6 +146,32 @@ LEC10_DATA = {
                     مكوناتها: <strong class="en-inline">Policy Engine (PE)</strong> (العقل اللي بياخد القرار)، <strong class="en-inline">Policy Enforcement Point (PEP)</strong> (العضلات اللي بتنفذ)، و<strong class="en-inline">PDP / PA</strong>.
                 </div>
             </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_defense_depth.webp" alt="Defense in Depth Layers" loading="lazy" />
+                    <figcaption><span>🧅 Defense in Depth (طبقات متعددة)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_segmentation.webp" alt="Network Segmentation" loading="lazy" />
+                    <figcaption><span>🧩 Network Segmentation</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_airgap.webp" alt="Air-Gapped Network" loading="lazy" />
+                    <figcaption><span>🔌 Physical Isolation (Air-Gap)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_vlan.webp" alt="Logical Segmentation VLANs" loading="lazy" />
+                    <figcaption><span>🏷️ Logical Segmentation (VLANs)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_dmz.webp" alt="DMZ Demilitarized Zone" loading="lazy" />
+                    <figcaption><span>🏰 DMZ: عزل Web &amp; Email Servers</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec10/l10_zta.webp" alt="Zero Trust Architecture ZTA" loading="lazy" />
+                    <figcaption><span>🛡️ Zero Trust Architecture (PE &amp; PEP)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+            </div>
         </div>
 
         <!-- Section 4: Network Monitoring (Exam 2025 Direct Hits) -->
@@ -122,6 +192,48 @@ LEC10_DATA = {
                     • <strong class="en-inline">Ingress Monitoring:</strong> يراقب الترافيك <strong>الداخل</strong> للشبكة.<br/>
                     • <strong class="en-inline">Egress Monitoring:</strong> يراقب الترافيك <strong>الخارج</strong> (هو اللي يمنع تسريب البيانات الخارجي <span class="en-inline">Unauthorized outbound traffic</span>).
                 </div>
+            </div>
+            <!-- Custom SVG Visual Diagram: IDS (Promiscuous) vs IPS (Inline) & Ingress vs Egress & Honeypot -->
+            <div class="mt-4 p-4 rounded-xl bg-slate-950/90 border border-slate-800" dir="ltr">
+                <div class="text-xs font-mono text-emerald-300 font-bold mb-2 text-center">📐 Visual Architecture: IDS (Promiscuous) vs. IPS (Inline) · Ingress vs. Egress · Honeypot</div>
+                <svg viewBox="0 0 860 220" class="w-full h-auto max-h-60 mx-auto" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="0" width="860" height="220" rx="12" fill="#090f1f"/>
+                    <!-- Internet -->
+                    <rect x="20" y="75" width="110" height="60" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="75" y="102" fill="#38bdf8" font-size="12" font-family="monospace" text-anchor="middle" font-weight="bold">INTERNET</text>
+                    <text x="75" y="120" fill="#94a3b8" font-size="10" font-family="monospace" text-anchor="middle">External</text>
+                    <!-- Ingress / Egress Arrows -->
+                    <line x1="135" y1="90" x2="230" y2="90" stroke="#10b981" stroke-width="2.5"/>
+                    <polygon points="230,85 240,90 230,95" fill="#10b981"/>
+                    <text x="185" y="80" fill="#10b981" font-size="10" font-family="monospace" text-anchor="middle" font-weight="bold">INGRESS (In)</text>
+                    <line x1="240" y1="122" x2="145" y2="122" stroke="#f59e0b" stroke-width="2.5"/>
+                    <polygon points="145,117 135,122 145,127" fill="#f59e0b"/>
+                    <text x="188" y="140" fill="#f59e0b" font-size="10" font-family="monospace" text-anchor="middle" font-weight="bold">EGRESS (Out)</text>
+                    <!-- IPS Inline -->
+                    <rect x="245" y="65" width="150" height="80" rx="10" fill="#3b0764" stroke="#a855f7" stroke-width="2"/>
+                    <text x="320" y="92" fill="#e9d5ff" font-size="12" font-family="monospace" text-anchor="middle" font-weight="bold">IPS (Inline)</text>
+                    <text x="320" y="110" fill="#c084fc" font-size="10" font-family="monospace" text-anchor="middle">Physically in path</text>
+                    <text x="320" y="126" fill="#4ade80" font-size="10" font-family="monospace" text-anchor="middle">Blocks Real-Time!</text>
+                    <!-- Switch / TAP -->
+                    <line x1="395" y1="105" x2="475" y2="105" stroke="#94a3b8" stroke-width="2.5"/>
+                    <rect x="475" y="75" width="140" height="60" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="545" y="102" fill="#e2e8f0" font-size="12" font-family="monospace" text-anchor="middle" font-weight="bold">SWITCH / SPAN</text>
+                    <text x="545" y="118" fill="#94a3b8" font-size="10" font-family="monospace" text-anchor="middle">Mirrors traffic</text>
+                    <!-- IDS Promiscuous (Off-path) -->
+                    <line x1="545" y1="135" x2="545" y2="165" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,3"/>
+                    <rect x="445" y="165" width="200" height="44" rx="8" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.5"/>
+                    <text x="545" y="184" fill="#bae6fd" font-size="11" font-family="monospace" text-anchor="middle" font-weight="bold">IDS (Promiscuous Mode)</text>
+                    <text x="545" y="199" fill="#7dd3fc" font-size="9.5" font-family="monospace" text-anchor="middle">Passive · Alerts Only · Not Inline</text>
+                    <!-- Internal LAN + Honeypot -->
+                    <line x1="615" y1="105" x2="685" y2="80" stroke="#94a3b8" stroke-width="2"/>
+                    <rect x="685" y="38" width="155" height="60" rx="10" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+                    <text x="762" y="64" fill="#6ee7b7" font-size="12" font-family="monospace" text-anchor="middle" font-weight="bold">INTERNAL LAN</text>
+                    <text x="762" y="81" fill="#a7f3d0" font-size="10" font-family="monospace" text-anchor="middle">Production Assets</text>
+                    <line x1="615" y1="115" x2="685" y2="145" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4,3"/>
+                    <rect x="685" y="122" width="155" height="62" rx="10" fill="#451a03" stroke="#f59e0b" stroke-width="1.5"/>
+                    <text x="762" y="148" fill="#fde68a" font-size="12" font-family="monospace" text-anchor="middle" font-weight="bold">HONEYPOT 🍯</text>
+                    <text x="762" y="166" fill="#fcd34d" font-size="10" font-family="monospace" text-anchor="middle">Decoy Data ONLY!</text>
+                </svg>
             </div>
         </div>
     </div>

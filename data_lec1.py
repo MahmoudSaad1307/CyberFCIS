@@ -54,6 +54,10 @@ LEC1_DATA = {
                 <li><strong>الأكثر تكلفة (<span class="en-inline">Costliest</span>):</strong> <span class="en-inline text-cyan-300">Investment Scams</span> بخسائر تتجاوز <strong>$6.6B</strong>.</li>
                 <li><strong><span class="en-inline text-cyan-300">Business Email Compromise (BEC)</span>:</strong> خسائر <strong>$2.8B</strong> (21.4K شكوى)، و<span class="en-inline">Extortion</span> بـ <strong>$143.2M</strong>.</li>
             </ul>
+            <figure class="concept-fig mt-4 max-w-xl mx-auto">
+                <img src="assets/lec1/l1_stats.webp" alt="FBI Cyberattack Financial Losses Chart" loading="lazy" />
+                <figcaption><span>📊 رسم بياني: تطور خسائر الهجمات الإلكترونية (FBI / USA Facts)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+            </figure>
         </div>
 
         <!-- Section 2: Importance & InfoSec vs CyberSec -->
@@ -118,9 +122,13 @@ LEC1_DATA = {
                 </div>
             </div>
             <div class="mt-3 p-3 bg-slate-800/50 rounded border border-slate-700 text-xs text-slate-300">
-                <strong class="text-amber-300">أهداف إضافية (<span class="en-inline">Non-CIA</span>):</strong>
+                <span class="text-amber-300">أهداف إضافية (<span class="en-inline">Non-CIA</span>):</span>
                 <span class="en-inline">Authenticity</span> (التأكد من هوية المرسل)، <span class="en-inline">Privacy</span> (حماية <span class="en-inline">PII</span>)، و <span class="en-inline">Non-repudiation</span> (عدم الإنكار — المرسل ميقدرش ينكر إنه بعت الرسالة).
             </div>
+            <figure class="concept-fig mt-4 max-w-2xl mx-auto">
+                <img src="assets/lec1/l1_cia_vs_dad.webp" alt="CIA Triad vs DAD Triad" loading="lazy" />
+                <figcaption><span>🔺 مقارنة بصرية: مثلث المدافع (CIA) مقابل مثلث المهاجم (DAD)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+            </figure>
         </div>
 
         <!-- Section 5: Chain & CVE/CWE/CVSS -->
@@ -150,6 +158,20 @@ LEC1_DATA = {
                 • <strong><span class="en-inline">Zero-Day Exploit</span>:</strong> استغلال ثغرة قبل ما الشركة المصنعة تعرفها أو تنزل لها <span class="en-inline">Patch</span>.<br/>
                 • <strong>أقسام الويب:</strong> <span class="en-inline">Surface Web (~4%)</span>، <span class="en-inline">Deep Web (~96% غير مفهرس)</span>، والـ <span class="en-inline">Dark Web (&lt;1% من Deep Web</span> وبيحتاج <span class="en-inline">Tor</span>). قاعدة <span class="en-inline">Exploit-DB</span> تديرها <span class="en-inline">Offensive Security</span>.
             </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec1/l1_cve_cwe_cvss.webp" alt="CVE vs CWE vs CVSS" loading="lazy" />
+                    <figcaption><span>🏷️ الفرق بين CVE و CWE و CVSS</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec1/l1_deep_dark_web.webp" alt="Surface Web vs Deep Web vs Dark Web" loading="lazy" />
+                    <figcaption><span>🕸️ طبقات الويب (Surface / Deep / Dark Web)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec1/l1_threats.webp" alt="Threat Categories Taxonomy" loading="lazy" />
+                    <figcaption><span>⚠️ تصنيف التهديدات (Natural vs Human)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+            </div>
         </div>
 
         <!-- Section 6: Controls & 5 Risk Dimensions -->
@@ -181,6 +203,16 @@ LEC1_DATA = {
             <p class="text-xs text-slate-400">
                 <strong>الأبعاد الـ 5 للخطر (<span class="en-inline">5 Risk Dimensions</span>):</strong> <span class="en-inline">Financial</span> (فلوس), <span class="en-inline">Operational</span> (توقف شغل), <span class="en-inline">Compliance</span> (غرامات <span class="en-inline">GDPR</span>), <span class="en-inline">Reputational</span> (سمعة), <span class="en-inline">Strategic</span> (سرقة <span class="en-inline">IP</span>).
             </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec1/l1_controls_cat.webp" alt="Security Controls by Category" loading="lazy" />
+                    <figcaption><span>⚙️ تصنيف الضوابط الأمنية حسب النوع</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec1/l1_controls_func.webp" alt="Security Controls by Function" loading="lazy" />
+                    <figcaption><span>🛡️ تصنيف الضوابط الأمنية حسب الوظيفة</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+            </div>
         </div>
     </div>
     """,

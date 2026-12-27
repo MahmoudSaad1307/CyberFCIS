@@ -44,6 +44,10 @@ LEC7_DATA = {
                     • <span class="en-inline">Does NOT replicate</span> (لا يتكاثر): <span class="en-inline">Trojans</span>.
                 </div>
             </div>
+            <figure class="concept-fig mt-4 max-w-2xl mx-auto">
+                <img src="assets/lec7/l7_host_vs_indep.webp" alt="Malware Taxonomy Host-Dependent vs Independent" loading="lazy" />
+                <figcaption><span>🦠 تصنيف المالوير: الطفيلي (Virus) مقابل المستقل (Worm / Trojan)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+            </figure>
         </div>
 
         <!-- Section 2: Virus Lifecycle & Classifications -->
@@ -72,6 +76,20 @@ LEC7_DATA = {
                     <div>• <strong class="text-purple-300 en-inline">Stealth Virus:</strong> بيخدع الـ Antivirus باعتراض استدعاءات النظام (<span class="en-inline">System calls</span>) وإرجاع النسخة الأصلية السليمة عند الفحص.</div>
                 </div>
             </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec7/l7_file_virus.webp" alt="File-Based Virus" loading="lazy" />
+                    <figcaption><span>📁 File-Based Virus (.exe/.dll)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec7/l7_melissa.webp" alt="Melissa Macro Virus" loading="lazy" />
+                    <figcaption><span>📝 مثال: Melissa Macro Virus</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec7/l7_fileless.webp" alt="Fileless Virus in RAM" loading="lazy" />
+                    <figcaption><span>🧠 Fileless Virus (RAM Only)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+            </div>
         </div>
 
         <!-- Section 3: Worms, Trojans & Others -->
@@ -92,6 +110,40 @@ LEC7_DATA = {
                     <strong class="text-amber-300 block">أنواع أخرى (<span class="en-inline">PUPs &amp; Web</span>):</strong>
                     <p>• <strong class="en-inline">Bloatware:</strong> برامج غير مرغوبة مثبته من المصنع.<br/>• <strong class="en-inline">Adware:</strong> يعرض إعلانات مزعجة.<br/>• <strong class="en-inline">Malvertising:</strong> حقن كود خبيث جوه إعلانات في مواقع سليمة (قد ينفذ <span class="en-inline">Drive-by Download</span> بدون كليك).</p>
                 </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec7/l7_worm_vs_virus.webp" alt="Worm vs Virus Comparison" loading="lazy" />
+                    <figcaption><span>🪱 Worm vs Virus</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec7/l7_iloveyou.webp" alt="ILOVEYOU Worm" loading="lazy" />
+                    <figcaption><span>💌 مثال: ILOVEYOU Worm</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec7/l7_trojan_horse.webp" alt="Trojan Horse Concept" loading="lazy" />
+                    <figcaption><span>🐴 فكرة الـ Trojan Horse</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec7/l7_trojan_examples.webp" alt="Classic Trojan Examples" loading="lazy" />
+                    <figcaption><span>🎭 أمثلة Trojans الشهيرة (Fake Download)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec7/l7_rat.webp" alt="Remote Access Trojan (RAT)" loading="lazy" />
+                    <figcaption><span>🎛️ Remote Access Trojan (RAT / C2)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec7/l7_bloatware.webp" alt="Bloatware Preinstalled Apps" loading="lazy" />
+                    <figcaption><span>📱 Bloatware: تطبيقات المصنع غير المرغوبة!</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec7/l7_malvertising.webp" alt="Malvertising Drive-by Download" loading="lazy" />
+                    <figcaption><span>📢 Malvertising (إعلان مفخخ)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec7/l7_adware.webp" alt="Adware Pop-ups" loading="lazy" />
+                    <figcaption><span>🪟 Adware (نوافذ إعلانات مزعجة)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
             </div>
         </div>
     </div>

@@ -40,6 +40,10 @@ LEC6_DATA = {
                 <div class="p-3 bg-slate-800/50 rounded border border-slate-700"><strong class="text-blue-300 block en-inline">6. Familiarity</strong>التظاهر إنه زميل أو شخص مألوف.</div>
                 <div class="p-3 bg-slate-800/50 rounded border border-slate-700 sm:col-span-2"><strong class="text-teal-300 block en-inline">7. Trust</strong>استغلال ثقة الناس في البراندات والمؤسسات المعروفة.</div>
             </div>
+            <figure class="concept-fig mt-4 max-w-2xl mx-auto">
+                <img src="assets/lec6/l6_ceo_trigger.webp" alt="Authority Trigger Example" loading="lazy" />
+                <figcaption><span>🎭 مثال على استغلال السلطة (Authority Trigger: انتحال صفة CEO)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+            </figure>
         </div>
 
         <!-- Section 2: Phishing & BEC -->
@@ -63,6 +67,24 @@ LEC6_DATA = {
                     <div>3. <strong class="text-amber-300 en-inline">Attorney Impersonation:</strong> ينتحل محامي في نهاية اليوم لصعوبة التحقق.</div>
                 </div>
             </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec6/l6_phishing.webp" alt="Types of Phishing Attacks" loading="lazy" />
+                    <figcaption><span>🎣 أنواع الـ Phishing الـ 6</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec6/l6_spear_domain.webp" alt="Spear Phishing Misspelled Domain" loading="lazy" />
+                    <figcaption><span>🎯 Spear Phishing + دومين مزور</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec6/l6_whaling.webp" alt="Whaling Attack" loading="lazy" />
+                    <figcaption><span>🐋 Whaling (صيد الكبار)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec6/l6_bec_invoice.webp" alt="BEC Bogus Invoice" loading="lazy" />
+                    <figcaption><span>🧾 BEC (فاتورة مزورة)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+            </div>
         </div>
 
         <!-- Section 3: Pretexting & Redirection -->
@@ -84,6 +106,16 @@ LEC6_DATA = {
                     توجيه المستخدم لموقع مزيف <strong>حتى لو كتب الـ URL صح</strong> عن طريق تعديل <span class="en-inline">Local Hosts file</span> أو <span class="en-inline">DNS Cache Poisoning</span>. الحماية: <strong class="text-emerald-300 en-inline">DNSSEC</strong>.
                 </div>
             </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec6/l6_pretexting.webp" alt="Pretexting Attack" loading="lazy" />
+                    <figcaption><span>🎬 Pretexting: تأليف سيناريو وهمي لإقناع الضحية</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec6/l6_pharming.webp" alt="Pharming DNS Redirection" loading="lazy" />
+                    <figcaption><span>🔀 Pharming: تزوير الـ DNS لتوجيه المستخدم لموقع مزيف</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+            </div>
         </div>
 
         <!-- Section 4: Other Techniques & Defense -->
@@ -104,6 +136,32 @@ LEC6_DATA = {
                     <div>1. حملات محاكاة التصيد (<span class="en-inline">Simulated Phishing</span>) والتدريب المستمر (<span class="en-inline">Micro-learning</span>).</div>
                     <div>2. ضد استغلال السلطة (<span class="en-inline">Authority</span>): تطبيق <strong class="en-inline">Separation of Duty</strong>، تأكيد ثنائي (<span class="en-inline">Second approval</span>)، ومعاودة الاتصال على أرقام رسمية معروفة (<span class="en-inline">Callback verification</span>).</div>
                 </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec6/l6_mis_dis.webp" alt="Misinformation vs Disinformation" loading="lazy" />
+                    <figcaption><span>📰 Misinformation vs Disinformation</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec6/l6_watering_hole.webp" alt="Watering Hole Attack" loading="lazy" />
+                    <figcaption><span>🕳️ Watering Hole Attack</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec6/l6_dumpster.webp" alt="Dumpster Diving" loading="lazy" />
+                    <figcaption><span>🗑️ Dumpster Diving</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec6/l6_baiting.webp" alt="Baiting Attack" loading="lazy" />
+                    <figcaption><span>🪝 Baiting (فلاشة/هدية)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec6/l6_tailgating.webp" alt="Tailgating & Piggybacking" loading="lazy" />
+                    <figcaption><span>🚪 Tailgating / Piggybacking</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec6/l6_shoulder.webp" alt="Shoulder Surfing" loading="lazy" />
+                    <figcaption><span>👀 Shoulder Surfing</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
             </div>
         </div>
     </div>

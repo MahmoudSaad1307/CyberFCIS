@@ -51,6 +51,10 @@ LEC4_DATA = {
             <div class="mt-3 p-3 bg-amber-950/20 border border-amber-700/50 rounded text-xs text-slate-300">
                 <strong class="text-amber-300">قاعدة <span class="en-inline">MFA (Multi-Factor Authentication)</span>:</strong> لازم عاملين من <strong>فئتين مختلفتين</strong>! (باسورد + سؤال أمان = ❌ نفس الفئة؛ باسورد + OTP Token = ✅ <span class="en-inline">MFA</span>).
             </div>
+            <figure class="concept-fig mt-4 max-w-2xl mx-auto">
+                <img src="assets/lec4/l4_factors.webp" alt="3 Authentication Factors" loading="lazy" />
+                <figcaption><span>🔑 مقارنة عوامل المصادقة الثلاثة (Knowledge / Possession / Inherence)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+            </figure>
         </div>
 
         <!-- Section 2: Password Storage & Precomputed Tables -->
@@ -77,6 +81,10 @@ LEC4_DATA = {
                 <span class="en-inline font-mono text-emerald-300">Total Storage = (Charset Size N)^(Length L) × (Password Bytes + Hash Bytes)</span><br/>
                 ولتقليل المساحة المهاجم بيستخدم <strong class="en-inline">Rainbow Tables</strong> (سلاسل <span class="en-inline">Hash + Reduction Function</span> وتخزين البداية <span class="en-inline">P₀</span> والنهاية <span class="en-inline">Pₘ</span> فقط — <span class="en-inline">Time-Memory Tradeoff</span>).
             </div>
+            <figure class="concept-fig mt-4 max-w-xl mx-auto">
+                <img src="assets/lec4/l4_rainbow.webp" alt="Precomputed Hash & Rainbow Table" loading="lazy" />
+                <figcaption><span>🌈 فكرة الجداول المحسوبة مسبقاً و Rainbow Tables (Time-Memory Tradeoff)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+            </figure>
         </div>
 
         <!-- Section 3: 8 Password Attacks & Bloom Filter -->
@@ -96,6 +104,24 @@ LEC4_DATA = {
             </div>
             <div class="p-3 bg-emerald-950/20 border border-emerald-700/40 rounded text-xs text-slate-300">
                 <strong class="text-emerald-300"><span class="en-inline">Proactive Checking &amp; Bloom Filter</span>:</strong> بنية بيانات احتمالية سريعة لفحص هل الباسورد المختار موجود ضمن قائمة الباسوردات المخترقة أم لا — وتتميز بـ <strong class="en-inline">Zero False Negatives</strong> (مستحيل تعدي باسورد مخترق).
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec4/l4_offline_dict.webp" alt="Offline Dictionary Attack" loading="lazy" />
+                    <figcaption><span>📚 Offline Dictionary</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec4/l4_bruteforce.webp" alt="Brute-Force Attack" loading="lazy" />
+                    <figcaption><span>🔨 Brute-Force</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec4/l4_spraying.webp" alt="Password Spraying" loading="lazy" />
+                    <figcaption><span>💦 Password Spraying</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec4/l4_guessing.webp" alt="Password Guessing" loading="lazy" />
+                    <figcaption><span>🎯 Guessing (2025 Top)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
             </div>
         </div>
 
@@ -141,6 +167,20 @@ LEC4_DATA = {
                     <div>• <strong class="text-amber-300 en-inline">FRR (False Rejection Rate):</strong> رفض المستخدم الشرعي بالخطأ (مشكلة إزعاج/Usability).</div>
                     <div>• <strong class="text-cyan-300 en-inline">EER / CER:</strong> نقطة التساوي <span class="en-inline">FAR = FRR</span> — كل ما قلت، النظام أدق! (رفع الـ Threshold يقلل <span class="en-inline">FAR</span> ويرفع <span class="en-inline">FRR</span>).</div>
                 </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec4/l4_tokens.webp" alt="Hardware and Software Tokens" loading="lazy" />
+                    <figcaption><span>📱 أمثلة Hardware &amp; Software Tokens</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec4/l4_totp_hotp.webp" alt="TOTP vs HOTP" loading="lazy" />
+                    <figcaption><span>⏱️ الفرق بين TOTP و HOTP</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec4/l4_biometrics_far_frr.webp" alt="FAR FRR EER Curve" loading="lazy" />
+                    <figcaption><span>📈 منحنى FAR و FRR ونقطة EER/CER</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
             </div>
         </div>
     </div>

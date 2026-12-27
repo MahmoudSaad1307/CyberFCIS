@@ -47,6 +47,16 @@ LEC3_DATA = {
                     • <span class="en-inline">Cryptology</span>: العلم الشامل اللي بيجمع <span class="en-inline">Cryptography + Cryptanalysis</span>.
                 </div>
             </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec3/l3_stego_vs_crypto.webp" alt="Steganography vs Cryptography" loading="lazy" />
+                    <figcaption><span>🖼️ الفرق البصري بين Steganography و Cryptography</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec3/l3_taxonomy.webp" alt="Taxonomy of Cryptographic Algorithms" loading="lazy" />
+                    <figcaption><span>🌳 شجرة تصنيف خوارزميات التشفير</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+            </div>
         </div>
 
         <!-- Section 2: Hash Functions & HMAC -->
@@ -79,6 +89,16 @@ LEC3_DATA = {
                         <p>الهاش لوحده مبيمنعش الـ <span class="en-inline">MITM</span> لأنه بدون مفتاح. الـ <span class="en-inline">HMAC</span> بيدمج الهاش مع مفتاح سري مشترك <span class="en-inline">K</span> فيضمن مع بعض: <strong class="text-white en-inline">Data Integrity + Origin Authentication</strong>.</p>
                     </div>
                 </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec3/l3_hash.webp" alt="Cryptographic Hash Function" loading="lazy" />
+                    <figcaption><span>#️⃣ آلية عمل دالة الـ Hash (أي مدخل ➔ بصمة ثابتة)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec3/l3_hmac.webp" alt="HMAC Diagram" loading="lazy" />
+                    <figcaption><span>🔐 آلية عمل HMAC (Hash + Secret Key)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
             </div>
         </div>
 
@@ -130,6 +150,28 @@ LEC3_DATA = {
                         • Shared Secret Key: K = (Y_B)^{X_A} mod q = (Y_A)^{X_B} mod q
                     </div>
                 </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec3/l3_symmetric.webp" alt="Symmetric Encryption" loading="lazy" />
+                    <figcaption><span>🔑 Symmetric</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec3/l3_block_cipher.webp" alt="Block Cipher" loading="lazy" />
+                    <figcaption><span>🧱 Block Cipher</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec3/l3_stream_cipher.webp" alt="Stream Cipher" loading="lazy" />
+                    <figcaption><span>🌊 Stream Cipher</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec3/l3_asym_conf.webp" alt="Asymmetric Confidentiality" loading="lazy" />
+                    <figcaption><span>🔒 Confidentiality</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec3/l3_asym_auth.webp" alt="Digital Signature" loading="lazy" />
+                    <figcaption><span>✍️ Digital Sig</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
             </div>
         </div>
 

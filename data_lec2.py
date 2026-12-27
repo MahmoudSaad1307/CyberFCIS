@@ -69,6 +69,10 @@ LEC2_DATA = {
                     <strong class="text-amber-300"><span class="en-inline">Shadow IT &amp; Insider Threats</span> (داخلي):</strong> الـ <span class='en-inline'>Shadow IT</span> موظف بيستخدم أدوات غير مصرح بها (مثل <span class='en-inline'>Google Drive</span> شخصي) لتسهيل شغله بحسن نية فيسرّب بيانات. الـ <span class='en-inline'>Insider Threat</span> موظف بيسيء استخدام صلاحياته عمداً أو إهمالاً.
                 </div>
             </div>
+            <figure class="concept-fig mt-4 max-w-2xl mx-auto">
+                <img src="assets/lec2/l2_threat_actors.webp" alt="Threat Actors Spectrum" loading="lazy" />
+                <figcaption><span>👥 خريطة مقارنة أنواع المهاجمين ودوافعهم ومستوى مهاراتهم</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+            </figure>
         </div>
 
         <!-- Section 3: Attack Surface vs Threat Vector -->
@@ -104,6 +108,10 @@ LEC2_DATA = {
                 <div class="p-3 bg-rose-950/20 border border-rose-700/50 rounded"><strong class="text-rose-400 block">5. <span class="en-inline">RESPOND (RS)</span></strong>التعامل مع الحوادث، الاحتواء، والتحليل.</div>
                 <div class="p-3 bg-emerald-950/20 border border-emerald-700/50 rounded"><strong class="text-emerald-400 block">6. <span class="en-inline">RECOVER (RC)</span></strong>استعادة الأنظمة والبيانات للوضع الطبيعي.</div>
             </div>
+            <figure class="concept-fig mt-4 max-w-2xl mx-auto">
+                <img src="assets/lec2/l2_nist_csf.webp" alt="NIST CSF 2.0 Wheel and Categories" loading="lazy" />
+                <figcaption><span>🏛️ عجلة وجدول إطار NIST CSF 2.0 بالوظائف الست (Govern في المنتصف)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+            </figure>
         </div>
 
         <!-- Section 5: Threat Modeling -->
@@ -147,6 +155,24 @@ LEC2_DATA = {
                     <strong class="text-white block mb-1"><span class="en-inline">MITRE ATT&amp;CK</span></strong>
                     قاعدة معرفية لسلوك المهاجمين: <strong class="text-cyan-300 en-inline">Tactics</strong> (الهدف/Why)، <strong class="text-cyan-300 en-inline">Techniques</strong> (الطريقة/How)، <strong class="text-cyan-300 en-inline">Procedures</strong> (الأمر والأداة/What).
                 </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec2/l2_stride.webp" alt="STRIDE Threat Modeling" loading="lazy" />
+                    <figcaption><span>📐 STRIDE Model</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec2/l2_dread.webp" alt="DREAD Risk Model" loading="lazy" />
+                    <figcaption><span>📊 DREAD Scoring</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec2/l2_pasta.webp" alt="PASTA 7 Steps" loading="lazy" />
+                    <figcaption><span>🍝 PASTA 7-Step</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec2/l2_mitre_ttp.webp" alt="MITRE ATT&CK TTPs" loading="lazy" />
+                    <figcaption><span>🎯 MITRE ATT&amp;CK TTPs</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
             </div>
         </div>
     </div>

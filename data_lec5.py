@@ -44,6 +44,16 @@ LEC5_DATA = {
                     <div class="p-2.5 bg-teal-950/20 border border-teal-800/40 rounded"><strong class="text-teal-300 en-inline">Auditing:</strong> مراجعة السجلات (<span class="en-inline">Logs / SIEM</span>) للتأكد من الالتزام واكتشاف الاختراقات — وفي <span class="en-inline">Server-level Auditing</span> في قواعد البيانات بتتسجل تغييرات الـ <span class="en-inline">User &amp; Role Privileges</span>.</div>
                 </div>
             </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec5/l5_aaa_siem.webp" alt="AAA and SIEM Architecture" loading="lazy" />
+                    <figcaption><span>🧾 إطار AAA ومركزية السجلات في SIEM</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec5/l5_components.webp" alt="Enforcement Mechanism and Decision Function" loading="lazy" />
+                    <figcaption><span>⚙️ مكونات النظام: Enforcement Mechanism &amp; Decision Function</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+            </div>
         </div>
 
         <!-- Section 2: 4 Models & DAC Structures -->
@@ -74,6 +84,24 @@ LEC5_DATA = {
                     <span class="text-amber-300">REVOKE DELETE ON Project FROM A RESTRICT;</span> <span class="text-slate-400">-- Fails if dependents exist</span>
                 </div>
             </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec5/l5_matrix.webp" alt="Access Control Matrix" loading="lazy" />
+                    <figcaption><span>📊 Access Matrix (2D)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec5/l5_acl.webp" alt="Access Control List (ACL)" loading="lazy" />
+                    <figcaption><span>📋 ACL (Per Object)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec5/l5_clist.webp" alt="Capability List" loading="lazy" />
+                    <figcaption><span>🎫 Capability List (Per Subject)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec5/l5_sql_families.webp" alt="4 SQL Command Families" loading="lazy" />
+                    <figcaption><span>🗄️ SQL Families (DCL = GRANT/REVOKE)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+            </div>
         </div>
 
         <!-- Section 3: MAC & Bell-LaPadula -->
@@ -96,6 +124,10 @@ LEC5_DATA = {
                     المستخدم يكتب فقط في مستواه أو أعلى منه (عشان ميسرّبش أسرار لمستوى أقل!).
                 </div>
             </div>
+            <figure class="concept-fig mt-4 max-w-md mx-auto">
+                <img src="assets/lec5/l5_blp.webp" alt="Bell-LaPadula WURD Model" loading="lazy" />
+                <figcaption><span>🔒 رسم توضيحي لقواعد Bell-LaPadula (No Read Up / No Write Down)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+            </figure>
         </div>
 
         <!-- Section 4: RBAC, ABAC & SQL Injection Types -->
@@ -117,6 +149,20 @@ LEC5_DATA = {
                     <div>• <strong class="text-amber-300 en-inline">Inferential / Blind SQLi:</strong> مفيش نقل فعلي للبيانات (<span class="en-inline">No direct feedback / transfer</span>)، لكن المهاجم بيستنتج الداتا من سلوك الموقع أو زمن الاستجابة (<span class="en-inline">Boolean / Time-based</span>).</div>
                     <div>• <strong class="text-white en-inline">Out-of-band:</strong> استخراج البيانات عبر قناة خارجية (مثل <span class="en-inline">DNS / HTTP</span>).</div>
                 </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec5/l5_rbac.webp" alt="RBAC Users-Roles-Permissions" loading="lazy" />
+                    <figcaption><span>👔 RBAC (Users → Roles → Permissions)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec5/l5_rbac_hier.webp" alt="Hierarchical RBAC" loading="lazy" />
+                    <figcaption><span>🪜 Hierarchical RBAC Inheritance</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec5/l5_abac.webp" alt="ABAC Context Attributes" loading="lazy" />
+                    <figcaption><span>⚡ ABAC (Subject + Object + Action + Env)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
             </div>
         </div>
     </div>

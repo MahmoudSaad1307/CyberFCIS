@@ -45,6 +45,16 @@ LEC9_DATA = {
                     • <strong>L1 <span class="en-inline">Physical</span>:</strong> الإشارات والكابلات ➔ <span class="en-inline">RF Jamming</span>.
                 </div>
             </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec9/l9_osi.webp" alt="OSI 7 Layers Model" loading="lazy" />
+                    <figcaption><span>🌐 طبقات نموذج OSI الـ 7 (Host vs Media Layers)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec9/l9_encap.webp" alt="Encapsulation and Decapsulation" loading="lazy" />
+                    <figcaption><span>📦 التغليف وفك التغليف (Encapsulation &amp; Decapsulation)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+            </div>
         </div>
 
         <!-- Section 2: On-Path Attacks & ARP Poisoning -->
@@ -70,6 +80,24 @@ LEC9_DATA = {
                     <span class="en-inline">Trojan</span> أو إضافة خبيثة جوه المتصفح بتراقب بصمت لحد ما تفتح موقع البنك، وتعدل رقم الحساب والمبلغ <strong>قبل التشفير والإرسال</strong> وتغير رد السيرفر لإخفاء الجريمة!
                 </div>
             </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec9/l9_mitm.webp" alt="Man in the Middle Attack" loading="lazy" />
+                    <figcaption><span>🕵️ Man-in-the-Middle (MITM)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec9/l9_ssl_strip.webp" alt="SSL Stripping Downgrade" loading="lazy" />
+                    <figcaption><span>🔓 SSL Stripping (HTTPS → HTTP)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec9/l9_mitb.webp" alt="Man in the Browser Attack" loading="lazy" />
+                    <figcaption><span>🌐 Man-in-the-Browser (MITB)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec9/l9_arp.webp" alt="ARP Poisoning Flow" loading="lazy" />
+                    <figcaption><span>🔀 ARP Poisoning (L2 Spoofing)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+            </div>
         </div>
 
         <!-- Section 3: DNS Attacks -->
@@ -88,6 +116,10 @@ LEC9_DATA = {
                     حقن إجابات مزيفة في كاش خادم الـ DNS أو تعديل ملف الـ <span class="en-inline">hosts</span>. الوقاية: <strong class="text-emerald-300 en-inline">DNSSEC</strong> (توقيع رقمي) + جعل ملف <span class="en-inline">hosts</span> للقراءة فقط.
                 </div>
             </div>
+            <figure class="concept-fig mt-4 max-w-2xl mx-auto">
+                <img src="assets/lec9/l9_dns_attacks.webp" alt="DNS Hijacking vs Poisoning" loading="lazy" />
+                <figcaption><span>📖 توضيح هجمات الـ DNS (URL Redirection &amp; Cache Poisoning)</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+            </figure>
         </div>
 
         <!-- Section 4: DoS & DDoS -->
@@ -116,6 +148,36 @@ LEC9_DATA = {
                     • <span class="en-inline">HTTP Flood</span> (آلاف طلبات GET/POST).<br/>
                     • <span class="en-inline">Low-and-Slow</span>: <strong class="en-inline">Slowloris</strong> (يبعت Headers ناقصة ببطء)، و<strong class="en-inline">R.U.D.Y. (Slow POST)</strong> (يبعت الـ Body بايت بايت).
                 </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec9/l9_ddos_types.webp" alt="DoS vs DDoS" loading="lazy" />
+                    <figcaption><span>🌊 DoS vs DDoS (Botnet)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec9/l9_dns_amp.webp" alt="DNS Amplification Reflection" loading="lazy" />
+                    <figcaption><span>📣 DNS Amplification (Reflection)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec9/l9_syn_flood.webp" alt="SYN Flood Attack" loading="lazy" />
+                    <figcaption><span>🤝 SYN Flood (Half-open)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec9/l9_ping_death.webp" alt="Ping of Death" loading="lazy" />
+                    <figcaption><span>💥 Ping of Death</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec9/l9_smurf.webp" alt="Smurf Broadcast Attack" loading="lazy" />
+                    <figcaption><span>📡 Smurf Broadcast Attack</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec9/l9_slowloris.webp" alt="Slowloris Attack" loading="lazy" />
+                    <figcaption><span>🦥 Slowloris (Slow Headers)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig sm:col-span-2">
+                    <img src="assets/lec9/l9_rudy.webp" alt="R.U.D.Y. Slow POST Attack" loading="lazy" />
+                    <figcaption><span>🐌 R.U.D.Y. (Slow POST byte-by-byte)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
             </div>
         </div>
     </div>

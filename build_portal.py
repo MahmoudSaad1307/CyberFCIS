@@ -198,6 +198,36 @@ def generate_html():
         .option-card:hover:not(.locked) {{
             transform: translateY(-1px);
         }}
+        .concept-fig {{
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(51, 65, 85, 0.8);
+            border-radius: 0.75rem;
+            padding: 0.5rem;
+            cursor: zoom-in;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }}
+        .concept-fig:hover {{
+            transform: translateY(-2px);
+            border-color: rgba(0, 240, 255, 0.55);
+            box-shadow: 0 8px 20px -6px rgba(0, 240, 255, 0.25);
+        }}
+        .concept-fig img {{
+            background: #ffffff;
+            border-radius: 0.5rem;
+            width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            display: block;
+        }}
+        .concept-fig figcaption {{
+            margin-top: 0.4rem;
+            font-size: 11px;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }}
         #floatingHUD {{
             transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
         }}
@@ -600,6 +630,19 @@ def generate_html():
         </button>
     </div>
 
+    <!-- IMAGE LIGHTBOX MODAL (Click-to-Zoom for Concept Visuals) -->
+    <div id="imgLightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 cursor-zoom-out">
+        <div onclick="event.stopPropagation()" class="relative max-w-5xl w-full bg-slate-900 border border-cyan-500/40 rounded-2xl p-3 sm:p-5 shadow-2xl cursor-default">
+            <div class="flex items-center justify-between gap-3 mb-3">
+                <span id="lightboxCaption" class="ar-block text-xs sm:text-sm font-bold text-cyan-300"></span>
+                <button onclick="closeLightbox()" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-xs font-mono text-white transition-colors shrink-0">✕ Close (ESC)</button>
+            </div>
+            <div class="bg-white rounded-xl p-2 flex items-center justify-center max-h-[78vh] overflow-auto">
+                <img id="lightboxImg" src="" alt="Concept Visual" class="max-h-[74vh] w-auto object-contain rounded" />
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="mt-16 border-t border-slate-800/80 bg-slate-950/90 py-8 px-4 sm:px-6 lg:px-8 text-xs text-slate-400">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -774,7 +817,15 @@ def generate_html():
 
         function renderSummary() {{
             const lec = LECTURES_DATA[currentLecIndex];
-            document.getElementById('summaryContainer').innerHTML = lec.summary_html;
+            const container = document.getElementById('summaryContainer');
+            container.innerHTML = lec.summary_html;
+            container.querySelectorAll('.concept-fig').forEach(fig => {{
+                fig.addEventListener('click', () => {{
+                    const img = fig.querySelector('img');
+                    const cap = fig.querySelector('figcaption span')?.innerText || img?.alt || '';
+                    if (img) openLightbox(img.getAttribute('src'), cap);
+                }});
+            }});
         }}
 
         function renderFlashcards() {{
@@ -1497,6 +1548,28 @@ def generate_html():
         function scrollToTop() {{
             window.scrollTo({{ top: 0, behavior: 'smooth' }});
         }}
+
+        function openLightbox(src, caption) {{
+            const modal = document.getElementById('imgLightboxModal');
+            const img = document.getElementById('lightboxImg');
+            const cap = document.getElementById('lightboxCaption');
+            if (!modal || !img) return;
+            img.src = src;
+            cap.innerText = caption || '';
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }}
+
+        function closeLightbox() {{
+            const modal = document.getElementById('imgLightboxModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }}
+
+        window.addEventListener('keydown', (e) => {{
+            if (e.key === 'Escape') closeLightbox();
+        }});
 
         function handleSearch(term) {{
             term = term.toLowerCase().trim();

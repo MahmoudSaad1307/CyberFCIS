@@ -52,6 +52,48 @@ LEC8_DATA = {
                     <div>• <strong class="text-white en-inline">Backdoor (Trapdoor):</strong> باب خلفي يتخطى المصادقة (<span class="en-inline">Reverse shell / Listening port</span>)، و<span class="en-inline">Maintenance Hook</span> يستخدمه المبرمجون للاختبار.</div>
                 </div>
             </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec8/l8_chernobyl.webp" alt="Chernobyl CIH Virus" loading="lazy" />
+                    <figcaption><span>☢️ Chernobyl (CIH)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec8/l8_shamoon.webp" alt="Shamoon Aramco Attack" loading="lazy" />
+                    <figcaption><span>🛢️ Shamoon (Aramco)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec8/l8_wannacry.webp" alt="WannaCry Crypto Ransomware" loading="lazy" />
+                    <figcaption><span>🔒 WannaCry (Crypto)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec8/l8_reveton.webp" alt="Reveton Locker Ransomware" loading="lazy" />
+                    <figcaption><span>🚫 Reveton (Locker)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec8/l8_scareware.webp" alt="Scareware Warning Signs" loading="lazy" />
+                    <figcaption><span>😱 Scareware Fake Alert</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec8/l8_leakware.webp" alt="Leakware Double Extortion" loading="lazy" />
+                    <figcaption><span>📤 Leakware (ابتزاز مزدوج)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec8/l8_botnet.webp" alt="Botnet C2 Architecture" loading="lazy" />
+                    <figcaption><span>🤖 Botnet &amp; Zombies</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec8/l8_cryptojacking.webp" alt="Cryptojacking" loading="lazy" />
+                    <figcaption><span>⛏️ Cryptojacking</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec8/l8_redline.webp" alt="RedLine Stealer" loading="lazy" />
+                    <figcaption><span>🕵️ RedLine Stealer</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec8/l8_rootkit.webp" alt="Rootkit Stealthing" loading="lazy" />
+                    <figcaption><span>🥷 Rootkit (إخفاء)</span><span class="font-mono text-cyan-400">🔍</span></figcaption>
+                </figure>
+            </div>
         </div>
 
         <!-- Section 2: APTs, Stuxnet & Exploit Kits -->
@@ -69,6 +111,10 @@ LEC8_DATA = {
                     <p>أدوات جاهزة (غالباً <span class="en-inline">PHP scripts</span> على خوادم ويب مثل <span class="en-inline">Angler, Blackhole</span>) بتسمح حتى للمبتدئين بدمج ونشر هجمات تلقائية.</p>
                 </div>
             </div>
+            <figure class="concept-fig mt-4 max-w-xl mx-auto">
+                <img src="assets/lec8/l8_stuxnet.webp" alt="Stuxnet Nuclear PLC Attack" loading="lazy" />
+                <figcaption><span>☢️ Stuxnet: استهداف أجهزة التحكم الصناعية PLC في مفاعل نطنز عبر USB</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+            </figure>
         </div>
 
         <!-- Section 3: 4 Generations of Anti-Virus & EDR -->
@@ -95,6 +141,20 @@ LEC8_DATA = {
                     <strong class="text-emerald-300 block">4th Gen: <span class="en-inline">AI + EDR (Endpoint Detection &amp; Response)</span></strong>
                     يدمج كل الأجيال السابقة مع الذكاء الاصطناعي، ويربط بيانات كل الأجهزة (<span class="en-inline">Endpoints</span>) مركزياً لعزل الجهاز المصاب وقتل العمليات المشبوهة تلقائياً.
                 </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+                <figure class="concept-fig">
+                    <img src="assets/lec8/l8_av_gen.webp" alt="Signature vs Heuristic AV" loading="lazy" />
+                    <figcaption><span>🧬 تطور أجيال الـ Antivirus</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec8/l8_sandbox.webp" alt="Sandbox Analysis VM" loading="lazy" />
+                    <figcaption><span>📦 Sandbox: تشغيل معزول لمراقبة السلوك</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
+                <figure class="concept-fig">
+                    <img src="assets/lec8/l8_edr.webp" alt="EDR Endpoint Detection and Response" loading="lazy" />
+                    <figcaption><span>🛡️ EDR: مراقبة واستجابة مركزية</span><span class="font-mono text-cyan-400">🔍 Zoom</span></figcaption>
+                </figure>
             </div>
         </div>
     </div>
