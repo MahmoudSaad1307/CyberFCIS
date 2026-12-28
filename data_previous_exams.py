@@ -250,8 +250,7 @@ def generate_exams_html():
     """Returns concise bilingual Arabic+English HTML solutions for both Final Exams + BLP bonus."""
 
     exam2025_header = """
-    <div class="p-4 rounded-[var(--radius-card)] bg-cool-soft border border-cool/40 flex items-center justify-between"><div><h3 class="text-xl font-medium text-ink">Paper 1: Final Exam (11/01/2025), Academic Year 2024-2025 (50 Marks)</h3>
-            <p class="text-xs  text-muted">Examiners: Prof. Walaa Khaled &amp; Dr. Alshaimaa Abo-alian</p>
+    <div class="p-4 rounded-[var(--radius-card)] bg-cool-soft border border-cool/40 flex items-center justify-between"><div><h3 class="text-xl font-medium text-ink">Paper 1: Final Exam (11/01/2025), 50 Marks</h3>
         </div>
         <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-cool text-accent-ink  text-xs font-bold">4 Questions</span>
     </div>
@@ -401,8 +400,7 @@ def generate_exams_html():
     """
 
     exam2023_header = """
-    <div class="p-4 rounded-[var(--radius-card)] bg-accent-soft border border-accent/40 flex items-center justify-between mt-6"><div><h3 class="text-xl font-medium text-ink">Paper 2: Final Exam (23/01/2023), Academic Year 2022-2023 (50 Marks)</h3>
-            <p class="text-xs  text-muted">Instructors: Dr. Tamer Mostafa &amp; Dr. Alshaimaa Abo-alian</p>
+    <div class="p-4 rounded-[var(--radius-card)] bg-accent-soft border border-accent/40 flex items-center justify-between mt-6"><div><h3 class="text-xl font-medium text-ink">Paper 2: Final Exam (23/01/2023), 50 Marks</h3>
         </div>
         <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-accent text-accent-ink  text-xs font-bold">5 Questions</span>
     </div>
