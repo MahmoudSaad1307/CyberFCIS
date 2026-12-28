@@ -80,6 +80,79 @@ EXAM_TF_2025 = [
     }
 ]
 
+EXAM_TF_2024 = [
+    {
+        "id": 1,
+        "q": "In case of inference attacks, it is possible to access the detailed confidential information about specific individuals from a sequence of statistical queries.",
+        "ans": "True",
+        "lecture_ref": "L5",
+        "explanation": "صح (<strong class='en-inline'>True</strong>): في هجوم الـ <span class='en-inline'>Inference Attack</span>، المهاجم يقدر يستنتج معلومات سرية عن أفراد محددين عن طريق إرسال سلسلة من الاستعلامات الإحصائية (<span class='en-inline'>Statistical Queries</span>)."
+    },
+    {
+        "id": 2,
+        "q": "The main motivation of attribute-based access control is to control the flow of information.",
+        "ans": "False",
+        "lecture_ref": "L5",
+        "explanation": "غلط (<strong class='en-inline'>False</strong>): التصحيح هو <strong class='en-inline'>Mandatory Access Control (MAC)</strong> — التحكم الإجباري (<span class='en-inline'>MAC</span>) هو اللي هدفه الرئيسي التحكم في تدفق المعلومات (<span class='en-inline'>Information Flow Control</span>)، أما <span class='en-inline'>ABAC</span> فيعتمد على سمات المستخدم والمورد والبيئة."
+    },
+    {
+        "id": 3,
+        "q": "The *-property rule of Bell-LaPadula Model states that subjects can write to objects with only a matching security level.",
+        "ans": "False",
+        "lecture_ref": "L5",
+        "explanation": "غلط (<strong class='en-inline'>False</strong>): قاعدة <span class='en-inline'>★-property (No Write Down)</span> تسمح بالكتابة في مستوى أمان <strong>مطابق أو أعلى</strong> (<span class='en-inline'>matching or higher security level: Clearance(S) ≤ Class(O)</span>)، وليس المطابق فقط."
+    },
+    {
+        "id": 4,
+        "q": "In the capability list, each object is associated with a list that indicates for each subject the access rights that the subject has on this object.",
+        "ans": "False",
+        "lecture_ref": "L5",
+        "explanation": "غلط (<strong class='en-inline'>False</strong>): التصحيح هو <strong class='en-inline'>Access Control List (ACL)</strong>. أما في الـ <span class='en-inline'>Capability List</span> فكل <strong class='en-inline'>Subject</strong> هو اللي بيكون معاه قائمة الـ <span class='en-inline'>Objects</span> وصلاحياته عليها."
+    },
+    {
+        "id": 5,
+        "q": "In the blind SQL injection attack, there is no actual transfer of data, but the attacker can reconstruct the information by sending requests and observing the resulting behavior of the database server.",
+        "ans": "True",
+        "lecture_ref": "L5 / Labs",
+        "explanation": "صح (<strong class='en-inline'>True</strong>): في الـ <span class='en-inline'>Blind (Inferential) SQLi</span> لا يتم نقل بيانات مباشرة، بل يستنتج المهاجم المعلومات من مراقبة سلوك السيرفر أو زمن الاستجابة."
+    },
+    {
+        "id": 6,
+        "q": "Kerberos relies exclusively on public key encryption.",
+        "ans": "False",
+        "lecture_ref": "L4",
+        "explanation": "غلط (<strong class='en-inline'>False</strong>): التصحيح هو <strong class='en-inline'>Symmetric (Secret) Key Encryption</strong>؛ بروتوكول <span class='en-inline'>Kerberos</span> يعتمد أساساً على التشفير المتماثل بمفاتيح سرية مشتركة مع الـ <span class='en-inline'>KDC / TGS</span>."
+    },
+    {
+        "id": 7,
+        "q": "Unilateral authentication protocols enable communicating parties to satisfy themselves mutually about each other's identity and to exchange session keys.",
+        "ans": "False",
+        "lecture_ref": "L4",
+        "explanation": "غلط (<strong class='en-inline'>False</strong>): التصحيح هو <strong class='en-inline'>Mutual (Two-way) Authentication</strong>؛ لأن <span class='en-inline'>Unilateral</span> بتثبت هوية طرف واحد فقط، مش الطرفين مع بعض."
+    },
+    {
+        "id": 8,
+        "q": "Inherence-based authentication attempts to authenticate an individual based on unique physical/behavioral characteristics.",
+        "ans": "True",
+        "lecture_ref": "L4",
+        "explanation": "صح (<strong class='en-inline'>True</strong>): المصادقة القائمة على <span class='en-inline'>Inherence</span> (الـ <span class='en-inline'>Biometrics</span>) تعتمد على السمات الجسدية أو السلوكية الفريدة للشخص مثل بصمة الإصبع أو الوجه."
+    },
+    {
+        "id": 9,
+        "q": "In offline dictionary attacks, attacker submits password guesses on specific accounts.",
+        "ans": "False",
+        "lecture_ref": "L4",
+        "explanation": "غلط (<strong class='en-inline'>False</strong>): التصحيح هو <strong class='en-inline'>Online Dictionary / Specific Account Attacks</strong>؛ في الهجوم الأونلاين يتم إرسال تخمينات على حسابات محددة، أما <span class='en-inline'>Offline Dictionary Attack</span> فيجرب القاموس محلياً على ملف هاشات مسروق."
+    },
+    {
+        "id": 10,
+        "q": "Message authentication provides no timeliness guarantees.",
+        "ans": "True",
+        "lecture_ref": "L3 / L4",
+        "explanation": "صح (<strong class='en-inline'>True</strong>): مصادقة الرسالة (<span class='en-inline'>Message Authentication</span>) تضمن السلامة والمصدر فقط ولا تضمن الحداثة (<span class='en-inline'>Timeliness / Freshness</span>)؛ لضمان الحداثة نحتاج <span class='en-inline'>Nonce</span> أو <span class='en-inline'>Timestamp</span> أو <span class='en-inline'>Sequence Number</span>."
+    }
+]
+
 EXAM_MCQS = [
     {
         "id": "i",
@@ -549,8 +622,165 @@ def generate_exams_html():
     </div>
     """
 
+    exam2024_header = """
+    <div class="p-4 rounded-[var(--radius-card)] bg-cool-soft border border-cool/40 flex items-center justify-between mt-6"><div><h3 class="text-xl font-medium text-ink">Paper 3: Final Exam (04/01/2024), 50 Marks</h3>
+        </div>
+        <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-cool text-accent-ink text-xs font-bold">4 Questions</span>
+    </div>
+    """
+
+    # 2024 Q1: 10 T/F
+    exam2024_q1 = """
+    <div id="exam2024-q1" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-4"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-cool-soft border border-cool/40 text-cool text-xs font-bold">Final 2024, Question 1 (15 Marks)</span>
+                <h4 class="text-lg font-bold text-ink mt-1">10 Official True/False &amp; Correct Statements (Interactive)</h4>
+            </div>
+            <div class="flex items-center gap-2"><span id="examTF2024ScoreBadge" class="px-3 py-1 rounded-[var(--radius-chip)] bg-ok-soft text-ok border border-ok/40 text-xs font-bold">0 / 10 Solved</span>
+                <button onclick="revealAllExamTF2024Solutions()" class="px-3 py-1 rounded-[var(--radius-pill)] bg-paper-3 hover:bg-rule text-xs text-cool border border-rule-2">Reveal All Answers</button>
+            </div>
+        </div>
+        <div id="examTF2024Container" class="space-y-3"></div>
+    </div>
+    """
+
+    # 2024 Q2: 95^8 SHA-512 Brute-force + DB Storage + 10-bit Salt
+    exam2024_q2 = r"""
+    <div id="exam2024-q2" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-cool-soft border border-cool/40 text-cool text-xs font-bold">Final 2024, Question 2 (10 Marks)</span>
+                <h4 class="text-lg font-bold text-ink mt-1">Password Brute-Force Time, SHA-512 Hash DB Size &amp; 10-Bit Salt</h4>
+            </div>
+            <span class="text-xs text-cool bg-cool-soft px-3 py-1 rounded-[var(--radius-chip)] border border-cool/30">Topic: L4 Password Cracking</span>
+        </div>
+
+        <p class="ar-block text-xs sm:text-sm text-ink-2">
+            <strong>المعطيات:</strong> كلمات مرور من \(95\) حرف ASCII مطبوع، بطول \(L = 8\) حروف، ومعمول لها هاش بـ <span class="en-inline">SHA-512</span> (\(512\text{ bits} = 64\text{ bytes}\)).
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-cool block">(1) Max Brute-Force Time at \(10^6\text{ /sec}\) (3 marks):</strong>
+                <div class="math-box text-xs text-ink-2 space-y-1.5" dir="ltr">
+                    <div>$$K = 95^{8} = 6{,}634{,}204{,}312{,}890{,}625 \approx 6.6342 \times 10^{15}$$</div>
+                    <div>$$\text{Max Time} = \frac{95^{8}}{10^{6}} \approx 6.6342 \times 10^{9}\text{ seconds}$$</div>
+                    <div class="text-ok font-bold pt-1 border-t border-rule">$$\approx \frac{6.6342 \times 10^{9}}{60 \times 60 \times 24 \times 365} \approx \mathbf{210.37\text{ years}}$$</div>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-accent block">(2) Hash Database Size (3 marks):</strong>
+                <div class="math-box text-xs text-ink-2 space-y-1.5" dir="ltr">
+                    <div>$$\text{SHA-512 Hash} = \frac{512}{8} = 64\text{ bytes}$$</div>
+                    <div class="text-ok font-bold">$$\text{DB Size} = 95^{8} \times 64 \approx 4.2459 \times 10^{17}\text{ B} \approx \mathbf{424{,}589\text{ TB}}\; (\approx 424.59\text{ PB})$$</div>
+                    <div class="text-[11px] text-muted pt-1 border-t border-rule">If storing (8 B password + 64 B hash = 72 B): \(95^{8} \times 72 \approx 477{,}663\text{ TB}\).</div>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-ok block">(3) 10-bit Salt + Rainbow Table? (4 marks):</strong>
+                <p class="text-ink-2 text-xs">
+                    <strong class="text-bad en-inline">No!</strong> لا يمكن الاستفادة بفعالية من <span class="en-inline">Rainbow Table</span>:<br/>
+                    لأن إضافة <span class="en-inline">10-bit Salt</span> يولّد \(2^{10} = 1{,}024\) قيمة هاش مختلفة لكل باسورد، مما يضاعف حجم الجدول المطلوب \(1{,}024\times\) ويدمر ميزة تقليل المساحة (<span class="en-inline">Time-Memory Tradeoff</span>).
+                </p>
+            </div>
+        </div>
+    </div>
+    """
+
+    # 2024 Q3: Needham-Schroeder Protocol
+    exam2024_q3 = r"""
+    <div id="exam2024-q3" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-cool-soft border border-cool/40 text-cool text-xs font-bold">Final 2024, Question 3 (10 Marks)</span>
+                <h4 class="text-lg font-bold text-ink mt-1">Needham-Schroeder KDC Symmetric Authentication Protocol</h4>
+            </div>
+            <span class="text-xs text-cool bg-cool-soft px-3 py-1 rounded-[var(--radius-chip)] border border-cool/30">Topic: L4 Auth Protocols</span>
+        </div>
+
+        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule font-mono text-xs text-cool space-y-1" dir="ltr">
+            <div class="text-muted text-[11px] mb-1">Protocol Steps (with missing parts (a)–(e) filled in):</div>
+            <div>(1) A → KDC : ID_A || <strong class="text-accent">[ (a) = ID_B ]</strong> || N₁</div>
+            <div>(2) KDC → A : E(K_a, [ <strong class="text-accent">(b) = K_s</strong> || ID_A || ID_B || N₁ ]) || E(<strong class="text-accent">(c) = K_b</strong>, [ K_s || ID_A ])</div>
+            <div>(3) A → B   : E(K_b, [ K_s || ID_A ])</div>
+            <div>(4) B → A   : <strong class="text-accent">[ (d) = E(K_s, N₂) ]</strong></div>
+            <div>(5) A → B   : E(<strong class="text-accent">(e) = K_s</strong>, f(N₂))</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm ar-block">
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-1.5">
+                <strong class="text-accent block">Missing Values (a)–(e) (5 marks):</strong>
+                <div class="font-mono text-xs text-ink-2 space-y-0.5" dir="ltr">
+                    <div><strong>(a)</strong> \(ID_B\) (Responder ID)</div>
+                    <div><strong>(b)</strong> \(K_s\) (New Session Key)</div>
+                    <div><strong>(c)</strong> \(K_b\) (B's Master Key with KDC)</div>
+                    <div><strong>(d)</strong> \(E(K_s, N_2)\) (B's Nonce Challenge)</div>
+                    <div><strong>(e)</strong> \(K_s\) (Session Key)</div>
+                </div>
+            </div>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-1.5">
+                <strong class="text-cool block">1. Keys known by KDC initially (2 marks):</strong>
+                <p class="text-ink-2 text-xs">
+                    قبل بدء البروتوكول، الـ <span class="en-inline">KDC</span> يعرف المفاتيح السرية الدائمة المشتركة مع كل طرف فقط:<br/>
+                    <span class="en-inline font-mono text-cool">K_a</span> (بين KDC و A) و <span class="en-inline font-mono text-cool">K_b</span> (بين KDC و B).
+                </p>
+            </div>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-bad/40 space-y-1.5">
+                <strong class="text-bad block">2. Is it secure? (3 marks):</strong>
+                <p class="text-ink-2 text-xs">
+                    <strong class="text-bad en-inline">Insecure!</strong> عرضة لهجوم <strong class="en-inline text-accent">Replay Attack (Denning-Sacco)</strong>:<br/>
+                    لأن التذكرة \(E(K_b, [K_s \parallel ID_A])\) في الخطوة (3) لا تحتوي على <span class="en-inline">Timestamp</span>. لو مهاجم سرق مفتاح جلسة قديم \(K_s\)، يقدر يعيد إرسال الخطوة (3) لـ <span class="en-inline">B</span> وينتحل شخصية <span class="en-inline">A</span> ويكمل الخطوتين (4) و(5)!
+                </p>
+            </div>
+        </div>
+    </div>
+    """
+
+    # 2024 Q4: SQL DCL + RBAC Role Hierarchy
+    exam2024_q4 = """
+    <div id="exam2024-q4" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-cool-soft border border-cool/40 text-cool text-xs font-bold">Final 2024, Question 4 (15 Marks)</span>
+                <h4 class="text-lg font-bold text-ink mt-1">University Schema SQL DCL &amp; RBAC Role Hierarchy (Student / Course / Instructor / Enrollment)</h4>
+            </div>
+            <span class="text-xs text-cool bg-cool-soft px-3 py-1 rounded-[var(--radius-chip)] border border-cool/30">Topic: L5 SQL DCL &amp; RBAC</span>
+        </div>
+
+        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule font-mono text-xs text-cool space-y-3 overflow-x-auto" dir="ltr">
+            <div><span class="text-accent font-bold">-- a) Account A retrieves/modifies any relation except Instructor + WITH GRANT OPTION (Relation Level)</span><br/>
+            GRANT SELECT, INSERT, UPDATE, DELETE ON Student, Course, Enrollment TO A WITH GRANT OPTION;</div>
+
+            <div><span class="text-accent font-bold">-- b) Account D retrieves Course details only for instructor "John Edward" (Row Level via VIEW + Relation Level)</span><br/>
+            CREATE VIEW JohnEdward_Courses AS<br/>
+            SELECT C.* FROM Course C JOIN Instructor I ON C.InstructorID = I.InstructorID<br/>
+            WHERE I.Iname = 'John Edward';<br/>
+            GRANT SELECT ON JohnEdward_Courses TO D;</div>
+
+            <div><span class="text-accent font-bold">-- c) DBA cancels retrieving privilege of Account A &amp; all users who got it solely from A (Relation Level)</span><br/>
+            REVOKE SELECT ON Student, Course, Enrollment FROM A CASCADE;</div>
+
+            <div><span class="text-accent font-bold">-- d) DBA allows Account B to modify the structure of any table in the schema (Account / DDL ALTER Level)</span><br/>
+            GRANT ALTER ON Student, Course, Instructor, Enrollment TO B;</div>
+
+            <div><span class="text-accent font-bold">-- e) RBAC Role Hierarchy (DepartmentHead inherits Advisor &amp; TeachingStaff) + User Assignments</span><br/>
+            CREATE ROLE DepartmentHead;<br/>
+            CREATE ROLE Advisor;<br/>
+            CREATE ROLE TeachingStaff;<br/><br/>
+            GRANT INSERT, UPDATE, DELETE ON Instructor TO DepartmentHead;<br/>
+            GRANT INSERT, UPDATE, DELETE ON Enrollment TO Advisor;<br/>
+            GRANT SELECT ON Course TO Advisor;<br/>
+            GRANT SELECT ON Enrollment TO TeachingStaff;<br/>
+            GRANT UPDATE (Cdescription) ON Course TO TeachingStaff;<br/><br/>
+            GRANT Advisor TO DepartmentHead;<br/>
+            GRANT TeachingStaff TO DepartmentHead;<br/><br/>
+            GRANT DepartmentHead TO B;<br/>
+            GRANT Advisor TO C;<br/>
+            GRANT TeachingStaff TO D;</div>
+        </div>
+
+        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-ok/30 text-xs sm:text-sm ar-block space-y-1.5">
+            <strong class="text-ok block">قائمة كل الصلاحيات الممنوحة للحساب B (List of Privileges for Account B):</strong>
+            <ul class="list-disc list-inside text-ink-2 text-xs space-y-1">
+                <li><strong>مباشرة من <span class="en-inline">DepartmentHead</span>:</strong> <span class="en-inline">Modify (INSERT, UPDATE, DELETE)</span> على جدول <span class="en-inline">Instructor</span>.</li>
+                <li><strong>موروثة من <span class="en-inline">Advisor</span>:</strong> <span class="en-inline">Modify (INSERT, UPDATE, DELETE)</span> على <span class="en-inline">Enrollment</span>، و <span class="en-inline">Read (SELECT)</span> على <span class="en-inline">Course</span>.</li>
+                <li><strong>موروثة من <span class="en-inline">TeachingStaff</span>:</strong> <span class="en-inline">Read (SELECT)</span> على <span class="en-inline">Enrollment</span>، و <span class="en-inline">Modify (UPDATE)</span> على عمود <span class="en-inline">Course(Cdescription)</span>.</li>
+                <li><strong>من نقطة (d):</strong> <span class="en-inline">ALTER</span> على كل الجداول (<span class="en-inline">Student, Course, Instructor, Enrollment</span>).</li>
+            </ul>
+        </div>
+    </div>
+    """
+
     return "\n".join([
         exam2025_header, exam2025_q1, exam2025_q2, exam2025_q3, exam2025_q4,
         exam2023_header, exam2023_q1, exam2023_q2, exam2023_q3, exam2023_q4, exam2023_q5,
+        exam2024_header, exam2024_q1, exam2024_q2, exam2024_q3, exam2024_q4,
         blp_html
     ])

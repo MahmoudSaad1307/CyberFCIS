@@ -225,6 +225,12 @@ LEC5_DATA = {
                     <div class="text-accent font-bold font-sans">4) Revoke (CASCADE vs RESTRICT) &amp; DDL:</div>
                     <div>REVOKE DELETE ON PROJECT FROM A CASCADE;<br/><span class="text-muted">-- CASCADE: recursive | RESTRICT: fails if propagated</span><br/>GRANT ALTER ON EMPLOYEE TO B;</div>
                 </div>
+                <div class="p-3 rounded bg-paper-3 border border-rule space-y-1 md:col-span-2">
+                    <div class="text-ok font-bold font-sans">5) RBAC Role Hierarchy (Final 2024 Q4e — Senior role inherits Junior roles):</div>
+                    <div>CREATE ROLE DepartmentHead; CREATE ROLE Advisor; CREATE ROLE TeachingStaff;<br/>
+                    GRANT Advisor TO DepartmentHead; GRANT TeachingStaff TO DepartmentHead;<br/>
+                    GRANT DepartmentHead TO B; <span class="text-muted">-- B gets DepartmentHead + Advisor + TeachingStaff privileges</span></div>
+                </div>
             </div>
         </div>
 

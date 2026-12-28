@@ -188,38 +188,51 @@ LEC4_DATA = {
                 <h3 class="text-lg font-bold text-ink">مسائل وأسئلة الفاينال في المحاضرة 4 خطوة بخطوة (Authentication)</h3>
                 <p class="ar-block text-xs text-ink-2">حساب مساحة Precomputed Tables + تحليل بروتوكولات المصادقة + Sequence Numbers.</p>
             </div>
-            <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-cool text-accent-ink text-xs font-bold shrink-0">3 Exam Patterns</span>
+            <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-cool text-accent-ink text-xs font-bold shrink-0">4 Exam Patterns</span>
         </div>
 
-        <!-- Problem 1: Precomputed Table Storage -->
+        <!-- Problem 1: Precomputed Table Storage & Brute-Force Time -->
         <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-4">
             <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rule pb-3">
-                <h4 class="text-base font-bold text-cool">1. مسألة حساب مساحة Precomputed Hash Table — Final 2025 Q3</h4>
-                <span class="text-xs px-2.5 py-0.5 rounded bg-cool-soft text-cool border border-cool/30">11 Marks Pattern</span>
+                <h4 class="text-base font-bold text-cool">1. مسائل حساب مساحة Precomputed Table ووقت الـ Brute-Force — Final 2025 Q3 &amp; 2024 Q2</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded bg-cool-soft text-cool border border-cool/30">10–11 Marks Pattern</span>
             </div>
             <p class="ar-block text-xs sm:text-sm text-ink-2">
-                <strong>المعطيات:</strong> باسورد طوله \(L = 8\) حروف من (A–Z, a–z, 0–9)، ومخزن معاه هاش `SHA-256` (32 bytes). احسب المساحة المطلوبة، وإزاي المهاجم يقللها، وإزاي نحمي السيستم؟
+                <strong>القاعدة الذهبية:</strong> عدد الاحتمالات \(K = N^{L}\). وقت الـ Brute-Force \(= \frac{K}{\text{Rate}}\). مساحة الجدول \(= K \times \text{Entry Bytes}\).
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
                 <div class="math-box space-y-2" dir="ltr">
-                    <div class="text-cool font-bold">Step 1: Charset Size \(N\) &amp; Passwords \(K\)</div>
-                    <div class="text-ink">$$N = 26 + 26 + 10 = 62$$</div>
-                    <div class="text-ink">$$K = N^{L} = 62^{8} = 218{,}340{,}105{,}584{,}896 \approx 2.1834 \times 10^{14}$$</div>
-                    <div class="text-cool font-bold pt-1">Step 2: Entry Size &amp; Total Storage</div>
-                    <div class="text-ink">$$\text{Entry} = 8\text{ B (pass)} + 32\text{ B (SHA-256)} = 40\text{ bytes}$$</div>
-                    <div class="text-ok font-bold">$$\text{Total} = 62^{8} \times 40 = 8.7336 \times 10^{15}\text{ B} \approx 8.73\text{ PB}$$</div>
+                    <div class="text-cool font-bold">Pattern A (Final 2025 Q3): \(N=62,\; L=8,\; \text{SHA-256}\)</div>
+                    <div class="text-ink">$$K = 62^{8} \approx 2.1834 \times 10^{14},\quad \text{Entry} = 8 + 32 = 40\text{ B}$$</div>
+                    <div class="text-ok font-bold">$$\text{Total} = 62^{8} \times 40 \approx 8.73\text{ PB}$$</div>
                 </div>
-                <div class="p-4 rounded bg-paper-3 border border-rule space-y-2 ar-block text-xs">
-                    <div><strong class="text-accent">Step 3: تقليل المساحة (Rainbow Tables):</strong>
-                        تبديل الهاش \(H\) مع دوال اختزال \(R_1, \dots, R_m\) وتخزين البداية \(P_0\) والنهاية \(P_m\) فقط (Time-Memory Tradeoff).
-                    </div>
-                    <div><strong class="text-ok">Step 4: الحماية (Mitigation):</strong>
-                        1) <strong>Unique Random Salt</strong> (يبوظ الجدول تماماً)<br/>
-                        2) <strong>Slow Key-Stretching</strong> (`Argon2id` / `bcrypt` / `PBKDF2`)<br/>
-                        3) <strong>Secret Pepper + Length \(\ge 12\) + MFA</strong>
-                    </div>
+                <div class="math-box space-y-2" dir="ltr">
+                    <div class="text-accent font-bold">Pattern B (Final 2024 Q2): \(N=95,\; L=8,\; \text{SHA-512},\; 10^6\text{/s}\)</div>
+                    <div class="text-ink">$$\text{Max Time} = \frac{95^{8}}{10^{6}} \approx 6.6342 \times 10^{9}\text{ s} \approx \mathbf{210.37\text{ years}}$$</div>
+                    <div class="text-ok font-bold">$$\text{DB Size} = 95^{8} \times 64\text{ B} \approx \mathbf{424{,}589\text{ TB}}$$</div>
                 </div>
             </div>
+            <div class="p-3 rounded bg-paper-3 border border-rule text-xs text-ink-2 ar-block">
+                <strong>تأثير الـ Salt (حتى لو 10-bit):</strong> يولّد \(2^{10} = 1{,}024\) هاش مختلف لنفس الباسورد \(\implies\) يدمر فاعلية الـ Rainbow Table تماماً. (الحماية الكاملة: Salt + Argon2id/bcrypt + Pepper + MFA).
+            </div>
+        </div>
+
+        <!-- Problem 2: Needham-Schroeder KDC Protocol (Final 2024 Q3) -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rule pb-2">
+                <h4 class="text-base font-bold text-ok">2. تحليل بروتوكول Needham-Schroeder (KDC Symmetric) — Final 2024 Q3</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded bg-ok-soft text-ok border border-ok/30">10 Marks Pattern</span>
+            </div>
+            <div class="font-mono text-xs text-cool bg-paper-3 p-3 rounded border border-rule space-y-1" dir="ltr">
+                <div>1) A → KDC : ID_A || ID_B || N₁</div>
+                <div>2) KDC → A : E(K_a, [K_s || ID_A || ID_B || N₁]) || E(K_b, [K_s || ID_A])</div>
+                <div>3) A → B   : E(K_b, [K_s || ID_A])</div>
+                <div>4) B → A   : E(K_s, N₂) &nbsp;&nbsp;|&nbsp;&nbsp; 5) A → B : E(K_s, f(N₂))</div>
+            </div>
+            <p class="ar-block text-xs text-ink-2">
+                • <strong>مفاتيح KDC المبدئية:</strong> \(K_a, K_b\) فقط.<br/>
+                • <strong>هل هو آمن؟</strong> <strong class="text-bad">لا (Insecure)</strong> — عرضة لـ <strong>Replay Attack (Denning-Sacco)</strong> لأن التذكرة في خطوة (3) بدون Timestamp، فلو مهاجم معاه \(K_s\) قديم يقدر يعيد إرسال خطوة (3) لـ B وينتحل شخصية A.
+            </p>
         </div>
 
         <!-- Problem 2: Authentication Protocols Analysis -->

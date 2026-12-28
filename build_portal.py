@@ -18,7 +18,7 @@ from data_lec7 import LEC7_DATA
 from data_lec8 import LEC8_DATA
 from data_lec9 import LEC9_DATA
 from data_lec10 import LEC10_DATA
-from data_previous_exams import EXAM_MCQS, EXAM_TF_2025, generate_exams_html
+from data_previous_exams import EXAM_MCQS, EXAM_TF_2025, EXAM_TF_2024, generate_exams_html
 
 LECTURES = [
     LEC1_DATA, LEC2_DATA, LEC3_DATA, LEC4_DATA, LEC5_DATA,
@@ -55,6 +55,7 @@ def generate_html():
     lectures_json = json.dumps(LECTURES, ensure_ascii=False)
     exam_mcqs_json = json.dumps(EXAM_MCQS, ensure_ascii=False)
     exam_tf_json = json.dumps(EXAM_TF_2025, ensure_ascii=False)
+    exam_tf_2024_json = json.dumps(EXAM_TF_2024, ensure_ascii=False)
     exams_sections_html = generate_exams_html()
 
     total_lec_mcqs = sum(len(lec["mcqs"]) for lec in LECTURES)
@@ -301,7 +302,7 @@ def generate_html():
 
                     <button type="button" onclick="switchToExams()" id="nav-btn-exams" class="lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium transition-colors duration-150 text-ink bg-paper-2 hover:border-rule-2 border border-rule flex items-center gap-1.5">
                         {icon_svg("file", "w-3.5 h-3.5 text-ok")}
-                        <span>Solved Finals 25/23</span>
+                        <span>Solved Finals 25/24/23</span>
                     </button>
                 </div>
             </div>
@@ -531,7 +532,7 @@ def generate_html():
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                     <div>
                         <h2 class="text-2xl sm:text-3xl font-medium text-ink">
-                            Solved Final Exams (11/01/2025 &amp; 23/01/2023)
+                            Solved Final Exams (11/01/2025, 04/01/2024 &amp; 23/01/2023)
                         </h2>
                     </div>
                 </div>
@@ -545,10 +546,13 @@ def generate_html():
                 <a href="#exam2025-q3" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q3: 62⁸ Rainbow</a>
                 <a href="#exam2025-q4" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q4: DB Matrix &amp; SQL</a>
                 <a href="#exam2023-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q1: 10 MCQs</a>
-                <a href="#exam2023-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q2: RSA Math</a>
-                <a href="#exam2023-q3" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q3: Diffie-Hellman</a>
+                <a href="#exam2023-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-bad border border-rule transition-colors">2023 Q2–Q3 (مش علينا)</a>
                 <a href="#exam2023-q4" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q4: Schema SQL DCL</a>
                 <a href="#exam2023-q5" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q5: Auth Protocol</a>
+                <a href="#exam2024-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2024 Q1: 10 T/F</a>
+                <a href="#exam2024-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2024 Q2: 95⁸ SHA-512</a>
+                <a href="#exam2024-q3" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2024 Q3: Needham-Schroeder</a>
+                <a href="#exam2024-q4" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2024 Q4: SQL &amp; RBAC</a>
                 <a href="#exam-sec-blp" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-ok border border-rule transition-colors">Bonus: BLP Matrix</a>
             </div>
 
@@ -578,6 +582,7 @@ def generate_html():
         const LECTURES_DATA = {lectures_json};
         const EXAM_MCQS = {exam_mcqs_json};
         const EXAM_TF_2025 = {exam_tf_json};
+        const EXAM_TF_2024 = {exam_tf_2024_json};
         const TOTAL_LEC_MCQS = LECTURES_DATA.reduce((sum, l) => sum + l.mcqs.length, 0);
         const TOTAL_FLASHCARDS = LECTURES_DATA.reduce((sum, l) => sum + l.memory_aids.length, 0);
 
@@ -600,11 +605,13 @@ def generate_html():
         const STORAGE_KEY_MASTERED = 'cybertutor_v3_mastered';
         const STORAGE_KEY_EXAM_MCQ = 'cybertutor_v3_exam_mcq';
         const STORAGE_KEY_EXAM_TF = 'cybertutor_v3_exam_tf';
+        const STORAGE_KEY_EXAM_TF_2024 = 'cybertutor_v3_exam_tf_2024';
 
         let userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY_ANSWERS) || '{{}}');
         let masteredCards = JSON.parse(localStorage.getItem(STORAGE_KEY_MASTERED) || '{{}}');
         let examMCQAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY_EXAM_MCQ) || '{{}}');
         let examTFAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY_EXAM_TF) || '{{}}');
+        let examTF2024Answers = JSON.parse(localStorage.getItem(STORAGE_KEY_EXAM_TF_2024) || '{{}}');
 
         let simulatorQuestions = [];
         let simCurrentFilter = 'all';
@@ -692,6 +699,7 @@ def generate_html():
 
             updateNavPills();
             renderExamTF();
+            renderExamTF2024();
             renderExamMCQs();
             renderMath(document.getElementById('view-exams'));
             updateAllStats();
@@ -1233,13 +1241,13 @@ def generate_html():
             document.getElementById('simMatrixProgress').innerText = `${{answered}}/${{total}} Answered (${{answered > 0 ? Math.round(correct/answered*100) : 0}}% Acc)`;
         }}
 
-        function renderExamTF() {{
-            const container = document.getElementById('examTF2025Container');
+        function renderTFSection(items, containerId, badgeId, answersObj, handlerName) {{
+            const container = document.getElementById(containerId);
             if (!container) return;
             container.innerHTML = '';
 
-            EXAM_TF_2025.forEach((item, idx) => {{
-                const answeredData = examTFAnswers[idx];
+            items.forEach((item, idx) => {{
+                const answeredData = answersObj[idx];
                 const card = document.createElement('div');
                 card.className = "p-4 rounded-[var(--radius-pill)] bg-paper-3 border border-rule space-y-3";
 
@@ -1252,7 +1260,7 @@ def generate_html():
                         else if (answeredData.ans === opt && !answeredData.isCorrect) cls += "border-bad bg-bad-soft text-ink";
                         else cls += "border-rule bg-paper-3 text-muted opacity-60";
                     }}
-                    return `<button type="button" onclick="handleExamTFSelect(${{idx}}, '${{opt}}')" class="px-4 py-1.5 rounded-[var(--radius-pill)] border text-xs transition-colors ${{cls}}">${{opt}}</button>`;
+                    return `<button type="button" onclick="${{handlerName}}(${{idx}}, '${{opt}}')" class="px-4 py-1.5 rounded-[var(--radius-pill)] border text-xs transition-colors ${{cls}}">${{opt}}</button>`;
                 }}).join('');
 
                 let expHtml = '';
@@ -1282,11 +1290,19 @@ def generate_html():
                 container.appendChild(card);
             }});
 
-            const solved = Object.keys(examTFAnswers).length;
-            const correct = Object.values(examTFAnswers).filter(a => a.isCorrect).length;
-            const badge = document.getElementById('examTF2025ScoreBadge');
-            if (badge) badge.innerText = `${{correct}} / ${{EXAM_TF_2025.length}} Correct (${{solved}}/${{EXAM_TF_2025.length}} Solved)`;
+            const solved = Object.keys(answersObj).length;
+            const correct = Object.values(answersObj).filter(a => a.isCorrect).length;
+            const badge = document.getElementById(badgeId);
+            if (badge) badge.innerText = `${{correct}} / ${{items.length}} Correct (${{solved}}/${{items.length}} Solved)`;
             renderMath(container);
+        }}
+
+        function renderExamTF() {{
+            renderTFSection(EXAM_TF_2025, 'examTF2025Container', 'examTF2025ScoreBadge', examTFAnswers, 'handleExamTFSelect');
+        }}
+
+        function renderExamTF2024() {{
+            renderTFSection(EXAM_TF_2024, 'examTF2024Container', 'examTF2024ScoreBadge', examTF2024Answers, 'handleExamTF2024Select');
         }}
 
         function handleExamTFSelect(idx, choice) {{
@@ -1302,6 +1318,21 @@ def generate_html():
             }});
             localStorage.setItem(STORAGE_KEY_EXAM_TF, JSON.stringify(examTFAnswers));
             renderExamTF();
+        }}
+
+        function handleExamTF2024Select(idx, choice) {{
+            const item = EXAM_TF_2024[idx];
+            examTF2024Answers[idx] = {{ ans: choice, isCorrect: choice === item.ans }};
+            localStorage.setItem(STORAGE_KEY_EXAM_TF_2024, JSON.stringify(examTF2024Answers));
+            renderExamTF2024();
+        }}
+
+        function revealAllExamTF2024Solutions() {{
+            EXAM_TF_2024.forEach((item, idx) => {{
+                examTF2024Answers[idx] = {{ ans: item.ans, isCorrect: true }};
+            }});
+            localStorage.setItem(STORAGE_KEY_EXAM_TF_2024, JSON.stringify(examTF2024Answers));
+            renderExamTF2024();
         }}
 
         function renderExamMCQs() {{
