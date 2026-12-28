@@ -94,7 +94,7 @@ EXAM_MCQS = [
         "concept": "L3, Hash Function Security Properties",
         "explanation": (
             "<strong>الإجابة الصحيحة: (B) <span class='en-inline'>second preimage resistant</span></strong><br>"
-            "<strong>ليه B صح؟</strong> لما يكون معاك رسالة معينة (<span class='en-inline'>a given message M₁</span>) ومستحيل تلاقي رسالة بديلة (<span class='en-inline'>M₂</span>) لها نفس الهاش، دي اسمها <strong class='en-inline'>Second Preimage Resistance</strong>.<br>"
+            "<strong>ليه B صح؟</strong> لما يكون معاك رسالة معينة (<span class='en-inline'>a given message \\(M_1\\)</span>) ومستحيل تلاقي رسالة بديلة (\\(M_2\\)) لها نفس الهاش، دي اسمها <strong class='en-inline'>Second Preimage Resistance</strong>.<br>"
             "<strong>باقي الاختيارات:</strong> <span class='en-inline'>Preimage</span> معناها معاك الهاش وعايز تجيب الأصل؛ <span class='en-inline'>Collision</span> معناها تلاقي <em>أي</em> رسالتين عشوائيتين لهم نفس الهاش."
         )
     },
@@ -102,17 +102,17 @@ EXAM_MCQS = [
         "id": "ii",
         "q": "In SHA-512, the maximum message length is ______ bits and the difficulty of producing two messages having the same hash value is on the order of ______ operations.",
         "options": [
-            "2^256, 2^512",
-            "2^512, 2^256",
-            "2^128, 2^256",
-            "2^256, 2^128"
+            "\\(2^{256},\\ 2^{512}\\)",
+            "\\(2^{512},\\ 2^{256}\\)",
+            "\\(2^{128},\\ 2^{256}\\)",
+            "\\(2^{256},\\ 2^{128}\\)"
         ],
         "ans": "C",
         "concept": "L3, SHA-512 Parameters & Birthday Bound",
         "explanation": (
-            "<strong>الإجابة الصحيحة: (C) <span class='en-inline'>2^128, 2^256</span></strong><br>"
-            "• في <span class='en-inline'>SHA-512</span>: أقصى طول للرسالة هو <span class='en-inline'>2^128 - 1</span> بت (على رتبة <strong class='en-inline'>2^128</strong>).<br>"
-            "• وصعوبة إيجاد رسالتين بنفس الهاش (<span class='en-inline'>Collision</span>) بـ <span class='en-inline'>Birthday Attack</span> هي <span class='en-inline'>2^(n/2) = 2^(512/2) =</span> <strong class='en-inline'>2^256</strong> عملية."
+            "<strong>الإجابة الصحيحة: (C) \\(2^{128},\\ 2^{256}\\)</strong><br>"
+            "• في <span class='en-inline'>SHA-512</span>: أقصى طول للرسالة هو \\(2^{128} - 1\\) بت (على رتبة <strong>\\(2^{128}\\)</strong>).<br>"
+            "• وصعوبة إيجاد رسالتين بنفس الهاش (<span class='en-inline'>Collision</span>) بـ <span class='en-inline'>Birthday Attack</span> هي \\(2^{n/2} = 2^{512/2} =\\) <strong>\\(2^{256}\\)</strong> عملية."
         )
     },
     {
@@ -327,19 +327,19 @@ def generate_exams_html():
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-cool block">(a) Total Storage Space Required (3 marks):</strong>
-                <ul class="space-y-1 text-ink-2 measured text-xs" dir="ltr">
-                    <li>Charset N = 26 (A-Z) + 26 (a-z) + 10 (0-9) = <strong>62</strong></li>
-                    <li>Passwords K = 62⁸ = <strong>218,340,105,584,896</strong> (≈ 2.1834 × 10¹⁴)</li>
-                    <li>Entry size = 8 bytes (password) + 32 bytes (SHA-256 binary) = <strong>40 bytes</strong></li>
-                    <li class="text-ok font-bold">Total = 62⁸ × 40 = 8.7336 × 10¹⁵ bytes ≈ 8.73 PB (decimal) or 7.76 PiB / 7,943 TB (binary)</li>
-                </ul>
-                <p class="text-[11px] text-muted">ملاحظة: لو افترضت SHA-256 كنص Hex (64 bytes) يبقى الإدخال 72 bytes والإجمالي ~15.72 PB.</p>
+                <div class="math-box text-xs sm:text-sm text-ink-2 space-y-1.5" dir="ltr">
+                    <div>\\(N = 26\\text{ (A–Z)} + 26\\text{ (a–z)} + 10\\text{ (0–9)} = 62\\)</div>
+                    <div>\\(K = 62^{8} = 218{,}340{,}105{,}584{,}896 \\approx 2.1834 \\times 10^{14}\\)</div>
+                    <div>\\(\\text{Entry size} = 8\\text{ B (password)} + 32\\text{ B (SHA-256)} = 40\\text{ bytes}\\)</div>
+                    <div class="text-ok font-semibold pt-1 border-t border-rule">$$\\text{Total} = 62^{8} \\times 40 = 8.7336 \\times 10^{15}\\text{ B} \\approx 8.73\\text{ PB} \\text{ (or } 7.76\\text{ PiB)}$$</div>
+                </div>
+                <p class="text-[11px] text-muted">ملاحظة: لو افترضت SHA-256 كنص Hex (\\(64\\text{ bytes}\\)) يبقى الإدخال \\(72\\text{ bytes}\\) والإجمالي \\(\\approx 15.72\\text{ PB}\\).</p>
             </div>
             <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-cool block">(b) How Attacker Reduces Storage (3 marks):</strong>
                 <p class="text-ink-2">
                     باستخدام <strong class="en-inline text-cool">Rainbow Tables (Time-Memory Tradeoff)</strong>:<br/>
-                    تكوين سلاسل (<span class="en-inline">Hash Chains</span>) بالتبديل بين دالة الهاش <span class="en-inline">H</span> ودوال اختزال <span class="en-inline">Reduction Functions (R₁, R₂, …, Rₘ)</span>.<br/>
-                    تخزين البداية <span class="en-inline">P₀</span> والنهاية <span class="en-inline">Pₘ</span> فقط ومسح كل الخطوات الوسطى → يوفر المساحة بمعامل <span class="en-inline">m</span> على حساب زيادة وقت الحساب وقت البحث.
+                    تكوين سلاسل (<span class="en-inline">Hash Chains</span>) بالتبديل بين دالة الهاش \\(H\\) ودوال اختزال <span class="en-inline">Reduction Functions</span> (\\(R_1, R_2, \\dots, R_m\\)).<br/>
+                    تخزين البداية \\(P_0\\) والنهاية \\(P_m\\) فقط ومسح كل الخطوات الوسطى → يوفر المساحة بمعامل \\(m\\) على حساب زيادة وقت الحساب وقت البحث.
                 </p>
             </div>
         </div>
@@ -433,24 +433,31 @@ def generate_exams_html():
             <span class="text-xs  text-accent bg-accent-soft px-3 py-1 rounded-[var(--radius-chip)] border border-accent/30">Topic: L3 RSA Math</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-cool block">(a) Chosen Ciphertext Attack on RSA (5 marks):</strong>
-                <p class="text-ink-2">بوب معاه <span class="en-inline">Z = rᵉ mod n</span>، <span class="en-inline">X = Z·C mod n</span>، <span class="en-inline">t = r⁻¹ mod n</span>، وأليس وقّعت <span class="en-inline">X</span> ورجّعت <span class="en-inline">Y = Xᵈ mod n</span>. إزاي يجيب <span class="en-inline">M</span>؟</p>
-                <div class="p-3 rounded bg-paper-2 border border-rule font-mono text-xs text-ok space-y-1" dir="ltr"><div>Y = Xᵈ mod n = (Z, C)ᵈ mod n = (rᵉ, C)ᵈ mod n</div>
-                    <div>Y ≡ r^(e·d), Cᵈ ≡ r, M (mod n)  [since r^(ed)≡r, Cᵈ≡M]</div>
-                    <div class="text-accent font-bold">Multiply by t = r⁻¹ mod n:</div>
-                    <div class="text-cool font-bold">M = (Y, t) mod n = (r, M, r⁻¹) mod n</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2.5 ar-block"><strong class="text-cool block">(a) Chosen Ciphertext Attack on RSA (5 marks):</strong>
+                <p class="text-ink-2">بوب معاه \\(Z = r^{e} \\bmod n\\)، \\(X = Z \\cdot C \\bmod n\\)، \\(t = r^{-1} \\bmod n\\)، وأليس وقّعت \\(X\\) ورجّعت \\(Y = X^{d} \\bmod n\\). إزاي يجيب \\(M\\)؟</p>
+                <div class="math-box text-xs sm:text-sm text-ink space-y-2" dir="ltr">
+                    <div class="text-ok">$$\\begin{aligned}
+Y &= X^{d} \\bmod n = (Z \\cdot C)^{d} \\bmod n = (r^{e} \\cdot C)^{d} \\bmod n \\\\
+  &\\equiv r^{e \\cdot d} \\cdot C^{d} \\equiv r \\cdot M \\pmod{n} \\qquad \\text{[since } r^{ed} \\equiv r,\\; C^{d} \\equiv M\\text{]}
+\\end{aligned}$$</div>
+                    <div class="text-accent text-xs font-semibold pt-1 border-t border-rule">Multiply by \\(t = r^{-1} \\bmod n\\):</div>
+                    <div class="text-cool">$$M = (Y \\cdot t) \\bmod n = (r \\cdot M \\cdot r^{-1}) \\bmod n$$</div>
                 </div>
-                <p class="text-ink-2">النتيجة: بوب يضرب <span class="en-inline">Y × t mod n</span> فيحصل على الرسالة الأصلية <span class="en-inline">M</span>!</p>
+                <p class="text-ink-2">النتيجة: بوب يضرب \\(Y \\times t \\bmod n\\) فيحصل على الرسالة الأصلية \\(M\\)!</p>
             </div>
 
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-accent block">(b) RSA Decryption: C=10, e=5, n=35, φ(35)=24 (5 marks):</strong>
-                <div class="p-3 rounded bg-paper-2 border border-rule font-mono text-xs text-ink-2 space-y-1" dir="ltr"><div>1) Find d: e × d ≡ 1 (mod φ(n)) → 5 × d ≡ 1 (mod 24)</div>
-                    <div class="text-ok">Since 5 × 5 = 25 ≡ 1 (mod 24) ⇒ <strong>d = 5</strong></div>
-                    <div>2) Compute M = Cᵈ mod n = 10⁵ mod 35:</div>
-                    <div>10² = 100 ≡ 30 ≡ -5 (mod 35)</div>
-                    <div>10⁴ ≡ (-5)² = 25 (mod 35)</div>
-                    <div>10⁵ ≡ 25 × 10 = 250 ≡ 250 - (35×7) = 250 - 245 = <strong>5</strong></div>
-                    <div class="text-cool font-bold pt-1">Answer: Plaintext M = 5</div>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2.5 ar-block"><strong class="text-accent block">(b) RSA Decryption: \\(C=10,\\ e=5,\\ n=35,\\ \\varphi(35)=24\\) (5 marks):</strong>
+                <div class="math-box text-xs sm:text-sm text-ink-2 space-y-2" dir="ltr">
+                    <div><span class="text-cool font-semibold">1) Find \\(d\\):</span></div>
+                    <div class="text-ink">$$e \\cdot d \\equiv 1 \\pmod{\\varphi(n)} \\implies 5 \\cdot d \\equiv 1 \\pmod{24}$$</div>
+                    <div class="text-ok">$$\\text{Since } 5 \\times 5 = 25 \\equiv 1 \\pmod{24} \\implies \\mathbf{d = 5}$$</div>
+                    <div class="pt-1 border-t border-rule"><span class="text-cool font-semibold">2) Compute \\(M = C^{d} \\bmod n = 10^{5} \\bmod 35\\):</span></div>
+                    <div class="text-ink">$$\\begin{aligned}
+10^{2} &= 100 \\equiv 30 \\equiv -5 \\pmod{35} \\\\
+10^{4} &\\equiv (-5)^{2} = 25 \\pmod{35} \\\\
+10^{5} &\\equiv 25 \\times 10 = 250 \\equiv 250 - (35 \\times 7) = 250 - 245 = \\mathbf{5} \\pmod{35}
+\\end{aligned}$$</div>
+                    <div class="text-cool font-bold pt-1 border-t border-rule">Answer: Plaintext \\(M = 5\\)</div>
                 </div>
             </div>
         </div>
@@ -466,23 +473,30 @@ def generate_exams_html():
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-cool block">i) Why 2 is a primitive root of 11? (2 marks):</strong>
-                <p class="text-ink-2">لأن قوى العدد 2 باقي قسمتها على 11 (<span class="en-inline">2¹ … 2¹⁰ mod 11</span>) بتطلع <strong>كل الأرقام من 1 لـ 10 بدون تكرار</strong>:</p>
-                <div class="font-mono text-[11px] text-ok bg-paper-2 p-2 rounded" dir="ltr">2¹=2, 2²=4, 2³=8, 2⁴=5, 2⁵=10,<br/>
-                    2⁶=9, 2⁷=7, 2⁸=3, 2⁹=6, 2¹⁰=1
+                <p class="text-ink-2">لأن قوى العدد 2 باقي قسمتها على 11 (\\(2^{1}, 2^{2}, \\dots, 2^{10} \\bmod 11\\)) بتطلع <strong>كل الأرقام من 1 لـ 10 بدون تكرار</strong>:</p>
+                <div class="math-box text-xs text-ok space-y-1" dir="ltr">
+                    <div>\\(2^{1}=2,\\; 2^{2}=4,\\; 2^{3}=8,\\; 2^{4}=5,\\; 2^{5}=10\\)</div>
+                    <div>\\(2^{6}=9,\\; 2^{7}=7,\\; 2^{8}=3,\\; 2^{9}=6,\\; 2^{10}=1\\)</div>
                 </div>
             </div>
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-accent block">ii) If Y_A = 9, what is X_A? (4 marks):</strong>
-                <div class="font-mono text-xs text-ink-2 bg-paper-2 p-2.5 rounded space-y-1" dir="ltr"><div>Y_A = α^(X_A) mod q</div>
-                    <div>9 = 2^(X_A) mod 11</div>
-                    <div>From powers above: 2⁶ = 64 ≡ 9 (mod 11)</div>
-                    <div class="text-cool font-bold">⇒ X_A = 6</div>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-accent block">ii) If \\(Y_A = 9\\), what is \\(X_A\\)? (4 marks):</strong>
+                <div class="math-box text-xs sm:text-sm text-ink-2 space-y-1.5" dir="ltr">
+                    <div class="text-ink">$$\\begin{aligned}
+Y_A &= \\alpha^{X_A} \\bmod q \\\\
+9 &= 2^{X_A} \\bmod 11 \\\\
+2^{6} &= 64 \\equiv 9 \\pmod{11}
+\\end{aligned}$$</div>
+                    <div class="text-cool font-bold pt-1 border-t border-rule">\\(\\implies X_A = 6\\)</div>
                 </div>
             </div>
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-ok block">iii) If Y_B = 3, shared key K? (4 marks):</strong>
-                <div class="font-mono text-xs text-ink-2 bg-paper-2 p-2.5 rounded space-y-1" dir="ltr"><div>K = (Y_B)^(X_A) mod q = 3⁶ mod 11</div>
-                    <div>3² = 9, 3³ = 27 ≡ 5 (mod 11)</div>
-                    <div>3⁶ = (3³)² ≡ 5² = 25 ≡ 3 (mod 11)</div>
-                    <div class="text-ok font-bold">⇒ Shared Secret Key K = 3</div>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-ok block">iii) If \\(Y_B = 3\\), shared key \\(K\\)? (4 marks):</strong>
+                <div class="math-box text-xs sm:text-sm text-ink-2 space-y-1.5" dir="ltr">
+                    <div class="text-ink">$$\\begin{aligned}
+K &= (Y_B)^{X_A} \\bmod q = 3^{6} \\bmod 11 \\\\
+3^{2} &= 9, \\qquad 3^{3} = 27 \\equiv 5 \\pmod{11} \\\\
+3^{6} &= (3^{3})^{2} \\equiv 5^{2} = 25 \\equiv 3 \\pmod{11}
+\\end{aligned}$$</div>
+                    <div class="text-ok font-bold pt-1 border-t border-rule">\\(\\implies \\text{Shared Secret Key } K = 3\\)</div>
                 </div>
             </div>
         </div>

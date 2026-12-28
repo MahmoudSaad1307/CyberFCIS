@@ -107,16 +107,18 @@ LEC3_DATA = {
             </div>
 
             <!-- RSA & Diffie-Hellman Exam Formulas -->
-            <div class="p-4 bg-paper-3 border border-accent/40 rounded-[var(--radius-card)] text-xs text-ink-2 space-y-2"><strong class="text-accent block">قوانين مسائل <span class="en-inline">RSA</span> و <span class="en-inline">Diffie-Hellman</span> (أساسية في فاينال 2023):</strong>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-[11px]" dir="ltr"><div class="p-2.5 bg-paper-2 rounded border border-rule"><span class="text-cool font-bold block mb-1">RSA Equations:</span>
-                        • n = p × q , φ(n) = (p - 1)(q - 1)<br/>
-                        • Public exponent e, Private exponent d: e × d ≡ 1 (mod φ(n))<br/>
-                        • Encrypt: C = Mᵉ mod n | Decrypt: M = Cᵈ mod n
+            <div class="p-4 bg-paper-3 border border-accent/40 rounded-[var(--radius-card)] text-xs text-ink-2 space-y-3"><strong class="text-accent text-sm block">قوانين مسائل <span class="en-inline">RSA</span> و <span class="en-inline">Diffie-Hellman</span> (أساسية في فاينال 2023):</strong>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm" dir="ltr"><div class="math-box space-y-2"><span class="text-cool font-bold block text-xs uppercase tracking-wider">RSA Equations</span>
+                        <div class="text-ink">$$n = p \\times q, \\qquad \\varphi(n) = (p - 1)(q - 1)$$</div>
+                        <div class="text-ink">$$e \\cdot d \\equiv 1 \\pmod{\\varphi(n)}$$</div>
+                        <div class="text-ok">$$C = M^{e} \\bmod n \\qquad \\big| \\qquad M = C^{d} \\bmod n$$</div>
+                        <div class="text-[11px] text-muted">where \\(e\\) = public exponent, \\(d\\) = private exponent</div>
                     </div>
-                    <div class="p-2.5 bg-paper-2 rounded border border-rule"><span class="text-ok font-bold block mb-1">Diffie-Hellman Key Exchange:</span>
-                        • Public prime q, primitive root α (&lt; q)<br/>
-                        • Public keys: Y_A = α^{X_A} mod q , Y_B = α^{X_B} mod q<br/>
-                        • Shared Secret Key: K = (Y_B)^{X_A} mod q = (Y_A)^{X_B} mod q
+                    <div class="math-box space-y-2"><span class="text-ok font-bold block text-xs uppercase tracking-wider">Diffie-Hellman Key Exchange</span>
+                        <div class="text-xs text-ink-2">Public prime \\(q\\), primitive root \\(\\alpha &lt; q\\)</div>
+                        <div class="text-ink">$$Y_A = \\alpha^{X_A} \\bmod q, \\qquad Y_B = \\alpha^{X_B} \\bmod q$$</div>
+                        <div class="text-cool">$$K = (Y_B)^{X_A} \\bmod q = (Y_A)^{X_B} \\bmod q$$</div>
+                        <div class="text-[11px] text-muted">\\(X_A, X_B\\) = private keys · \\(Y_A, Y_B\\) = public keys · \\(K\\) = shared secret</div>
                     </div>
                 </div>
             </div>
@@ -164,8 +166,8 @@ LEC3_DATA = {
         {"title": "Block vs Stream Cipher", "content": "Block = ملفات و DB (AES 128-bit blocks). Stream = بث مباشر Real-time (ChaCha20, RC4) بـ XOR."},
         {"title": "OTP 4 Conditions", "content": "1. عشوائي حقيقي 2. طوله ≥ الرسالة 3. يستخدم مرة واحدة فقط 4. سري تماماً."},
         {"title": "HMAC Magic", "content": "الهاش لوحده = Integrity فقط. لما تضيفله مفتاح سري = HMAC = Integrity + Origin Authentication."},
-        {"title": "SHA-512 Exam Numbers", "content": "أقصى طول رسالة = 2¹²⁸ بت، صعوبة الـ Collision = النصف = 2²⁵⁶ عملية."},
-        {"title": "RSA & DH Core Formulas", "content": "RSA: e·d ≡ 1 mod φ(n) و M = Cᵈ mod n. DH: Y = αˣ mod q و K = Y_other^X_mine mod q."}
+        {"title": "SHA-512 Exam Numbers", "content": "أقصى طول رسالة = \\(2^{128}\\) بت، صعوبة الـ Collision = النصف = \\(2^{256}\\) عملية."},
+        {"title": "RSA & DH Core Formulas", "content": "RSA: \\(e \\cdot d \\equiv 1 \\pmod{\\varphi(n)}\\) و \\(M = C^{d} \\bmod n\\).<br>DH: \\(Y = \\alpha^{X} \\bmod q\\) و \\(K = Y_{\\text{other}}^{X_{\\text{mine}}} \\bmod q\\)."}
     ],
     "memory_drills_html": """
     <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-cool/30 space-y-4 ar-block"><h3 class="text-lg font-bold text-cool flex items-center gap-2">إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
@@ -179,8 +181,8 @@ LEC3_DATA = {
             </div>
             <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-ok block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
                 <ul class="space-y-1.5">
-                    <li>حل بإيدك مسألة <span class="en-inline">RSA</span> (<span class="en-inline">n=35, e=5, C=10</span>) ومسألة <span class="en-inline">DH</span> (<span class="en-inline">q=11, α=2</span>) من تاب <span class="en-inline">Solved Finals</span>.</li>
-                    <li>احفظ أرقام الهاش: <span class="en-inline">MD5(128) · SHA-1(160) · SHA-256 · SHA-512</span> (نص الـ 512 في الـ Collision = <span class="en-inline">2²⁵⁶</span>).</li>
+                    <li>حل بإيدك مسألة <span class="en-inline">RSA</span> (\\(n=35,\\ e=5,\\ C=10\\)) ومسألة <span class="en-inline">DH</span> (\\(q=11,\\ \\alpha=2\\)) من تاب <span class="en-inline">Solved Finals</span>.</li>
+                    <li>احفظ أرقام الهاش: <span class="en-inline">MD5(128) · SHA-1(160) · SHA-256 · SHA-512</span> (نص الـ 512 في الـ Collision = \\(2^{256}\\)).</li>
                 </ul>
             </div>
         </div>

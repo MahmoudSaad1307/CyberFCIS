@@ -60,9 +60,11 @@ LEC4_DATA = {
                     أفضل حل: بنضيف قيمة عشوائية فريدة (<span class="en-inline">Salt</span>) لكل مستخدم قبل الهاش. بيدمر الـ <span class="en-inline">Rainbow Tables</span> تماماً!
                 </div>
             </div>
-            <div class="p-3 bg-paper-3 border border-cool/30 rounded-[var(--radius-card)] text-xs text-ink-2"><strong class="text-cool block mb-1">معادلة حساب مساحة <span class="en-inline">Precomputed Table</span> (فاينال 2025):</strong>
-                <span class="en-inline font-mono text-ok">Total Storage = (Charset Size N)^(Length L) × (Password Bytes + Hash Bytes)</span><br/>
-                ولتقليل المساحة المهاجم بيستخدم <strong class="en-inline">Rainbow Tables</strong> (سلاسل <span class="en-inline">Hash + Reduction Function</span> وتخزين البداية <span class="en-inline">P₀</span> والنهاية <span class="en-inline">Pₘ</span> فقط — <span class="en-inline">Time-Memory Tradeoff</span>).
+            <div class="p-4 bg-paper-3 border border-cool/30 rounded-[var(--radius-card)] text-xs sm:text-sm text-ink-2 space-y-2"><strong class="text-cool block">معادلة حساب مساحة <span class="en-inline">Precomputed Table</span> (فاينال 2025):</strong>
+                <div class="math-box text-ok" dir="ltr">$$\\text{Total Storage} = N^{L} \\times (\\text{Password Bytes} + \\text{Hash Bytes})$$
+                    <div class="text-[11px] text-muted mt-1">where \\(N\\) = Charset Size, \\(L\\) = Password Length</div>
+                </div>
+                <p>ولتقليل المساحة المهاجم بيستخدم <strong class="en-inline">Rainbow Tables</strong> (سلاسل <span class="en-inline">Hash + Reduction Function</span> وتخزين البداية \\(P_0\\) والنهاية \\(P_m\\) فقط — <span class="en-inline">Time-Memory Tradeoff</span>).</p>
             </div>
             <figure class="concept-fig mt-4 max-w-xl mx-auto">
                 <img src="assets/lec4/l4_rainbow.webp" alt="Precomputed Hash & Rainbow Table" loading="lazy" />

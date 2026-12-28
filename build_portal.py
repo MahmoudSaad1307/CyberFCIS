@@ -91,6 +91,9 @@ def generate_html():
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;500;700&family=Cairo:wght@400;500;600;700&family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./tokens.css">
     <link rel="stylesheet" href="./base.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {{
@@ -141,6 +144,37 @@ def generate_html():
             unicode-bidi: isolate;
             display: inline-block;
             font-family: var(--font-body);
+        }}
+        .katex {{
+            font-size: 1.06em;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }}
+        .katex-display {{
+            margin: 0.4rem 0;
+            padding: 0.2rem 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+            direction: ltr;
+            text-align: left;
+        }}
+        .katex-display > .katex {{
+            text-align: left;
+        }}
+        .math-box {{
+            direction: ltr;
+            text-align: left;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-pill);
+            background: var(--color-paper-2);
+            border: 1px solid var(--color-rule);
+            overflow-x: auto;
+        }}
+        .math-step {{
+            padding: 0.45rem 0.75rem;
+            border-left: 2px solid var(--color-rule-2);
+            background: var(--color-paper-3);
+            border-radius: 0 var(--radius-chip) var(--radius-chip) 0;
         }}
         .perspective-1000 {{
             perspective: 1000px;
@@ -772,6 +806,7 @@ def generate_html():
             updateNavPills();
             renderExamTF();
             renderExamMCQs();
+            renderMath(document.getElementById('view-exams'));
             updateAllStats();
             window.scrollTo({{ top: 0, behavior: 'smooth' }});
         }}
@@ -827,6 +862,19 @@ def generate_html():
             updateFloatingHUD();
         }}
 
+        function renderMath(root) {{
+            if (typeof renderMathInElement === 'function') {{
+                renderMathInElement(root || document.body, {{
+                    delimiters: [
+                        {{ left: '$$', right: '$$', display: true }},
+                        {{ left: '\\\\(', right: '\\\\)', display: false }}
+                    ],
+                    throwOnError: false,
+                    strict: false
+                }});
+            }}
+        }}
+
         function renderSummary() {{
             const lec = LECTURES_DATA[currentLecIndex];
             const container = document.getElementById('summaryContainer');
@@ -838,6 +886,7 @@ def generate_html():
                     if (img) openLightbox(img.getAttribute('src'), cap);
                 }});
             }});
+            renderMath(container);
         }}
 
         function renderFlashcards() {{
@@ -898,8 +947,10 @@ def generate_html():
 
             if (drillsContainer) {{
                 drillsContainer.innerHTML = lec.memory_drills_html || '';
+                renderMath(drillsContainer);
             }}
 
+            renderMath(container);
             document.getElementById('flashcardMasteryPill').innerText = `${{masteredCount}} / ${{lec.memory_aids.length}} Mastered`;
             updateTotalMasteredHero();
         }}
@@ -963,6 +1014,10 @@ def generate_html():
                     document.getElementById(`lec_q_${{currentLecIndex}}_${{qIdx}}`).scrollIntoView({{ behavior: 'smooth', block: 'center' }});
                 }};
                 navGrid.appendChild(navBtn);
+            }});
+
+            renderMath(container);
+        }}
             }});
 
             updateLectureQuizScoreBadge();
@@ -1077,6 +1132,7 @@ def generate_html():
                     cardPrefix: cardPrefix
                 }});
                 oldCard.replaceWith(newCard);
+                renderMath(newCard);
             }}
 
             if (currentMode === 'lecture') {{
@@ -1114,6 +1170,7 @@ def generate_html():
                     cardPrefix: cardPrefix
                 }});
                 oldCard.replaceWith(newCard);
+                renderMath(newCard);
             }}
 
             if (currentMode === 'lecture') {{
@@ -1221,6 +1278,7 @@ def generate_html():
             }});
 
             updateSimulatorStats();
+            renderMath(container);
         }}
 
         function reshuffleSimulatorQuestions() {{
@@ -1342,6 +1400,7 @@ def generate_html():
             const correct = Object.values(examTFAnswers).filter(a => a.isCorrect).length;
             const badge = document.getElementById('examTF2025ScoreBadge');
             if (badge) badge.innerText = `${{correct}} / ${{EXAM_TF_2025.length}} Correct (${{solved}}/${{EXAM_TF_2025.length}} Solved)`;
+            renderMath(container);
         }}
 
         function handleExamTFSelect(idx, choice) {{
@@ -1447,6 +1506,7 @@ def generate_html():
             }});
 
             updateExamMCQScoreBadge();
+            renderMath(container);
         }}
 
         function handleExamMCQSelect(idx, selectedLetter) {{
@@ -1621,6 +1681,7 @@ def generate_html():
             switchLecture(0);
             updateTotalMasteredHero();
             updateAllStats();
+            renderMath(document.body);
         }});
     </script>
 </body>
