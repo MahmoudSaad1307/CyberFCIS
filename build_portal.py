@@ -295,7 +295,6 @@ def generate_html():
                     </div>
                 </div>
 
-                <!-- Special Mode Tabs + Search + Live Score -->
                 <div class="flex items-center gap-2 sm:gap-2.5 overflow-x-auto scrollbar-none">
                     <button type="button" onclick="switchToSimulator()" id="nav-btn-sim" class="lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium transition-colors duration-150 text-ink bg-paper-2 hover:border-rule-2 border border-rule flex items-center gap-1.5">
                         {icon_svg("grid", "w-3.5 h-3.5 text-cool")}
@@ -307,12 +306,7 @@ def generate_html():
                         <span>Solved Finals 25/23</span>
                     </button>
 
-                    <div class="relative hidden lg:block w-52 xl:w-60">
-                        <input type="text" id="globalSearch" placeholder="Search (BLP, Evil Twin, RSA)…" aria-label="Search lectures and exams"
-                            class="w-full bg-paper border border-rule rounded-[var(--radius-pill)] pl-3 pr-8 py-1.5 text-xs text-ink placeholder-muted focus:outline-none focus:border-accent"
-                            oninput="handleSearch(this.value)">
-                        <span class="absolute right-2.5 top-2 text-muted pointer-events-none">{icon_svg("search", "w-3.5 h-3.5")}</span>
-                    </div>
+                  
 
                     <!-- Live Overall Answered Counter -->
                     <div id="headerOverallStats" class="px-3 py-1.5 bg-paper-2 rounded-[var(--radius-pill)] border border-rule text-xs hidden sm:flex items-center gap-2 cursor-pointer shrink-0 hover:border-rule-2 transition-colors" onclick="switchToSimulator()" title="Click to view full exam simulator">

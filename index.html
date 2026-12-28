@@ -214,7 +214,6 @@
                     </div>
                 </div>
 
-                <!-- Special Mode Tabs + Search + Live Score -->
                 <div class="flex items-center gap-2 sm:gap-2.5 overflow-x-auto scrollbar-none">
                     <button type="button" onclick="switchToSimulator()" id="nav-btn-sim" class="lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium transition-colors duration-150 text-ink bg-paper-2 hover:border-rule-2 border border-rule flex items-center gap-1.5">
                         <svg class="w-3.5 h-3.5 text-cool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
@@ -226,12 +225,7 @@
                         <span>Solved Finals 25/23</span>
                     </button>
 
-                    <div class="relative hidden lg:block w-52 xl:w-60">
-                        <input type="text" id="globalSearch" placeholder="Search (BLP, Evil Twin, RSA)…" aria-label="Search lectures and exams"
-                            class="w-full bg-paper border border-rule rounded-[var(--radius-pill)] pl-3 pr-8 py-1.5 text-xs text-ink placeholder-muted focus:outline-none focus:border-accent"
-                            oninput="handleSearch(this.value)">
-                        <span class="absolute right-2.5 top-2 text-muted pointer-events-none"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
-                    </div>
+                  
 
                     <!-- Live Overall Answered Counter -->
                     <div id="headerOverallStats" class="px-3 py-1.5 bg-paper-2 rounded-[var(--radius-pill)] border border-rule text-xs hidden sm:flex items-center gap-2 cursor-pointer shrink-0 hover:border-rule-2 transition-colors" onclick="switchToSimulator()" title="Click to view full exam simulator">
