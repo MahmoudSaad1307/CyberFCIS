@@ -291,7 +291,6 @@ def generate_html():
                             <span class="font-semibold text-base tracking-tight text-ink">CyberTutor</span>
                             <span class="text-xs px-2 py-0.5 rounded-[var(--radius-chip)] bg-paper-2 border border-rule text-muted num">10 Lecs</span>
                         </div>
-                        <p class="text-xs text-muted hidden sm:block">INF423, Ain Shams University</p>
                     </div>
                 </div>
 
@@ -305,18 +304,6 @@ def generate_html():
                         {icon_svg("file", "w-3.5 h-3.5 text-ok")}
                         <span>Solved Finals 25/23</span>
                     </button>
-
-                  
-
-                    <!-- Live Overall Answered Counter -->
-                    <div id="headerOverallStats" class="px-3 py-1.5 bg-paper-2 rounded-[var(--radius-pill)] border border-rule text-xs hidden sm:flex items-center gap-2 cursor-pointer shrink-0 hover:border-rule-2 transition-colors" onclick="switchToSimulator()" title="Click to view full exam simulator">
-                        <span class="flex items-center gap-1.5 text-ok font-semibold measured" id="headerScoreLive">
-                            {icon_svg("check-circle", "w-3.5 h-3.5")}
-                            <span><span id="headerCorrectCount">0</span>/{total_lec_mcqs}</span>
-                        </span>
-                        <span class="text-rule-2">|</span>
-                        <span class="text-cool font-medium measured" id="headerAccuracyLive">0% Acc</span>
-                    </div>
                 </div>
             </div>
 
@@ -333,45 +320,6 @@ def generate_html():
             </div>
         </div>
     </header>
-
-    <!-- Course Overview Header Band -->
-    <div class="bg-paper-2 border-b border-rule py-6 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-[var(--container)] mx-auto">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                <div class="space-y-2">
-                    <div class="text-xs text-cool font-medium">
-                        Ain Shams University, FCIS, INF423 Cyber Security
-                    </div>
-                    <h1 class="text-2xl sm:text-3xl font-medium text-ink">
-                        Cybersecurity Complete 10-Lecture Coach
-                    </h1>
-                    <p class="ar-block text-ink-2 text-xs sm:text-sm max-w-3xl">
-                        شرح مبسط بالعربي لكل المفاهيم مع الحفاظ على المصطلحات الإنجليزية (<span class="en-inline text-cool">English Terminology</span>) كما هي، مع طرق حفظ سريعة وخطوات عملية في كل محاضرة، وحل كامل ومبسط لامتحاني <span class="en-inline text-ok font-semibold">Final 2025 &amp; Final 2023</span> وتحديد أهم نقاط الامتحان في كل محاضرة.
-                    </p>
-                </div>
-
-                <!-- Ruled Tally Strip (Console style, 1px seams) -->
-                <div class="grid grid-cols-4 bg-paper-3 border border-rule rounded-[var(--radius-card)] divide-x divide-rule text-center shrink-0">
-                    <div class="px-4 py-3">
-                        <div class="text-lg sm:text-xl font-medium measured text-cool">{len(LECTURES)}</div>
-                        <div class="text-xs text-muted mt-0.5">Lectures</div>
-                    </div>
-                    <div class="px-4 py-3">
-                        <div class="text-lg sm:text-xl font-medium measured text-ok">{total_mcqs}</div>
-                        <div class="text-xs text-muted mt-0.5">Total MCQs</div>
-                    </div>
-                    <div class="px-4 py-3">
-                        <div class="text-lg sm:text-xl font-medium measured text-accent" id="heroStreakDisplay">0</div>
-                        <div class="text-xs text-muted mt-0.5">Best Streak</div>
-                    </div>
-                    <div class="px-4 py-3">
-                        <div class="text-lg sm:text-xl font-medium measured text-ink" id="heroMasteredCount">0/{total_cards}</div>
-                        <div class="text-xs text-muted mt-0.5">Mastered</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Main Container -->
     <main class="flex-1 max-w-[var(--container)] w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 pb-24">
@@ -392,9 +340,6 @@ def generate_html():
                             <span id="currentLecBadge" class="inline-block px-2 py-0.5 rounded-[var(--radius-chip)] bg-cool-soft border border-cool/40 text-cool text-xs font-medium">
                                 L1: Foundations
                             </span>
-                            <p id="currentLecMeta" class="text-xs text-muted">
-                                Instructor: Dr. Alshaimaa Abo-alian, Ain Shams University
-                            </p>
                         </div>
                     </div>
 
@@ -654,11 +599,6 @@ def generate_html():
             <span id="hudScore" class="font-semibold text-ok measured">0</span>
             <span id="hudAccuracy" class="text-cool text-xs measured">(0%)</span>
         </div>
-        <div class="w-px h-5 bg-rule"></div>
-        <div class="flex items-center gap-1.5 text-xs">
-            <span id="hudStreakFlame" class="text-accent">{icon_svg("zap", "w-3.5 h-3.5")}</span>
-            <span id="hudStreak" class="font-semibold text-accent measured">0 Streak</span>
-        </div>
         <div class="w-px h-5 bg-rule hidden sm:block"></div>
         <button type="button" onclick="scrollToTop()" class="hidden sm:flex items-center gap-1 text-xs text-muted hover:text-ink transition-colors whitespace-nowrap">
             {icon_svg("arrow-up", "w-3.5 h-3.5")}
@@ -681,20 +621,6 @@ def generate_html():
             </div>
         </div>
     </div>
-
-    <!-- Footer -->
-    <footer class="mt-16 border-t border-rule bg-paper-3 py-8 px-4 sm:px-6 lg:px-8 text-xs text-muted">
-        <div class="max-w-[var(--container)] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2">
-                <span class="text-ink font-semibold">CyberTutor Portal</span>
-                <span class="text-rule-2">|</span>
-                <span>Faculty of Computers &amp; Information Sciences, Ain Shams University</span>
-            </div>
-            <div>
-                INF423 Cyber Security, <strong class="text-ink-2">Dr. Alshaimaa Abo-alian &amp; Prof. Walaa Khaled</strong>
-            </div>
-        </div>
-    </footer>
 
     <!-- INLINE APPLICATION LOGIC -->
     <script>
@@ -728,9 +654,6 @@ def generate_html():
         let masteredCards = JSON.parse(localStorage.getItem(STORAGE_KEY_MASTERED) || '{{}}');
         let examMCQAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY_EXAM_MCQ) || '{{}}');
         let examTFAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY_EXAM_TF) || '{{}}');
-
-        let currentStreak = 0;
-        let bestStreak = 0;
 
         let simulatorQuestions = [];
         let simCurrentFilter = 'all';
@@ -774,7 +697,6 @@ def generate_html():
 
             document.getElementById('currentLecBadge').innerText = lec.badge;
             document.getElementById('currentLecTitle').innerText = `Lecture ${{lec.number}}: ${{lec.title}}`;
-            document.getElementById('currentLecMeta').innerText = `Instructor: ${{lec.instructor}}, ${{lec.faculty}}`;
             document.getElementById('tabQuizPill').innerText = `${{lec.mcqs.length}} Qs`;
 
             const probBtn = document.getElementById('tab-btn-problems');
@@ -1002,9 +924,6 @@ def generate_html():
         }}
 
         function updateTotalMasteredHero() {{
-            const count = Object.keys(masteredCards).length;
-            const el = document.getElementById('heroMasteredCount');
-            if (el) el.innerText = `${{count}}/${{TOTAL_FLASHCARDS}}`;
         }}
 
         function renderLectureMCQs() {{
@@ -1135,13 +1054,6 @@ def generate_html():
 
             userAnswers[globalKey] = {{ ans: selectedLetter, isCorrect: isCorrect, time: Date.now() }};
             localStorage.setItem(STORAGE_KEY_ANSWERS, JSON.stringify(userAnswers));
-
-            if (isCorrect) {{
-                currentStreak++;
-                if (currentStreak > bestStreak) bestStreak = currentStreak;
-            }} else {{
-                currentStreak = 0;
-            }}
 
             const oldCard = document.getElementById(cardPrefix);
             if (oldCard) {{
@@ -1315,7 +1227,6 @@ def generate_html():
         function resetSimulatorProgress() {{
             if (!confirm(`Are you sure you want to clear your answers across all ${{TOTAL_LEC_MCQS}} questions?`)) return;
             userAnswers = {{}};
-            currentStreak = 0;
             localStorage.setItem(STORAGE_KEY_ANSWERS, JSON.stringify(userAnswers));
             renderSimulatorView();
             updateAllStats();
@@ -1569,23 +1480,6 @@ def generate_html():
         }}
 
         function updateAllStats() {{
-            let answered = 0;
-            let correct = 0;
-
-            LECTURES_DATA.forEach((lec, lIdx) => {{
-                lec.mcqs.forEach((_, qIdx) => {{
-                    const a = userAnswers[`${{lIdx}}_${{qIdx}}`];
-                    if (a) {{
-                        answered++;
-                        if (a.isCorrect) correct++;
-                    }}
-                }});
-            }});
-
-            const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
-            document.getElementById('headerCorrectCount').innerText = correct;
-            document.getElementById('headerAccuracyLive').innerText = `${{accuracy}}% Acc`;
-            document.getElementById('heroStreakDisplay').innerText = `${{currentStreak}}`;
             updateFloatingHUD();
         }}
 
@@ -1630,10 +1524,6 @@ def generate_html():
             document.getElementById('hudAnswered').innerText = `${{answered}}/${{maxCount}}`;
             document.getElementById('hudScore').innerText = `${{correct}}`;
             document.getElementById('hudAccuracy').innerText = `(${{acc}}%)`;
-            document.getElementById('hudStreak').innerText = `${{currentStreak}} Streak`;
-
-            const flame = document.getElementById('hudStreakFlame');
-            flame.className = currentStreak >= 5 ? "text-accent" : "text-muted";
         }}
 
         function scrollToTop() {{
