@@ -1016,11 +1016,8 @@ def generate_html():
                 navGrid.appendChild(navBtn);
             }});
 
-            renderMath(container);
-        }}
-            }});
-
             updateLectureQuizScoreBadge();
+            renderMath(container);
         }}
 
         function buildQuestionCardHtml(props) {{
