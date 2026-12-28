@@ -423,80 +423,28 @@ def generate_exams_html():
     </div>
     """
 
-    # 2023 Q2: RSA Chosen Ciphertext + Decryption
+    # 2023 Q2: RSA Chosen Ciphertext + Decryption (مش علينا)
     exam2023_q2 = """
-    <div id="exam2023-q2" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-accent-soft border border-accent/40 text-accent  text-xs font-bold">Final 2023, Question 2 (10 Marks)</span>
+    <div id="exam2023-q2" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-bad/40 space-y-4"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-accent-soft border border-accent/40 text-accent text-xs font-bold">Final 2023, Question 2 (10 Marks)</span>
                 <h4 class="text-lg font-bold text-ink mt-1">RSA Chosen Ciphertext Attack &amp; RSA Decryption</h4>
             </div>
-            <span class="text-xs  text-accent bg-accent-soft px-3 py-1 rounded-[var(--radius-chip)] border border-accent/30">Topic: L3 RSA Math</span>
+            <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-bad-soft text-bad border border-bad/40 text-xs font-bold">مش علينا (L3 Math)</span>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2.5 ar-block"><strong class="text-cool block">(a) Chosen Ciphertext Attack on RSA (5 marks):</strong>
-                <p class="text-ink-2">بوب معاه \\(Z = r^{e} \\bmod n\\)، \\(X = Z \\cdot C \\bmod n\\)، \\(t = r^{-1} \\bmod n\\)، وأليس وقّعت \\(X\\) ورجّعت \\(Y = X^{d} \\bmod n\\). إزاي يجيب \\(M\\)؟</p>
-                <div class="math-box text-xs sm:text-sm text-ink space-y-2" dir="ltr">
-                    <div class="text-ok">$$\\begin{aligned}
-Y &= X^{d} \\bmod n = (Z \\cdot C)^{d} \\bmod n = (r^{e} \\cdot C)^{d} \\bmod n \\\\
-  &\\equiv r^{e \\cdot d} \\cdot C^{d} \\equiv r \\cdot M \\pmod{n} \\qquad \\text{[since } r^{ed} \\equiv r,\\; C^{d} \\equiv M\\text{]}
-\\end{aligned}$$</div>
-                    <div class="text-accent text-xs font-semibold pt-1 border-t border-rule">Multiply by \\(t = r^{-1} \\bmod n\\):</div>
-                    <div class="text-cool">$$M = (Y \\cdot t) \\bmod n = (r \\cdot M \\cdot r^{-1}) \\bmod n$$</div>
-                </div>
-                <p class="text-ink-2">النتيجة: بوب يضرب \\(Y \\times t \\bmod n\\) فيحصل على الرسالة الأصلية \\(M\\)!</p>
-            </div>
-
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2.5 ar-block"><strong class="text-accent block">(b) RSA Decryption: \\(C=10,\\ e=5,\\ n=35,\\ \\varphi(35)=24\\) (5 marks):</strong>
-                <div class="math-box text-xs sm:text-sm text-ink-2 space-y-2" dir="ltr">
-                    <div><span class="text-cool font-semibold">1) Find \\(d\\):</span></div>
-                    <div class="text-ink">$$e \\cdot d \\equiv 1 \\pmod{\\varphi(n)} \\implies 5 \\cdot d \\equiv 1 \\pmod{24}$$</div>
-                    <div class="text-ok">$$\\text{Since } 5 \\times 5 = 25 \\equiv 1 \\pmod{24} \\implies \\mathbf{d = 5}$$</div>
-                    <div class="pt-1 border-t border-rule"><span class="text-cool font-semibold">2) Compute \\(M = C^{d} \\bmod n = 10^{5} \\bmod 35\\):</span></div>
-                    <div class="text-ink">$$\\begin{aligned}
-10^{2} &= 100 \\equiv 30 \\equiv -5 \\pmod{35} \\\\
-10^{4} &\\equiv (-5)^{2} = 25 \\pmod{35} \\\\
-10^{5} &\\equiv 25 \\times 10 = 250 \\equiv 250 - (35 \\times 7) = 250 - 245 = \\mathbf{5} \\pmod{35}
-\\end{aligned}$$</div>
-                    <div class="text-cool font-bold pt-1 border-t border-rule">Answer: Plaintext \\(M = 5\\)</div>
-                </div>
-            </div>
+        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule text-xs sm:text-sm ar-block text-ink-2">
+            <strong class="text-bad">مش علينا:</strong> مسائل حسابات ومعادلات التشفير وفك التشفير (<span class="en-inline">RSA Encryption / Decryption &amp; Chosen Ciphertext</span>) من المحاضرة 3 غير مقررة.
         </div>
     </div>
     """
 
-    # 2023 Q3: Diffie-Hellman
+    # 2023 Q3: Diffie-Hellman (مش علينا)
     exam2023_q3 = """
-    <div id="exam2023-q3" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-accent-soft border border-accent/40 text-accent  text-xs font-bold">Final 2023, Question 3 (10 Marks)</span>
+    <div id="exam2023-q3" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-bad/40 space-y-4"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-accent-soft border border-accent/40 text-accent text-xs font-bold">Final 2023, Question 3 (10 Marks)</span>
                 <h4 class="text-lg font-bold text-ink mt-1">Diffie-Hellman Key Exchange (q = 11, α = 2)</h4>
             </div>
-            <span class="text-xs  text-accent bg-accent-soft px-3 py-1 rounded-[var(--radius-chip)] border border-accent/30">Topic: L3 Key Exchange</span>
+            <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-bad-soft text-bad border border-bad/40 text-xs font-bold">مش علينا (L3 Math)</span>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-cool block">i) Why 2 is a primitive root of 11? (2 marks):</strong>
-                <p class="text-ink-2">لأن قوى العدد 2 باقي قسمتها على 11 (\\(2^{1}, 2^{2}, \\dots, 2^{10} \\bmod 11\\)) بتطلع <strong>كل الأرقام من 1 لـ 10 بدون تكرار</strong>:</p>
-                <div class="math-box text-xs text-ok space-y-1" dir="ltr">
-                    <div>\\(2^{1}=2,\\; 2^{2}=4,\\; 2^{3}=8,\\; 2^{4}=5,\\; 2^{5}=10\\)</div>
-                    <div>\\(2^{6}=9,\\; 2^{7}=7,\\; 2^{8}=3,\\; 2^{9}=6,\\; 2^{10}=1\\)</div>
-                </div>
-            </div>
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-accent block">ii) If \\(Y_A = 9\\), what is \\(X_A\\)? (4 marks):</strong>
-                <div class="math-box text-xs sm:text-sm text-ink-2 space-y-1.5" dir="ltr">
-                    <div class="text-ink">$$\\begin{aligned}
-Y_A &= \\alpha^{X_A} \\bmod q \\\\
-9 &= 2^{X_A} \\bmod 11 \\\\
-2^{6} &= 64 \\equiv 9 \\pmod{11}
-\\end{aligned}$$</div>
-                    <div class="text-cool font-bold pt-1 border-t border-rule">\\(\\implies X_A = 6\\)</div>
-                </div>
-            </div>
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-ok block">iii) If \\(Y_B = 3\\), shared key \\(K\\)? (4 marks):</strong>
-                <div class="math-box text-xs sm:text-sm text-ink-2 space-y-1.5" dir="ltr">
-                    <div class="text-ink">$$\\begin{aligned}
-K &= (Y_B)^{X_A} \\bmod q = 3^{6} \\bmod 11 \\\\
-3^{2} &= 9, \\qquad 3^{3} = 27 \\equiv 5 \\pmod{11} \\\\
-3^{6} &= (3^{3})^{2} \\equiv 5^{2} = 25 \\equiv 3 \\pmod{11}
-\\end{aligned}$$</div>
-                    <div class="text-ok font-bold pt-1 border-t border-rule">\\(\\implies \\text{Shared Secret Key } K = 3\\)</div>
-                </div>
-            </div>
+        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule text-xs sm:text-sm ar-block text-ink-2">
+            <strong class="text-bad">مش علينا:</strong> مسائل حسابات ومعادلات تبادل المفاتيح (<span class="en-inline">Diffie-Hellman Key Exchange</span>) من المحاضرة 3 غير مقررة.
         </div>
     </div>
     """
