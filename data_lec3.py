@@ -188,6 +188,117 @@ LEC3_DATA = {
         </div>
     </div>
     """,
+    "problems_html": r"""
+    <div class="space-y-6">
+        <div class="p-4 rounded-[var(--radius-card)] bg-accent-soft border border-accent/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+                <h3 class="text-lg font-bold text-ink">مسائل وقوانين المحاضرة 3 خطوة بخطوة (Cryptography &amp; Math)</h3>
+                <p class="ar-block text-xs text-ink-2">كل مسائل الـ RSA والـ Diffie-Hellman والـ SHA-512 اللي بتيجي في الفاينال محلولة ببساطة.</p>
+            </div>
+            <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-accent text-accent-ink text-xs font-bold shrink-0">4 Solved Patterns</span>
+        </div>
+
+        <!-- Problem 1: RSA Decryption & Key Generation -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rule pb-3">
+                <h4 class="text-base font-bold text-cool">1. مسألة RSA (حساب المفتاح الخاص \(d\) وفك التشفير \(M\)) — Final 2023 Q2(b)</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded bg-cool-soft text-cool border border-cool/30">5 Marks Pattern</span>
+            </div>
+            <p class="ar-block text-xs sm:text-sm text-ink-2">
+                <strong>المعطيات:</strong> \(C = 10,\; e = 5,\; n = 35,\; \varphi(35) = 24\). المطلوب: إيجاد \(d\) والرسالة الأصلية \(M\).
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div class="math-box space-y-2" dir="ltr">
+                    <div class="text-accent font-bold">Step 1: Find Private Key \(d\)</div>
+                    <div class="text-ink-2">Use \(e \cdot d \equiv 1 \pmod{\varphi(n)}\):</div>
+                    <div class="text-ink">$$5 \cdot d \equiv 1 \pmod{24}$$</div>
+                    <div class="text-ink-2">Try \(d = 1, 2, 3, 4, 5\):</div>
+                    <div class="text-ok font-bold">$$5 \times 5 = 25 \equiv 1 \pmod{24} \implies d = 5$$</div>
+                </div>
+                <div class="math-box space-y-2" dir="ltr">
+                    <div class="text-cool font-bold">Step 2: Decrypt \(M = C^{d} \bmod n\)</div>
+                    <div class="text-ink">$$M = 10^{5} \bmod 35$$</div>
+                    <div class="text-ink-2">Break power into smaller squares:</div>
+                    <div class="text-ink">$$\begin{aligned}
+10^{2} &= 100 \equiv 30 \equiv -5 \pmod{35} \\
+10^{4} &\equiv (-5)^{2} = 25 \pmod{35} \\
+10^{5} &\equiv 25 \times 10 = 250 \equiv 250 - (35 \times 7) = \mathbf{5} \pmod{35}
+\end{aligned}$$</div>
+                    <div class="text-ok font-bold">Answer: \(M = 5\)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem 2: RSA Chosen Ciphertext Attack -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rule pb-3">
+                <h4 class="text-base font-bold text-accent">2. إثبات هجوم Chosen Ciphertext على RSA — Final 2023 Q2(a)</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded bg-accent-soft text-accent border border-accent/30">5 Marks Proof</span>
+            </div>
+            <p class="ar-block text-xs sm:text-sm text-ink-2">
+                <strong>الفكرة ببساطة:</strong> بوب معاه النص المشفر \(C\) وعايز يجيب \(M\) من أليس بدون ما يبعتلها \(C\) مباشرة. فبيختار رقم عشوائي \(r\)، ويحسب \(Z = r^{e} \bmod n\)، ويبعت لأليس \(X = Z \cdot C \bmod n\) لتوقّعه وترجّع \(Y = X^{d} \bmod n\). ومعاه \(t = r^{-1} \bmod n\).
+            </p>
+            <div class="math-box space-y-2 text-xs sm:text-sm" dir="ltr">
+                <div class="text-cool font-bold">Step 1: Expand \(Y\)</div>
+                <div class="text-ink">$$Y = X^{d} \bmod n = (Z \cdot C)^{d} \bmod n = (r^{e} \cdot C)^{d} \bmod n$$</div>
+                <div class="text-cool font-bold pt-1">Step 2: Simplify using \(r^{e \cdot d} \equiv r \pmod{n}\) and \(C^{d} \equiv M \pmod{n}\)</div>
+                <div class="text-ok">$$Y \equiv r^{e \cdot d} \cdot C^{d} \equiv r \cdot M \pmod{n}$$</div>
+                <div class="text-accent font-bold pt-1">Step 3: Multiply by \(t = r^{-1} \bmod n\) to cancel \(r\)</div>
+                <div class="text-cool font-bold">$$M = (Y \cdot t) \bmod n = (r \cdot M \cdot r^{-1}) \bmod n$$</div>
+            </div>
+        </div>
+
+        <!-- Problem 3: Diffie-Hellman Key Exchange -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rule pb-3">
+                <h4 class="text-base font-bold text-ok">3. مسألة Diffie-Hellman Key Exchange (\(q = 11,\; \alpha = 2\)) — Final 2023 Q3</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded bg-ok-soft text-ok border border-ok/30">10 Marks Pattern</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                <div class="math-box space-y-2" dir="ltr">
+                    <div class="text-cool font-bold">Step 1: Primitive Root Check</div>
+                    <div class="text-ink-2">Compute \(2^1 \dots 2^{10} \bmod 11\):</div>
+                    <div class="text-ok text-xs">
+                        \(2^1=2,\; 2^2=4,\; 2^3=8,\; 2^4=5,\; 2^5=10\)<br/>
+                        \(2^6=9,\; 2^7=7,\; 2^8=3,\; 2^9=6,\; 2^{10}=1\)
+                    </div>
+                    <div class="text-[11px] text-muted">All values \(1 \dots 10\) appear once \(\implies 2\) is a primitive root of \(11\).</div>
+                </div>
+                <div class="math-box space-y-2" dir="ltr">
+                    <div class="text-accent font-bold">Step 2: Find \(X_A\) given \(Y_A = 9\)</div>
+                    <div class="text-ink">$$Y_A = \alpha^{X_A} \bmod q \implies 9 = 2^{X_A} \bmod 11$$</div>
+                    <div class="text-ink-2">From the table above: \(2^6 = 64 \equiv 9 \pmod{11}\)</div>
+                    <div class="text-cool font-bold">$$\implies X_A = 6$$</div>
+                </div>
+                <div class="math-box space-y-2" dir="ltr">
+                    <div class="text-ok font-bold">Step 3: Shared Secret \(K\) (\(Y_B = 3\))</div>
+                    <div class="text-ink">$$K = (Y_B)^{X_A} \bmod q = 3^{6} \bmod 11$$</div>
+                    <div class="text-ink">$$\begin{aligned}
+3^2 &= 9,\quad 3^3 = 27 \equiv 5 \pmod{11} \\
+3^6 &= (3^3)^2 \equiv 5^2 = 25 \equiv \mathbf{3} \pmod{11}
+\end{aligned}$$</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem 4: SHA-512 & Hash Properties -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-3">
+            <h4 class="text-base font-bold text-cool">4. حسابات أمان دوال الهاش (SHA-512 Birthday Bound) — Final 2023 Q1(ii)</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div class="math-box space-y-1.5" dir="ltr">
+                    <div class="text-ink"><strong>Max Message Length:</strong> \(2^{128} - 1\) bits (order of \(2^{128}\))</div>
+                    <div class="text-ok"><strong>Collision Difficulty (Birthday Attack):</strong> \(2^{n/2} = 2^{512/2} = 2^{256}\) operations</div>
+                </div>
+                <div class="p-3 rounded bg-paper-3 border border-rule text-xs text-ink-2 ar-block">
+                    <strong>ملخص الفروق:</strong><br/>
+                    • <strong>Preimage:</strong> معاك \(h\) عايز تجيب \(M\).<br/>
+                    • <strong>2nd Preimage:</strong> معاك \(M_1\) عايز بديلة \(M_2\) بنفس الهاش.<br/>
+                    • <strong>Collision:</strong> عايز <em>أي</em> رسالتين \(M_1 \ne M_2\) بنفس الهاش.
+                </div>
+            </div>
+        </div>
+    </div>
+    """,
     "mcqs": [
         {
             "id": 1,

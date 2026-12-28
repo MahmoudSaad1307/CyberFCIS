@@ -168,6 +168,84 @@ LEC5_DATA = {
         </div>
     </div>
     """,
+    "problems_html": r"""
+    <div class="space-y-6">
+        <div class="p-4 rounded-[var(--radius-card)] bg-ok-soft border border-ok/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+                <h3 class="text-lg font-bold text-ink">مسائل وأسئلة الفاينال في المحاضرة 5 خطوة بخطوة (Access Control &amp; SQL)</h3>
+                <p class="ar-block text-xs text-ink-2">تحويل Access Matrix لـ ACLs + أوامر SQL DCL + جدول Bell-LaPadula (WURD).</p>
+            </div>
+            <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-ok text-accent-ink text-xs font-bold shrink-0">3 Exam Patterns</span>
+        </div>
+
+        <!-- Problem 1: DAC Matrix -> ACL & Drawbacks -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-3 ar-block text-xs sm:text-sm">
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rule pb-2">
+                <h4 class="text-base font-bold text-cool">1. تحويل Access Control Matrix إلى ACLs + عيوب DAC — Final 2025 Q4</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded bg-cool-soft text-cool border border-cool/30">15 Marks Pattern</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-3 rounded bg-paper-3 border border-rule space-y-1.5">
+                    <strong class="text-accent block">الخطوة 1: استخراج الـ ACL (اقرأ الجدول عمود بعمود)</strong>
+                    <p class="text-ink-2 text-xs">لكل ملف/جدول (Column)، اكتب كل مستخدم وصلاحياته:
+                        <span class="en-inline font-mono text-cool block mt-1">ACL(Table1) = { Alice: {R, W}, Bob: {R(col3)}, Charlie: {W} }</span>
+                    </p>
+                </div>
+                <div class="p-3 rounded bg-paper-3 border border-rule space-y-1.5">
+                    <strong class="text-bad block">الخطوة 2: عيوب DAC الـ 3 الأساسية</strong>
+                    <p class="text-ink-2 text-xs">
+                        1) عرضة لـ <strong>Trojan Horse</strong> (البرنامج يرث صلاحيات المستخدم).<br/>
+                        2) لا يمنع تسريب النسخ بعد القراءة (<strong>No Info Flow Control</strong>).<br/>
+                        3) صعوبة الإدارة والتدقيق مع كبر المصفوفة.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem 2: SQL DCL Patterns -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rule pb-2">
+                <h4 class="text-base font-bold text-accent">2. قوالب أوامر SQL DCL الجاهزة للامتحان — Final 2025 Q4 &amp; 2023 Q4</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded bg-accent-soft text-accent border border-accent/30">SQL Cheat Sheet</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs text-cool" dir="ltr">
+                <div class="p-3 rounded bg-paper-3 border border-rule space-y-1">
+                    <div class="text-accent font-bold font-sans">1) Relation + Delegation (WITH GRANT OPTION):</div>
+                    <div>GRANT SELECT, DELETE ON EMPLOYEE TO A WITH GRANT OPTION;</div>
+                </div>
+                <div class="p-3 rounded bg-paper-3 border border-rule space-y-1">
+                    <div class="text-accent font-bold font-sans">2) Column-Level + Role (RBAC):</div>
+                    <div>CREATE ROLE HR;<br/>GRANT UPDATE (Mgr_ssn) ON DEPARTMENT TO HR;<br/>GRANT HR TO B, C;</div>
+                </div>
+                <div class="p-3 rounded bg-paper-3 border border-rule space-y-1">
+                    <div class="text-accent font-bold font-sans">3) Row-Level (via VIEW):</div>
+                    <div>CREATE VIEW LOW_SAL AS SELECT W.* FROM WORK_ON W JOIN EMPLOYEE E ON W.Essn=E.SSN WHERE E.Salary &lt;= 3000;<br/>GRANT SELECT ON LOW_SAL TO D;</div>
+                </div>
+                <div class="p-3 rounded bg-paper-3 border border-rule space-y-1">
+                    <div class="text-accent font-bold font-sans">4) Revoke (CASCADE vs RESTRICT) &amp; DDL:</div>
+                    <div>REVOKE DELETE ON PROJECT FROM A CASCADE;<br/><span class="text-muted">-- CASCADE: recursive | RESTRICT: fails if propagated</span><br/>GRANT ALTER ON EMPLOYEE TO B;</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem 3: Bell-LaPadula (WURD) -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-3 ar-block text-xs sm:text-sm">
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rule pb-2">
+                <h4 class="text-base font-bold text-ok">3. طريقة حل جدول Bell-LaPadula (BLP / MAC) في ثواني</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded bg-ok-soft text-ok border border-ok/30">WURD Rule</span>
+            </div>
+            <div class="math-box text-xs sm:text-sm space-y-1.5" dir="ltr">
+                <div class="text-ink">Hierarchy: \(\text{TS} &gt; \text{S} &gt; \text{C} &gt; \text{U}\)</div>
+                <div class="text-cool"><strong>Simple Security (No Read Up):</strong> \(\text{Read Allowed} \iff \text{Clearance}(S) \ge \text{Class}(O)\)</div>
+                <div class="text-ok"><strong>*-Property (No Write Down):</strong> \(\text{Write Allowed} \iff \text{Clearance}(S) \le \text{Class}(O)\)</div>
+            </div>
+            <p class="text-ink-2 text-xs">
+                • مثال: مستخدم `TS` مع ملف `S` ← يقرأ (`TS ≥ S`) وممنوع يكتب (`TS > S`).<br/>
+                • مثال: مستخدم `C` مع ملف `S` ← ممنوع يقرأ (`C < S`) ومسموح يكتب (`C ≤ S`, Blind Write).
+            </p>
+        </div>
+    </div>
+    """,
     "mcqs": [
         {
             "id": 1,

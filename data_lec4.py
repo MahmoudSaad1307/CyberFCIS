@@ -181,6 +181,94 @@ LEC4_DATA = {
         </div>
     </div>
     """,
+    "problems_html": r"""
+    <div class="space-y-6">
+        <div class="p-4 rounded-[var(--radius-card)] bg-cool-soft border border-cool/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+                <h3 class="text-lg font-bold text-ink">مسائل وأسئلة الفاينال في المحاضرة 4 خطوة بخطوة (Authentication)</h3>
+                <p class="ar-block text-xs text-ink-2">حساب مساحة Precomputed Tables + تحليل بروتوكولات المصادقة + Sequence Numbers.</p>
+            </div>
+            <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-cool text-accent-ink text-xs font-bold shrink-0">3 Exam Patterns</span>
+        </div>
+
+        <!-- Problem 1: Precomputed Table Storage -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rule pb-3">
+                <h4 class="text-base font-bold text-cool">1. مسألة حساب مساحة Precomputed Hash Table — Final 2025 Q3</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded bg-cool-soft text-cool border border-cool/30">11 Marks Pattern</span>
+            </div>
+            <p class="ar-block text-xs sm:text-sm text-ink-2">
+                <strong>المعطيات:</strong> باسورد طوله \(L = 8\) حروف من (A–Z, a–z, 0–9)، ومخزن معاه هاش `SHA-256` (32 bytes). احسب المساحة المطلوبة، وإزاي المهاجم يقللها، وإزاي نحمي السيستم؟
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div class="math-box space-y-2" dir="ltr">
+                    <div class="text-cool font-bold">Step 1: Charset Size \(N\) &amp; Passwords \(K\)</div>
+                    <div class="text-ink">$$N = 26 + 26 + 10 = 62$$</div>
+                    <div class="text-ink">$$K = N^{L} = 62^{8} = 218{,}340{,}105{,}584{,}896 \approx 2.1834 \times 10^{14}$$</div>
+                    <div class="text-cool font-bold pt-1">Step 2: Entry Size &amp; Total Storage</div>
+                    <div class="text-ink">$$\text{Entry} = 8\text{ B (pass)} + 32\text{ B (SHA-256)} = 40\text{ bytes}$$</div>
+                    <div class="text-ok font-bold">$$\text{Total} = 62^{8} \times 40 = 8.7336 \times 10^{15}\text{ B} \approx 8.73\text{ PB}$$</div>
+                </div>
+                <div class="p-4 rounded bg-paper-3 border border-rule space-y-2 ar-block text-xs">
+                    <div><strong class="text-accent">Step 3: تقليل المساحة (Rainbow Tables):</strong>
+                        تبديل الهاش \(H\) مع دوال اختزال \(R_1, \dots, R_m\) وتخزين البداية \(P_0\) والنهاية \(P_m\) فقط (Time-Memory Tradeoff).
+                    </div>
+                    <div><strong class="text-ok">Step 4: الحماية (Mitigation):</strong>
+                        1) <strong>Unique Random Salt</strong> (يبوظ الجدول تماماً)<br/>
+                        2) <strong>Slow Key-Stretching</strong> (`Argon2id` / `bcrypt` / `PBKDF2`)<br/>
+                        3) <strong>Secret Pepper + Length \(\ge 12\) + MFA</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem 2: Authentication Protocols Analysis -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rule pb-3">
+                <h4 class="text-base font-bold text-accent">2. إزاي تحل أي سؤال Protocol Analysis في 3 خطوات — Final 2025 Q2 &amp; 2023 Q5</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded bg-accent-soft text-accent border border-accent/30">5–14 Marks Pattern</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm ar-block">
+                <div class="p-4 rounded bg-paper-3 border border-rule space-y-2">
+                    <strong class="text-cool block">نموذج A: بروتوكول متبادل (Final 2025 Q2)</strong>
+                    <div class="font-mono text-xs text-cool bg-paper-2 p-2.5 rounded" dir="ltr">
+                        1) A → B : ID_A<br/>
+                        2) B → A : E(PU_A, N₁)<br/>
+                        3) A → B : E(PR_A, N₁) || E(PU_B, N₂)<br/>
+                        4) B → A : E(PR_B, N₂)
+                    </div>
+                    <p class="text-ink-2 text-xs">
+                        • <strong>النوع:</strong> <strong class="text-ok">Mutual</strong> (كل طرف فك تحدي ووقّع بـ `PR` بتاعه).<br/>
+                        • <strong>الثغرة:</strong> <strong class="text-bad">MITM / Reflection / Oracle</strong> لأن الهويات `ID_A, ID_B` مش جوه التشفير.<br/>
+                        • <strong>الحل:</strong> ضمّ الهوية جوه التشفير والتوقيع + شهادات `PKI`.
+                    </p>
+                </div>
+                <div class="p-4 rounded bg-paper-3 border border-rule space-y-2">
+                    <strong class="text-accent block">نموذج B: بروتوكول أحادي (Final 2023 Q5)</strong>
+                    <div class="font-mono text-xs text-cool bg-paper-2 p-2.5 rounded" dir="ltr">
+                        1) A → B : ID_A<br/>
+                        2) B → A : R₁<br/>
+                        3) A → B : E(PR_A, R₁)
+                    </div>
+                    <p class="text-ink-2 text-xs">
+                        • <strong>النوع:</strong> <strong class="text-accent">Unilateral</strong> (`A` بس اللي أثبت هويته، `B` لأ).<br/>
+                        • <strong>الثغرة:</strong> <strong class="text-bad">Impersonation of B + Signing Oracle</strong> (أي حد يبعت `R₁` لـ `A` وياخد توقيعه!).
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem 3: Sequence Number Challenges -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-2 ar-block text-xs sm:text-sm">
+            <h4 class="text-base font-bold text-ok">3. تحديات استخدام Sequence Numbers (بدل Nonce/Timestamp) — Final 2025 Q2(d)</h4>
+            <ul class="list-disc list-inside space-y-1 text-ink-2">
+                <li><strong>Synchronization:</strong> أي Packet ضايع أو فصل شبكة يكسر الترتيب بين الطرفين.</li>
+                <li><strong>State Storage:</strong> السيرفر لازم يخزن آخر Sequence Number لكل مستخدم.</li>
+                <li><strong>Wrap-around / Reset:</strong> لو العداد وصل للحد الأقصى أو اتصفر عند إعادة التشغيل ممكن يحصل Replay Attack.</li>
+            </ul>
+        </div>
+    </div>
+    """,
     "mcqs": [
         {
             "id": 1,

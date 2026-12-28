@@ -404,8 +404,8 @@ def generate_html():
                         </div>
                     </div>
 
-                    <!-- Lecture Content Switcher Tabs (Summary / Memory / Quiz) -->
-                    <div class="flex items-center gap-1.5 p-1 bg-paper-3 border border-rule rounded-[var(--radius-pill)] shrink-0 self-start md:self-auto">
+                    <!-- Lecture Content Switcher Tabs (Summary / Memory / Problems / Quiz) -->
+                    <div class="flex flex-wrap items-center gap-1.5 p-1 bg-paper-3 border border-rule rounded-[var(--radius-pill)] shrink-0 self-start md:self-auto">
                         <button type="button" onclick="switchTab('summary')" id="tab-btn-summary" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-[var(--radius-chip)] text-xs font-semibold transition-colors duration-150 bg-accent text-accent-ink flex items-center gap-1.5">
                             {icon_svg("book", "w-3.5 h-3.5")}
                             <span>الشرح والملخص</span>
@@ -413,6 +413,10 @@ def generate_html():
                         <button type="button" onclick="switchTab('memory')" id="tab-btn-memory" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-[var(--radius-chip)] text-xs font-medium transition-colors duration-150 text-ink-2 hover:text-ink hover:bg-paper-2 flex items-center gap-1.5">
                             {icon_svg("layers", "w-3.5 h-3.5")}
                             <span>طرق الحفظ</span>
+                        </button>
+                        <button type="button" onclick="switchTab('problems')" id="tab-btn-problems" class="hidden tab-btn whitespace-nowrap px-3.5 py-2 rounded-[var(--radius-chip)] text-xs font-medium transition-colors duration-150 text-ink-2 hover:text-ink hover:bg-paper-2 flex items-center gap-1.5">
+                            {icon_svg("zap", "w-3.5 h-3.5")}
+                            <span>مسائل الفاينال</span>
                         </button>
                         <button type="button" onclick="switchTab('mcq')" id="tab-btn-mcq" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-[var(--radius-chip)] text-xs font-medium transition-colors duration-150 text-ink-2 hover:text-ink hover:bg-paper-2 flex items-center gap-1.5">
                             {icon_svg("check-square", "w-3.5 h-3.5")}
@@ -426,6 +430,11 @@ def generate_html():
             <!-- TAB 1: SIMPLIFIED ARABIC+ENGLISH SUMMARY & EXAM HOTSPOTS -->
             <section id="panel-summary" class="tab-panel">
                 <div id="summaryContainer"></div>
+            </section>
+
+            <!-- TAB 1.5: STEP-BY-STEP EXAM PROBLEMS & ESSAYS (L3, L4, L5) -->
+            <section id="panel-problems" class="tab-panel hidden">
+                <div id="problemsContainer" class="space-y-6"></div>
             </section>
 
             <!-- TAB 2: MEMORY & MEMORIZATION AIDS -->
@@ -774,8 +783,18 @@ def generate_html():
             document.getElementById('currentLecMeta').innerText = `Instructor: ${{lec.instructor}}, ${{lec.faculty}}`;
             document.getElementById('tabQuizPill').innerText = `${{lec.mcqs.length}} Qs`;
 
+            const probBtn = document.getElementById('tab-btn-problems');
+            if (probBtn) {{
+                if (lec.problems_html) probBtn.classList.remove('hidden');
+                else probBtn.classList.add('hidden');
+            }}
+            if (currentTab === 'problems' && !lec.problems_html) {{
+                switchTab('summary');
+            }}
+
             updateNavPills();
             renderSummary();
+            renderProblems();
             renderFlashcards();
             renderLectureMCQs();
             updateAllStats();
@@ -848,10 +867,12 @@ def generate_html():
 
         function switchTab(tabId) {{
             currentTab = tabId;
-            const tabs = ['summary', 'memory', 'mcq'];
+            const hasProblems = !!(LECTURES_DATA[currentLecIndex] && LECTURES_DATA[currentLecIndex].problems_html);
+            const tabs = ['summary', 'memory', 'problems', 'mcq'];
             tabs.forEach(t => {{
                 const panel = document.getElementById(`panel-${{t}}`);
                 const btn = document.getElementById(`tab-btn-${{t}}`);
+                if (!panel || !btn) return;
                 if (t === tabId) {{
                     panel.classList.remove('hidden');
                     btn.className = "tab-btn whitespace-nowrap px-3.5 py-2 rounded-[var(--radius-chip)] text-xs font-semibold transition-colors duration-150 bg-accent text-accent-ink flex items-center gap-1.5";
@@ -859,8 +880,19 @@ def generate_html():
                     panel.classList.add('hidden');
                     btn.className = "tab-btn whitespace-nowrap px-3.5 py-2 rounded-[var(--radius-chip)] text-xs font-medium transition-colors duration-150 text-ink-2 hover:text-ink hover:bg-paper-2 flex items-center gap-1.5";
                 }}
+                if (t === 'problems' && !hasProblems) {{
+                    btn.classList.add('hidden');
+                }}
             }});
             updateFloatingHUD();
+        }}
+
+        function renderProblems() {{
+            const lec = LECTURES_DATA[currentLecIndex];
+            const container = document.getElementById('problemsContainer');
+            if (!container) return;
+            container.innerHTML = lec.problems_html || '';
+            renderMath(container);
         }}
 
         function renderMath(root) {{
