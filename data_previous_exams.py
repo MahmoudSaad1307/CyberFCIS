@@ -1,11 +1,175 @@
 # -*- coding: utf-8 -*-
 """
 Previous Exams Solved Data & HTML Generator Module
-Solves both attached official FCIS Ain Shams University Final Exams concisely with Arabic+English explanations:
-1) Final Exam (11/01/2025) - Prof. Walaa Khaled & Dr. Alshaimaa Abo-alian (Q1–Q4)
-2) Final Exam (23/01/2023) - Dr. Tamer Mostafa & Dr. Alshaimaa Abo-alian (Q1–Q5)
-3) Bonus Past Paper: University File System & Bell-LaPadula (BLP) Matrix
+Solves 2026, 2025, 2024, and 2023 Final Exams concisely with Arabic+English explanations
+and Lecture 5 slide-accurate visual diagrams (Access Matrix, ACL, Capability List, BLP, RBAC).
 """
+from html import escape
+
+
+def render_linked_list_svg(rows, accent="#6ea8fe", head_fill="#1e2d40"):
+    """Render Stallings/Lec5-style 3-compartment linked-list diagram for ACL or Capability List."""
+    label_w = 108
+    start_x = 136
+    node_w = 94
+    gap_x = 30
+    head_h = 22
+    ptr_h = 18
+    row_gap = 20
+
+    max_nodes = max((len(nodes) for _, nodes in rows), default=1)
+    total_w = start_x + max_nodes * node_w + max(0, max_nodes - 1) * gap_x + 16
+
+    parts = []
+    cur_y = 12
+    marker_id = f"arr_{abs(hash((accent, len(rows)))) % 100000}"
+
+    for head_label, nodes in rows:
+        max_perms = max((len(perms) for _, perms in nodes), default=1)
+        mid_h = max(36, 10 + 13 * max_perms)
+        nh = head_h + mid_h + ptr_h
+
+        # Row head label + arrow to first node
+        parts.append(
+            f'<text x="{label_w - 6}" y="{cur_y + 15}" text-anchor="end" '
+            f'fill="#e6edf3" font-size="11.5" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">'
+            f'{escape(head_label)}</text>'
+        )
+        parts.append(
+            f'<line x1="{label_w}" y1="{cur_y + 11}" x2="{start_x - 3}" y2="{cur_y + 11}" '
+            f'stroke="{accent}" stroke-width="1.6" marker-end="url(#{marker_id})"/>'
+        )
+
+        for idx, (node_title, perms) in enumerate(nodes):
+            nx = start_x + idx * (node_w + gap_x)
+            ny = cur_y
+
+            # Outer node box + compartment dividers
+            parts.append(
+                f'<rect x="{nx}" y="{ny}" width="{node_w}" height="{nh}" rx="3" '
+                f'fill="#161b22" stroke="{accent}" stroke-width="1.3"/>'
+            )
+            parts.append(
+                f'<rect x="{nx}" y="{ny}" width="{node_w}" height="{head_h}" rx="2" '
+                f'fill="{head_fill}" stroke="{accent}" stroke-width="1.3"/>'
+            )
+            parts.append(
+                f'<line x1="{nx}" y1="{ny + head_h + mid_h}" x2="{nx + node_w}" y2="{ny + head_h + mid_h}" '
+                f'stroke="{accent}" stroke-width="1.1"/>'
+            )
+            # Node title (Subject in ACL, Object in Capability List)
+            parts.append(
+                f'<text x="{nx + node_w / 2}" y="{ny + 15}" text-anchor="middle" '
+                f'fill="#f0f6fc" font-size="11" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">'
+                f'{escape(node_title)}</text>'
+            )
+            # Stacked permissions
+            perm_start_y = ny + head_h + (mid_h - (len(perms) - 1) * 13) / 2 + 4
+            for p_i, perm in enumerate(perms):
+                parts.append(
+                    f'<text x="{nx + node_w / 2}" y="{perm_start_y + p_i * 13}" text-anchor="middle" '
+                    f'fill="#c9d1d9" font-size="10.5" font-weight="600" font-family="ui-monospace, monospace">'
+                    f'{escape(perm)}</text>'
+                )
+
+            # Pointer compartment: dot + elbow arrow OR diagonal NULL slash
+            if idx < len(nodes) - 1:
+                dot_x = nx + node_w / 2
+                dot_y = ny + head_h + mid_h + ptr_h / 2
+                elbow_x = nx + node_w + 13
+                next_top_y = ny + 11
+                next_x = nx + node_w + gap_x - 3
+                parts.append(f'<circle cx="{dot_x}" cy="{dot_y}" r="2.8" fill="{accent}"/>')
+                parts.append(
+                    f'<polyline points="{dot_x},{dot_y} {elbow_x},{dot_y} {elbow_x},{next_top_y} {next_x},{next_top_y}" '
+                    f'fill="none" stroke="{accent}" stroke-width="1.5" marker-end="url(#{marker_id})"/>'
+                )
+            else:
+                parts.append(
+                    f'<line x1="{nx}" y1="{ny + nh}" x2="{nx + node_w}" y2="{ny + head_h + mid_h}" '
+                    f'stroke="{accent}" stroke-width="1.2"/>'
+                )
+
+        cur_y += nh + row_gap
+
+    total_h = cur_y - row_gap + 10
+    svg = (
+        f'<svg viewBox="0 0 {total_w} {total_h}" width="{total_w}" height="{total_h}" '
+        f'class="max-w-full h-auto block" role="img" aria-label="Access Control Linked List Diagram">'
+        f'<defs><marker id="{marker_id}" viewBox="0 0 10 10" refX="8" refY="5" '
+        f'markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+        f'<path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="{accent}"/></marker></defs>'
+        + "".join(parts)
+        + '</svg>'
+    )
+    return f'<div class="overflow-x-auto p-3 rounded bg-paper-2 border border-rule" dir="ltr">{svg}</div>'
+
+
+def render_blp_svg():
+    """Render Slide 27 Bell-LaPadula vertical hierarchy diagram with No Read Up / No Write Down arrows."""
+    return """<div class="overflow-x-auto p-3 rounded bg-paper-2 border border-rule flex justify-center" dir="ltr">
+    <svg viewBox="0 0 360 195" width="360" height="195" class="max-w-full h-auto block" role="img" aria-label="Bell-LaPadula WURD Diagram">
+        <defs>
+            <marker id="blp_up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#f87171"/>
+            </marker>
+            <marker id="blp_down" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/>
+            </marker>
+        </defs>
+        <!-- Left arrow: No read up (upward) -->
+        <line x1="78" y1="168" x2="78" y2="20" stroke="#f87171" stroke-width="2" marker-end="url(#blp_up)"/>
+        <text x="68" y="96" text-anchor="middle" transform="rotate(-90 68 96)" fill="#fca5a5" font-size="11.5" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">No read up (Read Down)</text>
+        <!-- Security Level Stack -->
+        <rect x="108" y="14" width="144" height="32" rx="5" fill="#4c1d24" stroke="#f87171" stroke-width="1.5"/>
+        <text x="180" y="34" text-anchor="middle" fill="#fecaca" font-size="12" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">Top Secret (TS)</text>
+
+        <rect x="108" y="56" width="144" height="32" rx="5" fill="#422a14" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="180" y="76" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">Secret (S)</text>
+
+        <rect x="108" y="98" width="144" height="32" rx="5" fill="#17332a" stroke="#34d399" stroke-width="1.5"/>
+        <text x="180" y="118" text-anchor="middle" fill="#a7f3d0" font-size="12" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">Confidential (C)</text>
+
+        <rect x="108" y="140" width="144" height="32" rx="5" fill="#1b2b42" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="180" y="160" text-anchor="middle" fill="#bfdbfe" font-size="12" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">Unclassified (U)</text>
+
+        <!-- Right arrow: No write down (downward) -->
+        <line x1="282" y1="20" x2="282" y2="168" stroke="#fbbf24" stroke-width="2" marker-end="url(#blp_down)"/>
+        <text x="296" y="96" text-anchor="middle" transform="rotate(-90 296 96)" fill="#fde68a" font-size="11.5" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">No write down (Write Up)</text>
+    </svg>
+    </div>"""
+
+
+def render_rbac_hierarchy_svg():
+    """Render Slide 32-style Hierarchical RBAC diagram for Final 2024 Q4(e)."""
+    return """<div class="overflow-x-auto p-3 rounded bg-paper-2 border border-rule flex justify-center" dir="ltr">
+    <svg viewBox="0 0 430 160" width="430" height="160" class="max-w-full h-auto block" role="img" aria-label="Hierarchical RBAC Diagram">
+        <defs>
+            <marker id="rbac_inh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/>
+            </marker>
+        </defs>
+        <!-- Top Role: DepartmentHead -->
+        <rect x="130" y="10" width="170" height="44" rx="6" fill="#17332a" stroke="#34d399" stroke-width="1.5"/>
+        <text x="215" y="29" text-anchor="middle" fill="#a7f3d0" font-size="12" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">DepartmentHead (User B)</text>
+        <text x="215" y="44" text-anchor="middle" fill="#d1fae5" font-size="10" font-family="ui-monospace, monospace">Modify(Instructor)</text>
+
+        <!-- Inheritance lines (Junior -> Senior inheritance direction) -->
+        <line x1="115" y1="98" x2="180" y2="57" stroke="#34d399" stroke-width="1.5" marker-end="url(#rbac_inh)"/>
+        <line x1="315" y1="98" x2="250" y2="57" stroke="#34d399" stroke-width="1.5" marker-end="url(#rbac_inh)"/>
+        <text x="215" y="82" text-anchor="middle" fill="#8b949e" font-size="9.5" font-family="ui-sans-serif, system-ui, sans-serif">inherits all rights</text>
+
+        <!-- Junior Role 1: Advisor -->
+        <rect x="14" y="100" width="186" height="48" rx="6" fill="#1b2b42" stroke="#60a5fa" stroke-width="1.5"/>
+        <text x="107" y="118" text-anchor="middle" fill="#bfdbfe" font-size="11.5" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">Advisor (User C)</text>
+        <text x="107" y="133" text-anchor="middle" fill="#c9d1d9" font-size="9.5" font-family="ui-monospace, monospace">Modify(Enrollment) · Read(Course)</text>
+
+        <!-- Junior Role 2: TeachingStaff -->
+        <rect x="224" y="100" width="196" height="48" rx="6" fill="#2d2314" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="322" y="118" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700" font-family="ui-sans-serif, system-ui, sans-serif">TeachingStaff (User D)</text>
+        <text x="322" y="133" text-anchor="middle" fill="#c9d1d9" font-size="9.5" font-family="ui-monospace, monospace">Read(Enrollment) · Mod(Course.Cdesc)</text>
+    </svg>
+    </div>"""
 
 EXAM_TF_2025 = [
     {
@@ -485,6 +649,28 @@ EXAM_MCQS = [
 def generate_exams_html():
     """Returns concise bilingual Arabic+English HTML solutions for 2026, 2025, 2024, and 2023 Final Exams."""
 
+    acl_2026_svg = render_linked_list_svg([
+        ("FileA", [("Prof. Smith", ["Own", "R", "W"]), ("TA1", ["R", "W"]), ("Student1", ["R"])]),
+        ("FileB", [("Student2", ["Own", "R", "W"]), ("Prof. Smith", ["R"])]),
+    ], accent="#fbbf24", head_fill="#332614")
+
+    cap_2026_svg = render_linked_list_svg([
+        ("Prof. Smith", [("FileA", ["Own", "R", "W"]), ("FileB", ["R"])]),
+        ("TA1", [("FileA", ["R", "W"])]),
+        ("Student1", [("FileA", ["R"])]),
+        ("Student2", [("FileB", ["Own", "R", "W"])]),
+    ], accent="#34d399", head_fill="#163026")
+
+    blp_svg = render_blp_svg()
+
+    acl_2025_svg = render_linked_list_svg([
+        ("Table1", [("Alice", ["Read", "Write"]), ("Bob", ["Read (col 3)"]), ("Charlie", ["Write"])]),
+        ("Table2", [("Alice", ["Read"]), ("Charlie", ["Read"])]),
+        ("Table3", [("Bob", ["Write"]), ("Charlie", ["Read"])]),
+    ], accent="#60a5fa", head_fill="#1b2b42")
+
+    rbac_2024_svg = render_rbac_hierarchy_svg()
+
     exam2026_header = """
     <div class="p-4 rounded-[var(--radius-card)] bg-ok-soft border border-ok/40 flex items-center justify-between"><div><h3 class="text-xl font-medium text-ink">Final Exam (10/01/2026), 50 Marks</h3>
         </div>
@@ -642,30 +828,51 @@ def generate_exams_html():
             <span class="text-xs text-ok bg-ok-soft px-3 py-1 rounded-[var(--radius-chip)] border border-ok/30">Topic: L5 Access Control &amp; WURD</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="space-y-4 text-xs">
             <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2" dir="ltr">
-                <strong class="text-cool block">A-1) Access Control Matrix (1 mark):</strong>
-                <table class="w-full text-xs border-collapse border border-rule-2 text-left">
-                    <thead><tr class="bg-paper-2 text-cool"><th class="p-1.5 border border-rule-2">User \\ File</th><th class="p-1.5 border border-rule-2">FileA</th><th class="p-1.5 border border-rule-2">FileB</th></tr></thead>
+                <strong class="text-cool block">A-1) Access Control Matrix (Slide 15 Format — Rows = Subjects, Columns = Objects) (1 mark):</strong>
+                <table class="w-full max-w-xl text-xs border-collapse border border-rule-2 text-center">
+                    <thead>
+                        <tr class="bg-cool-soft text-cool">
+                            <th class="p-2 border border-rule-2 text-left">Subject / Object</th>
+                            <th class="p-2 border border-rule-2">FileA</th>
+                            <th class="p-2 border border-rule-2">FileB</th>
+                        </tr>
+                    </thead>
                     <tbody class="text-ink-2">
-                        <tr><td class="p-1.5 border border-rule-2 font-bold text-ink">Prof. Smith</td><td class="p-1.5 border border-rule-2">Own, R, W</td><td class="p-1.5 border border-rule-2">R</td></tr>
-                        <tr><td class="p-1.5 border border-rule-2 font-bold text-ink">TA1</td><td class="p-1.5 border border-rule-2">R, W</td><td class="p-1.5 border border-rule-2">—</td></tr>
-                        <tr><td class="p-1.5 border border-rule-2 font-bold text-ink">Student1</td><td class="p-1.5 border border-rule-2">R</td><td class="p-1.5 border border-rule-2">—</td></tr>
-                        <tr><td class="p-1.5 border border-rule-2 font-bold text-ink">Student2</td><td class="p-1.5 border border-rule-2">—</td><td class="p-1.5 border border-rule-2">Own, R, W</td></tr>
+                        <tr>
+                            <td class="p-2 border border-rule-2 font-bold text-ink text-left bg-paper-2">Professor Smith</td>
+                            <td class="p-2 border border-rule-2 font-mono leading-tight">Own<br/>Read<br/>Write</td>
+                            <td class="p-2 border border-rule-2 font-mono">Read</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border border-rule-2 font-bold text-ink text-left bg-paper-2">TA1</td>
+                            <td class="p-2 border border-rule-2 font-mono leading-tight">Read<br/>Write</td>
+                            <td class="p-2 border border-rule-2 text-muted">—</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border border-rule-2 font-bold text-ink text-left bg-paper-2">Student1</td>
+                            <td class="p-2 border border-rule-2 font-mono">Read</td>
+                            <td class="p-2 border border-rule-2 text-muted">—</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border border-rule-2 font-bold text-ink text-left bg-paper-2">Student2</td>
+                            <td class="p-2 border border-rule-2 text-muted">—</td>
+                            <td class="p-2 border border-rule-2 font-mono leading-tight">Own<br/>Read<br/>Write</td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-1.5 font-mono" dir="ltr">
-                <strong class="text-accent block font-sans text-xs">A-2) Access Control List — ACL (Per Object) (1 mark):</strong>
-                <div class="text-ink-2"><strong>ACL(FileA):</strong> Prof. Smith:{Own,R,W}, TA1:{R,W}, Student1:{R}</div>
-                <div class="text-ink-2"><strong>ACL(FileB):</strong> Student2:{Own,R,W}, Prof. Smith:{R}</div>
-            </div>
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-1.5 font-mono" dir="ltr">
-                <strong class="text-ok block font-sans text-xs">A-3) Capability List (Per Subject) (1 mark):</strong>
-                <div class="text-ink-2"><strong>Cap(Prof. Smith):</strong> FileA:{Own,R,W}, FileB:{R}</div>
-                <div class="text-ink-2"><strong>Cap(TA1):</strong> FileA:{R,W}</div>
-                <div class="text-ink-2"><strong>Cap(Student1):</strong> FileA:{R}</div>
-                <div class="text-ink-2"><strong>Cap(Student2):</strong> FileB:{Own,R,W}</div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2" dir="ltr">
+                    <strong class="text-accent block">A-2) Access Control List — ACL (Slide 16 Linked-List Format: Per Object) (1 mark):</strong>
+                    """ + acl_2026_svg + """
+                </div>
+                <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2" dir="ltr">
+                    <strong class="text-ok block">A-3) Capability List (Slide 17 Linked-List Format: Per Subject) (1 mark):</strong>
+                    """ + cap_2026_svg + """
+                </div>
             </div>
         </div>
 
@@ -685,6 +892,7 @@ def generate_exams_html():
                 <strong class="en-inline text-cool">No Write Down:</strong> <span class="en-inline">Clearance(S) ≤ Class(O)</span> ·
                 الترتيب: <span class="en-inline font-mono text-accent">TS &gt; S &gt; C &gt; U</span>
             </p>
+            """ + blp_svg + """
             <div class="overflow-x-auto"><table class="w-full text-xs border-collapse border border-rule-2 text-left">
                     <thead>
                         <tr class="bg-paper-3 text-cool">
@@ -844,10 +1052,8 @@ def generate_exams_html():
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-1.5 font-mono"><strong class="text-accent block font-sans text-sm">(c) Access Control Lists, ACLs (3 marks):</strong>
-                <div class="text-ink-2"><strong>ACL(Table1):</strong> Alice: {Read, Write}, Bob: {Read (col 3)}, Charlie: {Write}</div>
-                <div class="text-ink-2"><strong>ACL(Table2):</strong> Alice: {Read}, Charlie: {Read}</div>
-                <div class="text-ink-2"><strong>ACL(Table3):</strong> Bob: {Write}, Charlie: {Read}</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-accent block font-sans text-sm">(c) Access Control Lists — ACLs (Slide 16 Linked-List Format) (3 marks):</strong>
+                """ + acl_2025_svg + """
             </div>
             <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-1.5 font-mono text-cool"><strong class="text-cool block font-sans text-sm">(d) SQL DCL Implementation (5 marks):</strong>
                 <div>GRANT SELECT, INSERT, UPDATE, DELETE ON Table1 TO Alice;</div>
@@ -1090,7 +1296,8 @@ def generate_exams_html():
             <span class="text-xs text-cool bg-cool-soft px-3 py-1 rounded-[var(--radius-chip)] border border-cool/30">Topic: L5 SQL DCL &amp; RBAC</span>
         </div>
 
-        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule font-mono text-xs text-cool space-y-3 overflow-x-auto" dir="ltr">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+            <div class="lg:col-span-2 p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule font-mono text-xs text-cool space-y-3 overflow-x-auto" dir="ltr">
             <div><span class="text-accent font-bold">-- a) Account A retrieves/modifies any relation except Instructor + WITH GRANT OPTION (Relation Level)</span><br/>
             GRANT SELECT, INSERT, UPDATE, DELETE ON Student, Course, Enrollment TO A WITH GRANT OPTION;</div>
 
@@ -1120,6 +1327,11 @@ def generate_exams_html():
             GRANT DepartmentHead TO B;<br/>
             GRANT Advisor TO C;<br/>
             GRANT TeachingStaff TO D;</div>
+        </div>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2">
+                <strong class="text-ok block text-xs">RBAC Role Hierarchy Diagram (Slide 32 Format):</strong>
+                """ + rbac_2024_svg + """
+            </div>
         </div>
 
         <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-ok/30 text-xs sm:text-sm ar-block space-y-1.5">

@@ -1,4 +1,19 @@
 # -*- coding: utf-8 -*-
+from data_previous_exams import render_linked_list_svg, render_blp_svg
+
+_LEC5_ACL_SVG = render_linked_list_svg([
+    ("File 1", [("A", ["Own", "R", "W"]), ("B", ["R"]), ("C", ["R", "W"])]),
+    ("File 2", [("B", ["Own", "R", "W"]), ("C", ["R"])]),
+    ("File 3", [("A", ["Own", "R", "W"]), ("B", ["W"])]),
+], accent="#60a5fa", head_fill="#1b2b42")
+
+_LEC5_CAP_SVG = render_linked_list_svg([
+    ("User A", [("File 1", ["Own", "R", "W"]), ("File 3", ["Own", "R", "W"])]),
+    ("User B", [("File 1", ["R"]), ("File 2", ["Own", "R", "W"]), ("File 3", ["W"])]),
+    ("User C", [("File 1", ["R", "W"]), ("File 2", ["R"])]),
+], accent="#34d399", head_fill="#163026")
+
+_LEC5_BLP_SVG = render_blp_svg()
 
 LEC5_DATA = {
     "id": "lec5",
@@ -178,27 +193,29 @@ LEC5_DATA = {
             <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-ok text-accent-ink text-xs font-bold shrink-0">3 Exam Patterns</span>
         </div>
 
-        <!-- Problem 1: DAC Matrix -> ACL & Drawbacks -->
-        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-3 ar-block text-xs sm:text-sm">
+        <!-- Problem 1: DAC Matrix -> ACL & Capability List (Slide 15–17 Format) -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-4 ar-block text-xs sm:text-sm">
             <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rule pb-2">
-                <h4 class="text-base font-bold text-cool">1. تحويل Access Control Matrix إلى ACLs + عيوب DAC — Final 2025 Q4</h4>
-                <span class="text-xs px-2.5 py-0.5 rounded bg-cool-soft text-cool border border-cool/30">15 Marks Pattern</span>
+                <h4 class="text-base font-bold text-cool">1. تمثيل Access Matrix و ACL و Capability List بشكل السلايدات — Final 2025 Q4 &amp; 2026 Q4</h4>
+                <span class="text-xs px-2.5 py-0.5 rounded bg-cool-soft text-cool border border-cool/30">Slides 15–17 Format</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="p-3 rounded bg-paper-3 border border-rule space-y-1.5">
-                    <strong class="text-accent block">الخطوة 1: استخراج الـ ACL (اقرأ الجدول عمود بعمود)</strong>
-                    <p class="text-ink-2 text-xs">لكل ملف/جدول (Column)، اكتب كل مستخدم وصلاحياته:
-                        <span class="en-inline font-mono text-cool block mt-1">ACL(Table1) = { Alice: {R, W}, Bob: {R(col3)}, Charlie: {W} }</span>
-                    </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="p-3 rounded bg-paper-3 border border-rule space-y-2" dir="ltr">
+                    <strong class="text-cool block text-xs">ACL (Per Object — Slide 16 Linked-List):</strong>
+                    """ + _LEC5_ACL_SVG + r"""
                 </div>
-                <div class="p-3 rounded bg-paper-3 border border-rule space-y-1.5">
-                    <strong class="text-bad block">الخطوة 2: عيوب DAC الـ 3 الأساسية</strong>
-                    <p class="text-ink-2 text-xs">
-                        1) عرضة لـ <strong>Trojan Horse</strong> (البرنامج يرث صلاحيات المستخدم).<br/>
-                        2) لا يمنع تسريب النسخ بعد القراءة (<strong>No Info Flow Control</strong>).<br/>
-                        3) صعوبة الإدارة والتدقيق مع كبر المصفوفة.
-                    </p>
+                <div class="p-3 rounded bg-paper-3 border border-rule space-y-2" dir="ltr">
+                    <strong class="text-ok block text-xs">Capability List (Per Subject — Slide 17 Linked-List):</strong>
+                    """ + _LEC5_CAP_SVG + r"""
                 </div>
+            </div>
+            <div class="p-3 rounded bg-paper-3 border border-rule space-y-1">
+                <strong class="text-bad block text-xs">عيوب DAC الـ 3 الأساسية:</strong>
+                <p class="text-ink-2 text-xs">
+                    1) عرضة لـ <strong>Trojan Horse</strong> (البرنامج يرث صلاحيات المستخدم) ·
+                    2) لا يمنع تسريب النسخ بعد القراءة (<strong>No Info Flow Control</strong>) ·
+                    3) صعوبة الإدارة والتدقيق مع كبر المصفوفة.
+                </p>
             </div>
         </div>
 
@@ -240,15 +257,20 @@ LEC5_DATA = {
                 <h4 class="text-base font-bold text-ok">3. طريقة حل جدول Bell-LaPadula (BLP / MAC) في ثواني</h4>
                 <span class="text-xs px-2.5 py-0.5 rounded bg-ok-soft text-ok border border-ok/30">WURD Rule</span>
             </div>
-            <div class="math-box text-xs sm:text-sm space-y-1.5" dir="ltr">
-                <div class="text-ink">Hierarchy: \(\text{TS} &gt; \text{S} &gt; \text{C} &gt; \text{U}\)</div>
-                <div class="text-cool"><strong>Simple Security (No Read Up):</strong> \(\text{Read Allowed} \iff \text{Clearance}(S) \ge \text{Class}(O)\)</div>
-                <div class="text-ok"><strong>*-Property (No Write Down):</strong> \(\text{Write Allowed} \iff \text{Clearance}(S) \le \text{Class}(O)\)</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                <div class="space-y-2">
+                    <div class="math-box text-xs sm:text-sm space-y-1.5" dir="ltr">
+                        <div class="text-ink">Hierarchy: \(\text{TS} &gt; \text{S} &gt; \text{C} &gt; \text{U}\)</div>
+                        <div class="text-cool"><strong>Simple Security (No Read Up):</strong> \(\text{Read Allowed} \iff \text{Clearance}(S) \ge \text{Class}(O)\)</div>
+                        <div class="text-ok"><strong>*-Property (No Write Down):</strong> \(\text{Write Allowed} \iff \text{Clearance}(S) \le \text{Class}(O)\)</div>
+                    </div>
+                    <p class="text-ink-2 text-xs">
+                        • مثال: مستخدم `TS` مع ملف `S` ← يقرأ (`TS ≥ S`) وممنوع يكتب (`TS > S`).<br/>
+                        • مثال: مستخدم `C` مع ملف `S` ← ممنوع يقرأ (`C < S`) ومسموح يكتب (`C ≤ S`, Blind Write).
+                    </p>
+                </div>
+                """ + _LEC5_BLP_SVG + r"""
             </div>
-            <p class="text-ink-2 text-xs">
-                • مثال: مستخدم `TS` مع ملف `S` ← يقرأ (`TS ≥ S`) وممنوع يكتب (`TS > S`).<br/>
-                • مثال: مستخدم `C` مع ملف `S` ← ممنوع يقرأ (`C < S`) ومسموح يكتب (`C ≤ S`, Blind Write).
-            </p>
         </div>
     </div>
     """,
