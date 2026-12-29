@@ -18,7 +18,7 @@ from data_lec7 import LEC7_DATA
 from data_lec8 import LEC8_DATA
 from data_lec9 import LEC9_DATA
 from data_lec10 import LEC10_DATA
-from data_previous_exams import EXAM_MCQS, EXAM_TF_2025, EXAM_TF_2024, generate_exams_html
+from data_previous_exams import EXAM_MCQS, EXAM_MCQS_2026, EXAM_TF_2025, EXAM_TF_2024, generate_exams_html
 
 LECTURES = [
     LEC1_DATA, LEC2_DATA, LEC3_DATA, LEC4_DATA, LEC5_DATA,
@@ -54,6 +54,7 @@ def icon_svg(name, cls="w-4 h-4 shrink-0"):
 def generate_html():
     lectures_json = json.dumps(LECTURES, ensure_ascii=False)
     exam_mcqs_json = json.dumps(EXAM_MCQS, ensure_ascii=False)
+    exam_mcqs_2026_json = json.dumps(EXAM_MCQS_2026, ensure_ascii=False)
     exam_tf_json = json.dumps(EXAM_TF_2025, ensure_ascii=False)
     exam_tf_2024_json = json.dumps(EXAM_TF_2024, ensure_ascii=False)
     exams_sections_html = generate_exams_html()
@@ -302,7 +303,7 @@ def generate_html():
 
                     <button type="button" onclick="switchToExams()" id="nav-btn-exams" class="lec-nav-btn whitespace-nowrap px-3 py-1.5 rounded-[var(--radius-pill)] text-xs font-medium transition-colors duration-150 text-ink bg-paper-2 hover:border-rule-2 border border-rule flex items-center gap-1.5">
                         {icon_svg("file", "w-3.5 h-3.5 text-ok")}
-                        <span>Solved Finals 25/24/23</span>
+                        <span>Solved Finals 26–23</span>
                     </button>
                 </div>
             </div>
@@ -532,7 +533,7 @@ def generate_html():
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                     <div>
                         <h2 class="text-2xl sm:text-3xl font-medium text-ink">
-                            Solved Final Exams (11/01/2025, 04/01/2024 &amp; 23/01/2023)
+                            Solved Final Exams (2026, 2025, 2024 &amp; 2023)
                         </h2>
                     </div>
                 </div>
@@ -541,19 +542,22 @@ def generate_html():
             <!-- Quick Jump Anchor Pills -->
             <div class="sticky top-28 z-[200] bg-paper-3 p-2.5 rounded-[var(--radius-card)] border border-rule flex flex-wrap items-center gap-2">
                 <span class="text-xs text-muted px-2 font-medium">Jump to:</span>
+                <a href="#exam2026-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-ok border border-rule transition-colors">2026 Q1: 10 MCQs</a>
+                <a href="#exam2026-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-ok border border-rule transition-colors">2026 Q2: Net/DDoS/ZTA</a>
+                <a href="#exam2026-q3" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-ok border border-rule transition-colors">2026 Q3: IDS Metrics</a>
+                <a href="#exam2026-q4" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-ok border border-rule transition-colors">2026 Q4: DAC &amp; BLP</a>
                 <a href="#exam2025-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q1: 10 T/F</a>
                 <a href="#exam2025-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q2: Auth Protocol</a>
                 <a href="#exam2025-q3" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q3: 62⁸ Rainbow</a>
                 <a href="#exam2025-q4" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q4: DB Matrix &amp; SQL</a>
-                <a href="#exam2023-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q1: 10 MCQs</a>
-                <a href="#exam2023-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-bad border border-rule transition-colors">2023 Q2–Q3 (مش علينا)</a>
-                <a href="#exam2023-q4" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q4: Schema SQL DCL</a>
-                <a href="#exam2023-q5" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q5: Auth Protocol</a>
                 <a href="#exam2024-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2024 Q1: 10 T/F</a>
                 <a href="#exam2024-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2024 Q2: 95⁸ SHA-512</a>
                 <a href="#exam2024-q3" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2024 Q3: Needham-Schroeder</a>
                 <a href="#exam2024-q4" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2024 Q4: SQL &amp; RBAC</a>
-                <a href="#exam-sec-blp" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-ok border border-rule transition-colors">Bonus: BLP Matrix</a>
+                <a href="#exam2023-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q1: 10 MCQs</a>
+                <a href="#exam2023-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-bad border border-rule transition-colors">2023 Q2–Q3 (مش علينا)</a>
+                <a href="#exam2023-q4" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q4: Schema SQL DCL</a>
+                <a href="#exam2023-q5" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q5: Auth Protocol</a>
             </div>
 
             {exams_sections_html}
@@ -581,6 +585,7 @@ def generate_html():
     <script>
         const LECTURES_DATA = {lectures_json};
         const EXAM_MCQS = {exam_mcqs_json};
+        const EXAM_MCQS_2026 = {exam_mcqs_2026_json};
         const EXAM_TF_2025 = {exam_tf_json};
         const EXAM_TF_2024 = {exam_tf_2024_json};
         const TOTAL_LEC_MCQS = LECTURES_DATA.reduce((sum, l) => sum + l.mcqs.length, 0);
@@ -604,12 +609,14 @@ def generate_html():
         const STORAGE_KEY_ANSWERS = 'cybertutor_v3_answers';
         const STORAGE_KEY_MASTERED = 'cybertutor_v3_mastered';
         const STORAGE_KEY_EXAM_MCQ = 'cybertutor_v3_exam_mcq';
+        const STORAGE_KEY_EXAM_MCQ_2026 = 'cybertutor_v3_exam_mcq_2026';
         const STORAGE_KEY_EXAM_TF = 'cybertutor_v3_exam_tf';
         const STORAGE_KEY_EXAM_TF_2024 = 'cybertutor_v3_exam_tf_2024';
 
         let userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY_ANSWERS) || '{{}}');
         let masteredCards = JSON.parse(localStorage.getItem(STORAGE_KEY_MASTERED) || '{{}}');
         let examMCQAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY_EXAM_MCQ) || '{{}}');
+        let examMCQ2026Answers = JSON.parse(localStorage.getItem(STORAGE_KEY_EXAM_MCQ_2026) || '{{}}');
         let examTFAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY_EXAM_TF) || '{{}}');
         let examTF2024Answers = JSON.parse(localStorage.getItem(STORAGE_KEY_EXAM_TF_2024) || '{{}}');
 
@@ -701,6 +708,7 @@ def generate_html():
             renderExamTF();
             renderExamTF2024();
             renderExamMCQs();
+            renderExamMCQs2026();
             renderMath(document.getElementById('view-exams'));
             updateAllStats();
             window.scrollTo({{ top: 0, behavior: 'smooth' }});
@@ -1335,15 +1343,15 @@ def generate_html():
             renderExamTF2024();
         }}
 
-        function renderExamMCQs() {{
-            const container = document.getElementById('examMCQContainer');
+        function renderMCQSection(items, containerId, badgeId, answersObj, labelPrefix, selectFn, retryFn) {{
+            const container = document.getElementById(containerId);
             if (!container) return;
             container.innerHTML = '';
 
-            EXAM_MCQS.forEach((mcq, idx) => {{
-                const answeredData = examMCQAnswers[idx];
+            items.forEach((mcq, idx) => {{
+                const answeredData = answersObj[idx];
                 const card = document.createElement('div');
-                card.id = `exam_mcq_card_${{idx}}`;
+                card.id = `${{containerId}}_card_${{idx}}`;
                 card.className = "p-5 rounded-[var(--radius-card)] bg-paper-3 border border-rule transition-colors duration-200";
 
                 const letters = ['A', 'B', 'C', 'D'];
@@ -1369,7 +1377,7 @@ def generate_html():
                     }}
 
                     optionsHtml += `
-                        <div onclick="handleExamMCQSelect(${{idx}}, '${{letter}}')"
+                        <div onclick="${{selectFn}}(${{idx}}, '${{letter}}')"
                              class="option-card p-3 rounded-[var(--radius-pill)] border ${{cardStyle}} ${{cursorStyle}} flex items-center gap-3 text-xs sm:text-sm select-none">
                             ${{badgeHtml}}
                             <span class="flex-1">${{optText}}</span>
@@ -1390,7 +1398,7 @@ def generate_html():
                                     <span>${{isCorrect ? 'Correct Answer.' : 'Incorrect.'}}</span>
                                     <span class="measured">(Official Answer: [${{mcq.ans}}])</span>
                                 </span>
-                                <button type="button" onclick="retryExamMCQ(${{idx}})" class="text-xs text-muted hover:text-ink underline">
+                                <button type="button" onclick="${{retryFn}}(${{idx}})" class="text-xs text-muted hover:text-ink underline">
                                     Try Again
                                 </button>
                             </div>
@@ -1406,7 +1414,7 @@ def generate_html():
                     <div class="flex items-start justify-between gap-3 mb-2">
                         <div class="flex items-center gap-2">
                             <span class="px-2 py-0.5 rounded-[var(--radius-chip)] bg-paper-2 border border-rule measured text-xs font-semibold text-accent">
-                                2023 Q1 (${{mcq.id}})
+                                ${{labelPrefix}} (${{mcq.id}})
                             </span>
                             <span class="text-xs text-muted">${{mcq.concept}}</span>
                         </div>
@@ -1422,8 +1430,26 @@ def generate_html():
                 container.appendChild(card);
             }});
 
-            updateExamMCQScoreBadge();
+            let answered = 0;
+            let correct = 0;
+            items.forEach((_, idx) => {{
+                const a = answersObj[idx];
+                if (a) {{
+                    answered++;
+                    if (a.isCorrect) correct++;
+                }}
+            }});
+            const el = document.getElementById(badgeId);
+            if (el) el.innerText = `${{correct}} / ${{items.length}} Correct (${{answered}}/${{items.length}} Solved)`;
             renderMath(container);
+        }}
+
+        function renderExamMCQs() {{
+            renderMCQSection(EXAM_MCQS, 'examMCQContainer', 'examMCQScoreBadge', examMCQAnswers, '2023 Q1', 'handleExamMCQSelect', 'retryExamMCQ');
+        }}
+
+        function renderExamMCQs2026() {{
+            renderMCQSection(EXAM_MCQS_2026, 'examMCQ2026Container', 'examMCQ2026ScoreBadge', examMCQ2026Answers, '2026 Q1', 'handleExamMCQ2026Select', 'retryExamMCQ2026');
         }}
 
         function handleExamMCQSelect(idx, selectedLetter) {{
@@ -1447,18 +1473,25 @@ def generate_html():
             renderExamMCQs();
         }}
 
-        function updateExamMCQScoreBadge() {{
-            let answered = 0;
-            let correct = 0;
-            EXAM_MCQS.forEach((_, idx) => {{
-                const a = examMCQAnswers[idx];
-                if (a) {{
-                    answered++;
-                    if (a.isCorrect) correct++;
-                }}
+        function handleExamMCQ2026Select(idx, selectedLetter) {{
+            const mcq = EXAM_MCQS_2026[idx];
+            examMCQ2026Answers[idx] = {{ ans: selectedLetter, isCorrect: selectedLetter === mcq.ans }};
+            localStorage.setItem(STORAGE_KEY_EXAM_MCQ_2026, JSON.stringify(examMCQ2026Answers));
+            renderExamMCQs2026();
+        }}
+
+        function retryExamMCQ2026(idx) {{
+            delete examMCQ2026Answers[idx];
+            localStorage.setItem(STORAGE_KEY_EXAM_MCQ_2026, JSON.stringify(examMCQ2026Answers));
+            renderExamMCQs2026();
+        }}
+
+        function revealAllExamMCQ2026Solutions() {{
+            EXAM_MCQS_2026.forEach((mcq, idx) => {{
+                examMCQ2026Answers[idx] = {{ ans: mcq.ans, isCorrect: true }};
             }});
-            const el = document.getElementById('examMCQScoreBadge');
-            if (el) el.innerText = `${{correct}} / ${{EXAM_MCQS.length}} Correct (${{answered}}/${{EXAM_MCQS.length}} Solved)`;
+            localStorage.setItem(STORAGE_KEY_EXAM_MCQ_2026, JSON.stringify(examMCQ2026Answers));
+            renderExamMCQs2026();
         }}
 
         function updateAllStats() {{

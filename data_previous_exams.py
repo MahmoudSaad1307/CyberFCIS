@@ -153,6 +153,169 @@ EXAM_TF_2024 = [
     }
 ]
 
+EXAM_MCQS_2026 = [
+    {
+        "id": "1",
+        "q": "After a ransomware attack, the IT team wipes the infected servers and restores data from a clean offline backup. This action describes which type of control?",
+        "options": [
+            "Compensating Controls",
+            "Detective Controls",
+            "Corrective Controls",
+            "Preventative Controls"
+        ],
+        "ans": "C",
+        "concept": "L1, Security Control Functions",
+        "explanation": (
+            "<strong>الإجابة الصحيحة: (C) <span class='en-inline'>Corrective Controls</span></strong><br>"
+            "الضوابط التصحيحية (<span class='en-inline'>Corrective Controls</span>) بتشتغل <strong>بعد</strong> وقوع الحادث لاستعادة النظام والبيانات للوضع الطبيعي (مثل مسح السيرفرات المصابة واسترجاع نسخة <span class='en-inline'>Backup</span> نظيفة)."
+        )
+    },
+    {
+        "id": "2",
+        "q": "Firewalls and IDS/IPS are considered:",
+        "options": [
+            "Physical controls",
+            "Operational controls",
+            "Managerial controls",
+            "Technical Controls"
+        ],
+        "ans": "D",
+        "concept": "L1, Security Control Categories",
+        "explanation": (
+            "<strong>الإجابة الصحيحة: (D) <span class='en-inline'>Technical Controls</span></strong><br>"
+            "الـ <span class='en-inline'>Firewalls</span> والـ <span class='en-inline'>IDS/IPS</span> والتشفير هي ضوابط تقنية (<span class='en-inline'>Technical / Logical Controls</span>) تُطبق عبر الهاردوير أو السوفتوير."
+        )
+    },
+    {
+        "id": "3",
+        "q": "Compliance risk occurs when:",
+        "options": [
+            "Customers are dissatisfied",
+            "An organization breaks legal or regulatory requirements",
+            "Operations are slowed down",
+            "Strategic goals are not met"
+        ],
+        "ans": "B",
+        "concept": "L1 / L2, Risk Categories",
+        "explanation": (
+            "<strong>الإجابة الصحيحة: (B) <span class='en-inline'>An organization breaks legal or regulatory requirements</span></strong><br>"
+            "<span class='en-inline'>Compliance Risk</span> معناه مخاطر مخالفة القوانين أو اللوائح التنظيمية (مثل <span class='en-inline'>GDPR, HIPAA, PCI-DSS</span>)."
+        )
+    },
+    {
+        "id": "4",
+        "q": "Which type of virus creates copies during replication that are functionally the same but have different bit patterns to evade detection?",
+        "options": [
+            "Macro virus",
+            "Encrypted virus",
+            "Polymorphic virus",
+            "Metamorphic virus"
+        ],
+        "ans": "C",
+        "concept": "L7, Virus Concealment Strategies",
+        "explanation": (
+            "<strong>الإجابة الصحيحة: (C) <span class='en-inline'>Polymorphic virus</span></strong><br>"
+            "الـ <span class='en-inline'>Polymorphic Virus</span> يغيّر شكل الكود (<span class='en-inline'>bit patterns</span>) في كل نسخة لتجنب الـ <span class='en-inline'>Signature</span> مع بقاء الوظيفة كما هي، بينما <span class='en-inline'>Metamorphic</span> يعيد كتابة هيكلة الكود نفسه في كل جيل."
+        )
+    },
+    {
+        "id": "5",
+        "q": "Password spraying targets:",
+        "options": [
+            "One user",
+            "All users with one password",
+            "Only admin accounts",
+            "Many users; using many random passwords"
+        ],
+        "ans": "B",
+        "concept": "L4, Password Attacks",
+        "explanation": (
+            "<strong>الإجابة الصحيحة: (B) <span class='en-inline'>All users with one password</span></strong><br>"
+            "هجوم <span class='en-inline'>Password Spraying</span> يجرب باسورد واحد (أو عدد قليل من الباسوردات الشائعة) على <strong>كل الحسابات</strong> لتفادي قفل الحساب (<span class='en-inline'>Account Lockout</span>)."
+        )
+    },
+    {
+        "id": "6",
+        "q": "Remote user authentication is more complex because of:",
+        "options": [
+            "Higher computational costs",
+            "Higher communication costs",
+            "Specialized hardware",
+            "Additional threats like eavesdropping and replay"
+        ],
+        "ans": "D",
+        "concept": "L4, Remote User Authentication",
+        "explanation": (
+            "<strong>الإجابة الصحيحة: (D) <span class='en-inline'>Additional threats like eavesdropping and replay</span></strong><br>"
+            "المصادقة عن بُعد عبر الشبكة تضيف مخاطر التنصت (<span class='en-inline'>Eavesdropping</span>) وإعادة الإرسال (<span class='en-inline'>Replay Attacks</span>) والـ <span class='en-inline'>MITM</span>."
+        )
+    },
+    {
+        "id": "7",
+        "q": "A suppress-replay attack occurs when:",
+        "options": [
+            "Nonce is predictable",
+            "Timestamp becomes valid at a later time",
+            "Ticket expires",
+            "Sequence number resets"
+        ],
+        "ans": "B",
+        "concept": "L4, Suppress-Replay Attack",
+        "explanation": (
+            "<strong>الإجابة الصحيحة: (B) <span class='en-inline'>Timestamp becomes valid at a later time</span></strong><br>"
+            "في هجوم <span class='en-inline'>Suppress-Replay</span>، إذا كانت ساعة المرسل متقدمة عن ساعة المستقبل، يلتقط المهاجم رسالة/تذكرة بـ <span class='en-inline'>Timestamp</span> مستقبلي ويعيد إرسالها لاحقاً عندما يصبح هذا الوقت صالحاً."
+        )
+    },
+    {
+        "id": "8",
+        "q": "In Kerberos, Ticket-Granting Ticket (TGT) is issued by:",
+        "options": [
+            "Authentication Server (AS)",
+            "Client",
+            "Application Server",
+            "Ticket Granting Server (TGS)"
+        ],
+        "ans": "A",
+        "concept": "L4, Kerberos Architecture",
+        "explanation": (
+            "<strong>الإجابة الصحيحة: (A) <span class='en-inline'>Authentication Server (AS)</span></strong><br>"
+            "الـ <span class='en-inline'>Authentication Server (AS)</span> هو اللي بيصدر الـ <strong class='en-inline'>TGT</strong>، وبعدها العميل يقدمه للـ <span class='en-inline'>TGS</span> عشان ياخد <span class='en-inline'>Service Ticket</span>."
+        )
+    },
+    {
+        "id": "9",
+        "q": "Which term describes the malicious act of displaying unwanted advertisements on a user's device, often bundled with free software?",
+        "options": [
+            "Adware",
+            "Bloatware",
+            "Malvertising",
+            "Ransomware"
+        ],
+        "ans": "A",
+        "concept": "L7, Malware Types (Adware vs Malvertising)",
+        "explanation": (
+            "<strong>الإجابة الصحيحة: (A) <span class='en-inline'>Adware</span></strong><br>"
+            "الـ <span class='en-inline'>Adware</span> برنامج يعرض إعلانات مزعجة على جهاز المستخدم وغالباً ينزل مدمجاً مع البرامج المجانية (<span class='en-inline'>Freeware</span>). أما <span class='en-inline'>Malvertising</span> فهو حقن إعلانات خبيثة داخل مواقع ويب شرعية."
+        )
+    },
+    {
+        "id": "10",
+        "q": "Which social engineering attack involves an attacker leveraging a made-up scenario to extract credentials or cause an action?",
+        "options": [
+            "Pharming",
+            "Whaling",
+            "Pretexting",
+            "Watering Hole"
+        ],
+        "ans": "C",
+        "concept": "L6, Social Engineering (Pretexting)",
+        "explanation": (
+            "<strong>الإجابة الصحيحة: (C) <span class='en-inline'>Pretexting</span></strong><br>"
+            "الـ <span class='en-inline'>Pretexting</span> معناه تأليف قصة أو سيناريو وهمي (<span class='en-inline'>made-up scenario</span>) لإقناع الضحية بإعطاء معلومات سرية أو تنفيذ إجراء."
+        )
+    }
+]
+
 EXAM_MCQS = [
     {
         "id": "i",
@@ -320,7 +483,240 @@ EXAM_MCQS = [
 
 
 def generate_exams_html():
-    """Returns concise bilingual Arabic+English HTML solutions for both Final Exams + BLP bonus."""
+    """Returns concise bilingual Arabic+English HTML solutions for 2026, 2025, 2024, and 2023 Final Exams."""
+
+    exam2026_header = """
+    <div class="p-4 rounded-[var(--radius-card)] bg-ok-soft border border-ok/40 flex items-center justify-between"><div><h3 class="text-xl font-medium text-ink">Final Exam (10/01/2026), 50 Marks</h3>
+        </div>
+        <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-ok text-accent-ink text-xs font-bold">4 Questions</span>
+    </div>
+    """
+
+    # 2026 Q1: 10 MCQs
+    exam2026_q1 = """
+    <div id="exam2026-q1" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-rule pb-4"><div><span class="px-2.5 py-0.5 rounded bg-ok-soft border border-ok/40 text-ok text-xs font-semibold">Final 2026, Question 1 (10 Marks)</span>
+                <h4 class="text-xl font-bold text-ink mt-1">10 Official MCQs (1 to 10) with Arabic+English Explanations</h4>
+            </div>
+            <div class="flex items-center gap-2"><span id="examMCQ2026ScoreBadge" class="px-3 py-1 rounded-[var(--radius-chip)] bg-ok-soft text-ok border border-ok/40 text-xs font-bold">0 / 10 Solved</span>
+                <button onclick="revealAllExamMCQ2026Solutions()" class="px-3 py-1 rounded-[var(--radius-pill)] bg-paper-3 hover:bg-rule text-xs text-cool border border-rule-2">Reveal All Answers</button>
+            </div>
+        </div>
+        <div id="examMCQ2026Container" class="space-y-4"></div>
+    </div>
+    """
+
+    # 2026 Q2: Network & Wireless Incidents + DDoS + Zero Trust
+    exam2026_q2 = """
+    <div id="exam2026-q2" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-ok-soft border border-ok/40 text-ok text-xs font-bold">Final 2026, Question 2 (13 Marks)</span>
+                <h4 class="text-lg font-bold text-ink mt-1">Network/Wireless Incidents, DDoS Comparison &amp; Zero-Trust Architecture</h4>
+            </div>
+            <span class="text-xs text-ok bg-ok-soft px-3 py-1 rounded-[var(--radius-chip)] border border-ok/30">Topic: L9 &amp; L10 Network Security</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm ar-block">
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2">
+                <strong class="text-cool block">I-A) Identify Incidents A, B, and C (3 marks):</strong>
+                <ul class="space-y-1.5 text-ink-2">
+                    <li>• <strong class="text-accent en-inline">Incident A:</strong> <span class="en-inline">Deauthentication Attack (Wireless DoS)</span> — إرسال إطارات فصل مزورة.</li>
+                    <li>• <strong class="text-accent en-inline">Incident B:</strong> <span class="en-inline">DNS Cache Poisoning (DNS Spoofing)</span> — تلويث ذاكرة الـ DNS لتحويل المستخدمين لموقع مزيف.</li>
+                    <li>• <strong class="text-accent en-inline">Incident C:</strong> <span class="en-inline">MAC Flooding (CAM Table Overflow)</span> — إغراق جدول الـ Switch لتحويله إلى Hub.</li>
+                </ul>
+            </div>
+
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2">
+                <strong class="text-accent block">I-B) How Incidents A &amp; C work &amp; Why Dangerous (4 marks):</strong>
+                <p class="text-ink-2 text-xs">
+                    <strong class="text-cool en-inline">Incident A (Deauth Attack):</strong> إطارات الإدارة في Wi-Fi غير موثقة (بدون <span class="en-inline">802.11w/PMF</span>)، فالمهاجم ينتحل MAC الـ AP ويرسل <span class="en-inline">Deauth frames</span> لفصل الموظفين. <strong>خطورتها:</strong> تعطيل العمل (<span class="en-inline">DoS</span>)، وغالباً تُستخدم كخطوة أولى لهجوم <strong class="en-inline text-bad">Evil Twin</strong> لإجبار الضحية على الاتصال بشبكة مزيفة وسرقة بياناته.<br/><br/>
+                    <strong class="text-cool en-inline">Incident C (MAC Flooding):</strong> يغمر المهاجم الـ Switch بآلاف الإطارات بعناوين <span class="en-inline">Source MAC</span> وهمية حتى يمتلئ جدول الـ <span class="en-inline">CAM Table</span>، فيتحول الـ Switch لـ <span class="en-inline">Hub Mode (Fail-open)</span> ويبث كل الترافيك لكل المنافذ. <strong>خطورتها:</strong> تمكين المهاجم من <strong class="en-inline text-bad">Sniffing</strong> كل بيانات قسم المحاسبة الحساسة بسهولة.
+                </p>
+            </div>
+        </div>
+
+        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 text-xs sm:text-sm ar-block">
+            <strong class="text-cool block">II) Comparison of DDoS Attacks (3 marks):</strong>
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse border border-rule-2 text-left" dir="ltr">
+                    <thead>
+                        <tr class="bg-paper-2 text-cool">
+                            <th class="p-2 border border-rule-2">Attack</th>
+                            <th class="p-2 border border-rule-2">Mechanism</th>
+                            <th class="p-2 border border-rule-2">Target</th>
+                            <th class="p-2 border border-rule-2">Impact on Victim</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-ink-2">
+                        <tr>
+                            <td class="p-2 border border-rule-2 font-bold text-ink">SYN Flood</td>
+                            <td class="p-2 border border-rule-2">Sends massive spoofed TCP <code class="text-cool">SYN</code> packets without completing the 3-way handshake (<code class="text-cool">ACK</code>).</td>
+                            <td class="p-2 border border-rule-2">Layer 4 (Transport) / Server TCP backlog queue.</td>
+                            <td class="p-2 border border-rule-2">Exhausts half-open connection table; legitimate users cannot connect.</td>
+                        </tr>
+                        <tr class="bg-paper-2">
+                            <td class="p-2 border border-rule-2 font-bold text-ink">DNS Amplification</td>
+                            <td class="p-2 border border-rule-2">Sends small spoofed DNS queries (victim IP as source) to open resolvers, reflecting huge responses.</td>
+                            <td class="p-2 border border-rule-2">Network Bandwidth / Link capacity (Layers 3–4/7 reflectors).</td>
+                            <td class="p-2 border border-rule-2">Massive volumetric traffic saturates and chokes victim's incoming bandwidth.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2 border border-rule-2 font-bold text-ink">HTTP Flood</td>
+                            <td class="p-2 border border-rule-2">Botnet sends high-rate valid-looking <code class="text-cool">HTTP GET/POST</code> requests.</td>
+                            <td class="p-2 border border-rule-2">Layer 7 (Application) / Web &amp; DB servers.</td>
+                            <td class="p-2 border border-rule-2">Exhausts server CPU, worker threads, and database connections.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-ok/30 text-xs sm:text-sm ar-block space-y-1.5">
+            <strong class="text-ok block">III) Zero-Trust Architecture (ZTA) vs. Traditional Perimeter Security (3 marks):</strong>
+            <p class="text-ink-2 text-xs">
+                • <strong class="en-inline text-cool">Zero-Trust Architecture:</strong> يقوم على مبدأ <strong class="en-inline">"Never trust, always verify"</strong> + <span class="en-inline">Least Privilege</span> + <span class="en-inline">Micro-segmentation</span>. كل مستخدم وجهاز وطلب (حتى من داخل الشبكة) لازم يتم التحقق من هويته وحالته وصلاحيته في كل مرة.<br/>
+                • <strong class="en-inline text-accent">Difference from Perimeter Security:</strong> الأمان التقليدي ("القلعة والخندق") بيثق تلقائياً في أي جهاز داخل الـ <span class="en-inline">Firewall/VPN</span>، فلو اخترق المهاجم جهازاً واحداً يقدر يتحرك أفقياً (<span class="en-inline">Lateral Movement</span>). أما <span class="en-inline">ZTA</span> فيلغي الثقة المبنية على الموقع الشبكي تماماً.
+            </p>
+        </div>
+    </div>
+    """
+
+    # 2026 Q3: IDS Confusion Matrix + Inline vs Out-of-band + Attack ID
+    exam2026_q3 = r"""
+    <div id="exam2026-q3" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-ok-soft border border-ok/40 text-ok text-xs font-bold">Final 2026, Question 3 (15 Marks)</span>
+                <h4 class="text-lg font-bold text-ink mt-1">IDS Evaluation Metrics (Confusion Matrix), Deployment Modes &amp; Attack Identification</h4>
+            </div>
+            <span class="text-xs text-ok bg-ok-soft px-3 py-1 rounded-[var(--radius-chip)] border border-ok/30">Topic: L6, L7 &amp; L10 IDS</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block">
+                <strong class="text-cool block">I-A) Metrics &amp; Formulas (4 marks):</strong>
+                <div class="text-xs text-ink-2">من الجدول: \(TP = 380,\; FN = 20,\; FP = 4{,}500,\; TN = 495{,}100,\; N = 500{,}000\)</div>
+                <div class="math-box text-xs text-ink space-y-1.5" dir="ltr">
+                    <div>$$\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN} = \frac{380 + 495{,}100}{500{,}000} = \mathbf{99.10\%}$$</div>
+                    <div class="text-bad">$$\text{Precision} = \frac{TP}{TP + FP} = \frac{380}{380 + 4{,}500} = \frac{380}{4{,}880} \approx \mathbf{7.79\%}$$</div>
+                    <div class="text-ok">$$\text{Recall (TPR)} = \frac{TP}{TP + FN} = \frac{380}{380 + 20} = \frac{380}{400} = \mathbf{95.00\%}$$</div>
+                    <div>$$\text{FPR} = \frac{FP}{FP + TN} = \frac{4{,}500}{4{,}500 + 495{,}100} = \frac{4{,}500}{499{,}600} \approx \mathbf{0.90\%}$$</div>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-3 ar-block">
+                <div>
+                    <strong class="text-bad block">I-B) Why Accuracy is misleading? (2 marks):</strong>
+                    <p class="text-ink-2 text-xs">
+                        بسبب عدم توازن البيانات الشديد (<strong class="en-inline">Class Imbalance / Base-Rate Fallacy</strong>): \(99.92\%\) من الأحداث سليمة (\(499{,}600 / 500{,}000\)) و \(0.08\%\) فقط هجمات. حتى نظام فاشل يتنبأ بـ "سليم" دائماً سيحصل على \(99.92\%\) دقة بدون اكتشاف أي هجوم!
+                    </p>
+                </div>
+                <div>
+                    <strong class="text-ok block">I-C) More realistic metrics? (2 marks):</strong>
+                    <p class="text-ink-2 text-xs">
+                        <strong class="en-inline text-cool">Precision</strong> (تكشف أن \(7.79\%\) فقط من التنبيهات حقيقية و \(92.2\%\) إنذارات كاذبة \(\to\) <span class="en-inline">Alert Fatigue</span>) و <strong class="en-inline text-ok">Recall</strong> (تكشف نسبة الهجمات المكتشفة \(95\%\))، أو دمجهما في <strong class="en-inline">F1-Score</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm ar-block">
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-1.5">
+                <strong class="text-cool block">I-D) Inline vs. Out-of-Band Deployment Mode (3 marks):</strong>
+                <p class="text-ink-2 text-xs">
+                    • <strong class="en-inline text-accent">Inline (IPS Mode):</strong> يوضع مباشرة في مسار الترافيك؛ يقدر <strong>يمنع/يحذف</strong> الهجمات لحظياً، لكنه يضيف تأخير (<span class="en-inline">Latency</span>) وقد يوقف الشبكة لو تعطل (<span class="en-inline">Single Point of Failure</span>) أو لو حصل <span class="en-inline">False Positive</span>.<br/>
+                    • <strong class="en-inline text-cool">Out-of-Band (Passive/IDS Mode):</strong> يستلم نسخة من الترافيك عبر <span class="en-inline">SPAN / TAP</span>؛ لا يسبب تأخيراً ولا يعطل الشبكة، لكنه <strong>ينبّه فقط</strong> ولا يستطيع حجب الهجمة لحظياً.
+                </p>
+            </div>
+
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2">
+                <strong class="text-accent block">II) Attack Type Identification (4 marks):</strong>
+                <p class="text-ink-2 text-xs">
+                    • <strong class="text-cool">A) CEO wire transfer email (2 marks):</strong> <strong class="en-inline text-accent">Whaling</strong> (نوع مخصص من <span class="en-inline">Spear Phishing / BEC</span> يستهدف كبار التنفيذيين مثل الـ CEO).<br/>
+                    • <strong class="text-cool">B) Fake PDF reader capturing screenshots &amp; keystrokes (2 marks):</strong> <strong class="en-inline text-bad">Trojan Horse</strong> (يعمل كبرنامج شرعي ظاهرياً، لا يتكاثر تلقائياً بل يحتاج تشغيل المستخدم، وينفذ بالخفاء حمولة <span class="en-inline">Spyware / Keylogger / RAT</span>).
+                </p>
+            </div>
+        </div>
+    </div>
+    """
+
+    # 2026 Q4: University File System DAC + BLP 8-Row Table
+    exam2026_q4 = """
+    <div id="exam2026-q4" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-ok/40 space-y-5"><div id="exam-sec-blp" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-ok-soft border border-ok/40 text-ok text-xs font-bold">Final 2026, Question 4 (12 Marks)</span>
+                <h4 class="text-lg font-bold text-ink mt-1">University File System: DAC (Matrix / ACL / Capability List) &amp; Bell-LaPadula (MAC)</h4>
+            </div>
+            <span class="text-xs text-ok bg-ok-soft px-3 py-1 rounded-[var(--radius-chip)] border border-ok/30">Topic: L5 Access Control &amp; WURD</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2" dir="ltr">
+                <strong class="text-cool block">A-1) Access Control Matrix (1 mark):</strong>
+                <table class="w-full text-xs border-collapse border border-rule-2 text-left">
+                    <thead><tr class="bg-paper-2 text-cool"><th class="p-1.5 border border-rule-2">User \\ File</th><th class="p-1.5 border border-rule-2">FileA</th><th class="p-1.5 border border-rule-2">FileB</th></tr></thead>
+                    <tbody class="text-ink-2">
+                        <tr><td class="p-1.5 border border-rule-2 font-bold text-ink">Prof. Smith</td><td class="p-1.5 border border-rule-2">Own, R, W</td><td class="p-1.5 border border-rule-2">R</td></tr>
+                        <tr><td class="p-1.5 border border-rule-2 font-bold text-ink">TA1</td><td class="p-1.5 border border-rule-2">R, W</td><td class="p-1.5 border border-rule-2">—</td></tr>
+                        <tr><td class="p-1.5 border border-rule-2 font-bold text-ink">Student1</td><td class="p-1.5 border border-rule-2">R</td><td class="p-1.5 border border-rule-2">—</td></tr>
+                        <tr><td class="p-1.5 border border-rule-2 font-bold text-ink">Student2</td><td class="p-1.5 border border-rule-2">—</td><td class="p-1.5 border border-rule-2">Own, R, W</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-1.5 font-mono" dir="ltr">
+                <strong class="text-accent block font-sans text-xs">A-2) Access Control List — ACL (Per Object) (1 mark):</strong>
+                <div class="text-ink-2"><strong>ACL(FileA):</strong> Prof. Smith:{Own,R,W}, TA1:{R,W}, Student1:{R}</div>
+                <div class="text-ink-2"><strong>ACL(FileB):</strong> Student2:{Own,R,W}, Prof. Smith:{R}</div>
+            </div>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-1.5 font-mono" dir="ltr">
+                <strong class="text-ok block font-sans text-xs">A-3) Capability List (Per Subject) (1 mark):</strong>
+                <div class="text-ink-2"><strong>Cap(Prof. Smith):</strong> FileA:{Own,R,W}, FileB:{R}</div>
+                <div class="text-ink-2"><strong>Cap(TA1):</strong> FileA:{R,W}</div>
+                <div class="text-ink-2"><strong>Cap(Student1):</strong> FileA:{R}</div>
+                <div class="text-ink-2"><strong>Cap(Student2):</strong> FileB:{Own,R,W}</div>
+            </div>
+        </div>
+
+        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule text-xs sm:text-sm ar-block space-y-1">
+            <strong class="text-cool block">B) Model Name, Advantages &amp; Disadvantages (3 marks):</strong>
+            <p class="text-ink-2 text-xs">
+                • <strong>النموذج:</strong> <strong class="en-inline text-ink">Discretionary Access Control (DAC)</strong>.<br/>
+                • <strong>المميزات:</strong> مرن وبسيط وسهل الإدارة؛ مالك الملف هو من يمنح ويسحب الصلاحيات مباشرة.<br/>
+                • <strong>العيوب:</strong> عرضة لهجوم <span class="en-inline">Trojan Horse</span> (البرنامج يرث صلاحيات المستخدم)، ولا يمنع تسريب البيانات بعد قراءتها (<span class="en-inline">No Information Flow Control</span>).
+            </p>
+        </div>
+
+        <div class="space-y-3">
+            <p class="ar-block text-xs sm:text-sm text-ink-2">
+                <strong>C-1) Bell-LaPadula (MAC / WURD) 8-Row Table (4 marks):</strong>
+                <strong class="en-inline text-cool">No Read Up:</strong> <span class="en-inline">Clearance(S) ≥ Class(O)</span> ·
+                <strong class="en-inline text-cool">No Write Down:</strong> <span class="en-inline">Clearance(S) ≤ Class(O)</span> ·
+                الترتيب: <span class="en-inline font-mono text-accent">TS &gt; S &gt; C &gt; U</span>
+            </p>
+            <div class="overflow-x-auto"><table class="w-full text-xs border-collapse border border-rule-2 text-left">
+                    <thead>
+                        <tr class="bg-paper-3 text-cool">
+                            <th class="p-2 border border-rule-2">User (Clearance)</th>
+                            <th class="p-2 border border-rule-2">File (Class.)</th>
+                            <th class="p-2 border border-rule-2">READ allowed?</th>
+                            <th class="p-2 border border-rule-2">WRITE allowed?</th>
+                            <th class="p-2 border border-rule-2">Justification (BLP Rules)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800">
+                        <tr><td class="p-2 text-ink font-bold">Prof. Smith (TS)</td><td class="p-2">FileA (S)</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 text-bad font-bold">Denied</td><td class="p-2 ar-block text-ink-2 font-sans">TS ≥ S يقرأ، لكن ممنوع Write Down (TS &gt; S)</td></tr>
+                        <tr class="bg-paper-3"><td class="p-2 text-ink font-bold">Prof. Smith (TS)</td><td class="p-2">FileB (C)</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 text-bad font-bold">Denied</td><td class="p-2 ar-block text-ink-2 font-sans">TS ≥ C يقرأ، لكن ممنوع Write Down (TS &gt; C)</td></tr>
+                        <tr><td class="p-2 text-ink font-bold">TA1 (S)</td><td class="p-2">FileA (S)</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 ar-block text-ink-2 font-sans">نفس المستوى (S = S) يسمح بالقراءة والكتابة</td></tr>
+                        <tr class="bg-paper-3"><td class="p-2 text-ink font-bold">TA1 (S)</td><td class="p-2">FileB (C)</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 text-bad font-bold">Denied</td><td class="p-2 ar-block text-ink-2 font-sans">S ≥ C يقرأ، وممنوع Write Down (S &gt; C)</td></tr>
+                        <tr><td class="p-2 text-ink font-bold">Student1 (C)</td><td class="p-2">FileA (S)</td><td class="p-2 text-bad font-bold">Denied</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 ar-block text-ink-2 font-sans">ممنوع Read Up (C &lt; S)، مسموح Write Up (Blind write)</td></tr>
+                        <tr class="bg-paper-3"><td class="p-2 text-ink font-bold">Student1 (C)</td><td class="p-2">FileB (C)</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 ar-block text-ink-2 font-sans">نفس المستوى (C = C) يسمح بالقراءة والكتابة</td></tr>
+                        <tr><td class="p-2 text-ink font-bold">Student2 (U)</td><td class="p-2">FileA (S)</td><td class="p-2 text-bad font-bold">Denied</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 ar-block text-ink-2 font-sans">ممنوع Read Up (U &lt; S)، مسموح Write Up (U ≤ S)</td></tr>
+                        <tr class="bg-paper-3"><td class="p-2 text-ink font-bold">Student2 (U)</td><td class="p-2">FileB (C)</td><td class="p-2 text-bad font-bold">Denied</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 ar-block text-ink-2 font-sans">ممنوع Read Up (U &lt; C)، مسموح Write Up (U ≤ C)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-accent/30 text-xs sm:text-sm ar-block">
+            <strong class="text-accent block mb-1">C-2) Main difference between MAC and DAC (described in B) (2 marks):</strong>
+            <p class="text-ink-2 text-xs">
+                في <strong class="en-inline">DAC</strong>، مالك الملف هو الذي يقرر الصلاحيات بحرية ويمكنه تمريرها لآخرين (ولا يمنع تسريب البيانات). أما في <strong class="en-inline">MAC</strong>، فتفرض سلطة مركزية / نظام التشغيل سياسة صارمة عبر تصاريح وملصقات الأمان (<span class="en-inline">Clearance &amp; Classification</span>) لا يستطيع المستخدم تغييرها، للتحكم في <strong class="en-inline">تدفق المعلومات (Information Flow)</strong>.
+            </p>
+        </div>
+    </div>
+    """
 
     exam2025_header = """
     <div class="p-4 rounded-[var(--radius-card)] bg-cool-soft border border-cool/40 flex items-center justify-between"><div><h3 class="text-xl font-medium text-ink">Paper 1: Final Exam (11/01/2025), 50 Marks</h3>
@@ -582,46 +978,6 @@ def generate_exams_html():
     </div>
     """
 
-    # Bonus BLP Matrix Section
-    blp_html = """
-    <div id="exam-sec-blp" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-ok/40 space-y-5 mt-6"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-ok-soft border border-ok/40 text-ok  text-xs font-bold">Past Paper Bonus, Bell-LaPadula (MAC)</span>
-                <h4 class="text-lg font-bold text-ink mt-1">University File System Access Control &amp; 8-Row BLP Table</h4>
-            </div>
-            <span class="text-xs  text-ok bg-ok-soft px-3 py-1 rounded-[var(--radius-chip)] border border-ok/30">Topic: L5 WURD Rules</span>
-        </div>
-
-        <p class="ar-block text-xs sm:text-sm text-ink-2">
-            <strong>القاعدة (<span class="en-inline">WURD</span>):</strong>
-            <strong class="en-inline text-cool">No Read Up:</strong> القراءة مسموحة لو <span class="en-inline">Clearance(S) ≥ Class(O)</span> ·
-            <strong class="en-inline text-cool">No Write Down:</strong> الكتابة مسموحة لو <span class="en-inline">Clearance(S) ≤ Class(O)</span>.
-            <br/>ترتيب المستويات: <span class="en-inline font-mono text-accent">TS &gt; S &gt; C &gt; U</span>
-        </p>
-
-        <div class="overflow-x-auto"><table class="w-full text-xs  border-collapse border border-rule-2 text-left">
-                <thead>
-                    <tr class="bg-paper-3 text-cool">
-                        <th class="p-2 border border-rule-2">User (Clearance)</th>
-                        <th class="p-2 border border-rule-2">File (Class.)</th>
-                        <th class="p-2 border border-rule-2">READ</th>
-                        <th class="p-2 border border-rule-2">WRITE</th>
-                        <th class="p-2 border border-rule-2">السبب بالعربي (BLP)</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-800">
-                    <tr><td class="p-2 text-ink font-bold">Prof. Smith (TS)</td><td class="p-2">FileA (S)</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 text-bad font-bold">Denied</td><td class="p-2 ar-block text-ink-2 font-sans">TS ≥ S يقرأ، لكن ممنوع Write Down</td></tr>
-                    <tr class="bg-paper-3"><td class="p-2 text-ink font-bold">Prof. Smith (TS)</td><td class="p-2">FileB (C)</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 text-bad font-bold">Denied</td><td class="p-2 ar-block text-ink-2 font-sans">TS ≥ C يقرأ، لكن ممنوع Write Down</td></tr>
-                    <tr><td class="p-2 text-ink font-bold">TA1 (S)</td><td class="p-2">FileA (S)</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 ar-block text-ink-2 font-sans">نفس المستوى (S = S) يسمح بالاثنين</td></tr>
-                    <tr class="bg-paper-3"><td class="p-2 text-ink font-bold">TA1 (S)</td><td class="p-2">FileB (C)</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 text-bad font-bold">Denied</td><td class="p-2 ar-block text-ink-2 font-sans">S ≥ C يقرأ، وممنوع يكتب لتحت</td></tr>
-                    <tr><td class="p-2 text-ink font-bold">Student1 (C)</td><td class="p-2">FileA (S)</td><td class="p-2 text-bad font-bold">Denied</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 ar-block text-ink-2 font-sans">ممنوع Read Up، مسموح Write Up (Blind write)</td></tr>
-                    <tr class="bg-paper-3"><td class="p-2 text-ink font-bold">Student1 (C)</td><td class="p-2">FileB (C)</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 ar-block text-ink-2 font-sans">نفس المستوى (C = C) يسمح بالاثنين</td></tr>
-                    <tr><td class="p-2 text-ink font-bold">Student2 (U)</td><td class="p-2">FileA (S)</td><td class="p-2 text-bad font-bold">Denied</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 ar-block text-ink-2 font-sans">U &lt; S ممنوع قراءة، U ≤ S يكتب لفوق</td></tr>
-                    <tr class="bg-paper-3"><td class="p-2 text-ink font-bold">Student2 (U)</td><td class="p-2">FileB (C)</td><td class="p-2 text-bad font-bold">Denied</td><td class="p-2 text-ok font-bold">Allowed</td><td class="p-2 ar-block text-ink-2 font-sans">U &lt; C ممنوع قراءة، U ≤ C يكتب لفوق</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-    """
-
     exam2024_header = """
     <div class="p-4 rounded-[var(--radius-card)] bg-cool-soft border border-cool/40 flex items-center justify-between mt-6"><div><h3 class="text-xl font-medium text-ink">Paper 3: Final Exam (04/01/2024), 50 Marks</h3>
         </div>
@@ -779,8 +1135,8 @@ def generate_exams_html():
     """
 
     return "\n".join([
+        exam2026_header, exam2026_q1, exam2026_q2, exam2026_q3, exam2026_q4,
         exam2025_header, exam2025_q1, exam2025_q2, exam2025_q3, exam2025_q4,
-        exam2023_header, exam2023_q1, exam2023_q2, exam2023_q3, exam2023_q4, exam2023_q5,
         exam2024_header, exam2024_q1, exam2024_q2, exam2024_q3, exam2024_q4,
-        blp_html
+        exam2023_header, exam2023_q1, exam2023_q2, exam2023_q3, exam2023_q4, exam2023_q5
     ])
