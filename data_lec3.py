@@ -13,10 +13,10 @@ LEC3_DATA = {
         <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-accent/50"><h3 class="text-lg font-bold text-accent mb-2 flex items-center gap-2">توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L3</span>)
             </h3>
             <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-ink-2">
-                <li><strong>خصائص الـ <span class="en-inline">Hash Function</span> (امتحان 2023 Q1.i &amp; Q1.ii):</strong> الفرق بين <span class="en-inline">Preimage</span> (إيجاد رسالة من هاش)، <span class="en-inline">Second Preimage</span> (إيجاد رسالة تانية لها نفس هاش رسالة معينة)، و<span class="en-inline">Collision Resistance</span> (إيجاد أي رسالتين لهما نفس الهاش). وفي <span class="en-inline">SHA-512</span>: أقصى طول للرسالة <span class="en-inline">2¹²⁸</span> وصعوبة الـ Collision هي <span class="en-inline">2²⁵⁶</span>!</li>
-                <li><strong>التوقيع الرقمي (<span class="en-inline">Digital Signature</span>) و <span class="en-inline">HMAC</span> (امتحان 2023 Q1.iii &amp; Q1.viii):</strong> التوقيع الرقمي بيشفر الهاش بـ <span class="en-inline">Private Key</span> المرسل، و<span class="en-inline">HMAC</span> بيجمع بين الهاش ومفتاح سري مشترك لضمان <span class="en-inline">Integrity + Origin Authentication</span>.</li>
-                <li><strong>مسائل <span class="en-inline">RSA</span> و <span class="en-inline">Diffie-Hellman</span> (امتحان 2023 Q2 &amp; Q3 — 20 درجة!):</strong> فك تشفير <span class="en-inline">RSA</span> (<span class="en-inline">M = Cᵈ mod n</span>)، هجوم <span class="en-inline">Chosen Ciphertext Attack</span> على RSA، وحساب <span class="en-inline">Primitive Root</span> والمفتاح السري المشترك <span class="en-inline">K</span> في <span class="en-inline">Diffie-Hellman</span>.</li>
-                <li><strong>استخدامات المفاتيح (<span class="en-inline">Asymmetric Key Table</span>):</strong> تشفر لمين بمفتاح مين؟ (<span class="en-inline">Confidentiality = Recipient's Public Key</span>، <span class="en-inline">Signature = Sender's Private Key</span>).</li>
+                <li><strong>التوقيع الرقمي (<span class="en-inline">Digital Signature</span>) و <span class="en-inline">HMAC / Message Authentication</span> (امتحان 2023 Q1.iii &amp; Q1.viii — Slides 23–25, 30–31):</strong> التوقيع الرقمي يشفر الهاش بـ <span class="en-inline">Private Key</span> المرسل، و<span class="en-inline">HMAC</span> يدمج الهاش مع مفتاح سري مشترك لضمان <span class="en-inline">Data Integrity + Origin Authentication</span>.</li>
+                <li><strong>استخدامات المفاتيح (<span class="en-inline">Asymmetric Key Table — Slide 32</span>):</strong> للسرية تشفّر بمفتاح المستلم العام وتفك بمفتاحه الخاص؛ وللتوقيع توقّع بمفتاح المرسل الخاص ويتحقق المستلم بمفتاح المرسل العام.</li>
+                <li><strong>المقارنات الأساسية:</strong> <span class="en-inline">Steganography vs Cryptography</span> (Slide 7)، <span class="en-inline">Block Cipher (AES/DES — Files/DB) vs Stream Cipher (ChaCha20/RC4 — Real-time)</span>، وشروط <span class="en-inline">One-Time Pad (OTP)</span>.</li>
+                <li><strong>تنبيه هام (مش علينا):</strong> مسائل حسابات معادلات التشفير وفك التشفير (<span class="en-inline">RSA / Diffie-Hellman</span> — 2023 Q2 &amp; Q3) وكذلك خصائص <span class="en-inline">Preimage / Second Preimage</span> وأرقام طول رسالة <span class="en-inline">SHA-512</span> (<span class="en-inline">2¹²⁸ / 2²⁵⁶</span>) غير موجودة في سلايدات <span class="en-inline">L3</span> الحالية (<strong class="text-bad">مش علينا</strong>).</li>
             </ul>
         </div>
 
@@ -54,14 +54,14 @@ LEC3_DATA = {
         <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2"><span></span> 2. دوال الهاش (<span class="en-inline">Hash Functions</span>) و <span class="en-inline">CSPRNG</span> و <span class="en-inline">HMAC</span>
             </h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-ink-2"><div class="space-y-2"><p>دالة الهاش بتاخد مدخل بأي طول وتطلع بصمة ثابتة (<span class="en-inline">Fixed-length digest</span>) في اتجاه واحد (<span class="en-inline">One-way / Irreversible</span>).</p>
-                    <div class="p-3 bg-paper-3 rounded border border-cool/30 space-y-1"><strong class="text-cool block">متطلبات الأمان الـ 3 للهاش (مهم للامتحان!):</strong>
-                        <div>1. <strong class="text-ink en-inline">Preimage Resistant (One-way):</strong> صعب تلاقي رسالة <span class="en-inline">M</span> بمعلومية <span class="en-inline">H(M)</span>.</div>
-                        <div>2. <strong class="text-ink en-inline">Second Preimage Resistant:</strong> معاك رسالة <span class="en-inline">M₁</span>، مستحيل تلاقي رسالة بديلة <span class="en-inline">M₂ ≠ M₁</span> بحيث <span class="en-inline">H(M₂) = H(M₁)</span>.</div>
-                        <div>3. <strong class="text-ink en-inline">Collision Resistant:</strong> مستحيل تلاقي أي رسالتين <span class="en-inline">(M₁, M₂)</span> لهم نفس الهاش (صعوبتها <span class="en-inline">2^(n/2)</span> بـ Birthday Attack).</div>
-                        <div>4. <strong class="text-ink en-inline">Avalanche Effect:</strong> تغيير بت واحد في المدخل يغيّر شكل الهاش بالكامل.</div>
+                    <div class="p-3 bg-paper-3 rounded border border-cool/30 space-y-1"><strong class="text-cool block">خصائص دالة الهاش في السلايدات (Slides 13–14):</strong>
+                        <div>1. <strong class="text-ink en-inline">Variable Input → Fixed Digest:</strong> تأخذ بيانات بأي طول وتُنتج بصمة ثابتة الطول.</div>
+                        <div>2. <strong class="text-ink en-inline">One-way Function:</strong> سهلة الحساب جداً، لكن من المستحيل عملياً عكسها (<span class="en-inline">Irreversible</span>).</div>
+                        <div>3. <strong class="text-ink en-inline">Collision-Free Property:</strong> من غير الممكن حسابياً أن ينتج مدخلان مختلفان نفس ناتج الهاش.</div>
+                        <div>4. <strong class="text-ink en-inline">Avalanche / Integrity:</strong> أي تغيير بسيط في البيانات يغيّر قيمة الهاش بالكامل.</div>
                     </div>
-                    <div class="p-2.5 bg-paper-3 rounded border border-rule-2 font-mono text-[11px]" dir="ltr">MD5 = 128-bit (Broken) | SHA-1 = 160-bit (Weak)<br/>
-                        SHA-256 = 256-bit | SHA-384 = 384-bit | SHA-512 = 512-bit (Max msg: 2¹²⁸-1, Collision: 2²⁵⁶)
+                    <div class="p-2.5 bg-paper-3 rounded border border-rule-2 font-mono text-[11px]" dir="ltr">MD5 = 128-bit (Legacy) | SHA-1 = 160-bit<br/>
+                        SHA-2 = SHA-256 / SHA-384 / SHA-512 | SHA-3 (Next-gen)
                     </div>
                 </div>
                 <div class="space-y-2"><div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-ink block mb-1"><span class="en-inline">PRNG</span> vs <span class="en-inline">CSPRNG</span></strong>
@@ -106,21 +106,9 @@ LEC3_DATA = {
                 </div>
             </div>
 
-            <!-- RSA & Diffie-Hellman Exam Formulas -->
-            <div class="p-4 bg-paper-3 border border-accent/40 rounded-[var(--radius-card)] text-xs text-ink-2 space-y-3"><strong class="text-accent text-sm block">قوانين مسائل <span class="en-inline">RSA</span> و <span class="en-inline">Diffie-Hellman</span> (أساسية في فاينال 2023):</strong>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm" dir="ltr"><div class="math-box space-y-2"><span class="text-cool font-bold block text-xs uppercase tracking-wider">RSA Equations</span>
-                        <div class="text-ink">$$n = p \\times q, \\qquad \\varphi(n) = (p - 1)(q - 1)$$</div>
-                        <div class="text-ink">$$e \\cdot d \\equiv 1 \\pmod{\\varphi(n)}$$</div>
-                        <div class="text-ok">$$C = M^{e} \\bmod n \\qquad \\big| \\qquad M = C^{d} \\bmod n$$</div>
-                        <div class="text-[11px] text-muted">where \\(e\\) = public exponent, \\(d\\) = private exponent</div>
-                    </div>
-                    <div class="math-box space-y-2"><span class="text-ok font-bold block text-xs uppercase tracking-wider">Diffie-Hellman Key Exchange</span>
-                        <div class="text-xs text-ink-2">Public prime \\(q\\), primitive root \\(\\alpha &lt; q\\)</div>
-                        <div class="text-ink">$$Y_A = \\alpha^{X_A} \\bmod q, \\qquad Y_B = \\alpha^{X_B} \\bmod q$$</div>
-                        <div class="text-cool">$$K = (Y_B)^{X_A} \\bmod q = (Y_A)^{X_B} \\bmod q$$</div>
-                        <div class="text-[11px] text-muted">\\(X_A, X_B\\) = private keys · \\(Y_A, Y_B\\) = public keys · \\(K\\) = shared secret</div>
-                    </div>
-                </div>
+            <!-- RSA & Diffie-Hellman (Out-of-Syllabus Note) -->
+            <div class="p-4 bg-paper-3 border border-bad/40 rounded-[var(--radius-card)] text-xs text-ink-2 space-y-2"><strong class="text-bad text-sm block">تنبيه مهم: مسائل <span class="en-inline">RSA</span> و <span class="en-inline">Diffie-Hellman</span> الحسابية (<span class="en-inline">مش علينا</span>)</strong>
+                <p>معادلات وحسابات <span class="en-inline">RSA (M = Cᵈ mod n)</span> و <span class="en-inline">Diffie-Hellman (Y = αˣ mod q)</span> من المنهج القديم غير موجودة في سلايدات <span class="en-inline">L3</span> الحالية (<strong class="text-bad">مش علينا</strong> في الامتحانات).</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-4"><figure class="concept-fig">
                     <img src="assets/lec3/l3_symmetric.webp" alt="Symmetric Encryption" loading="lazy" />
@@ -161,13 +149,13 @@ LEC3_DATA = {
     """,
     "memory_aids": [
         {"title": "Crypto vs Stego", "content": "Cryptography = تخفي المعنى (تشفير). Steganography = تخفي الوجود نفسه (جوه صورة أو ملف صوت)."},
-        {"title": "Preimage vs 2nd Preimage vs Collision", "content": "Preimage: معاك الهاش عايز الرسالة. 2nd Preimage: معاك رسالة عايز بديلة بنفس الهاش. Collision: عايز أي رسالتين نفس الهاش."},
+        {"title": "Hash Properties (Slide 14)", "content": "Variable Input → Fixed Digest | One-way (مستحيل عكسه) | Collision-free (مستحيل مدخلين مختلفين بنفس الهاش)."},
         {"title": "Asymmetric Key Cheat Rule", "content": "السرية: بمفتاح المستقبل (Public للتشفير، Private للفك). التوقيع: بمفتاح المرسل (Private للتوقيع، Public للتحقق)."},
-        {"title": "Block vs Stream Cipher", "content": "Block = ملفات و DB (AES 128-bit blocks). Stream = بث مباشر Real-time (ChaCha20, RC4) بـ XOR."},
+        {"title": "Block vs Stream Cipher", "content": "Block = ملفات و DB (AES, DES, 3DES). Stream = بث مباشر Real-time (ChaCha20, RC4) بـ XOR."},
         {"title": "OTP 4 Conditions", "content": "1. عشوائي حقيقي 2. طوله ≥ الرسالة 3. يستخدم مرة واحدة فقط 4. سري تماماً."},
         {"title": "HMAC Magic", "content": "الهاش لوحده = Integrity فقط. لما تضيفله مفتاح سري = HMAC = Integrity + Origin Authentication."},
-        {"title": "SHA-512 Exam Numbers", "content": "أقصى طول رسالة = \\(2^{128}\\) بت، صعوبة الـ Collision = النصف = \\(2^{256}\\) عملية."},
-        {"title": "RSA & DH Core Formulas", "content": "RSA: \\(e \\cdot d \\equiv 1 \\pmod{\\varphi(n)}\\) و \\(M = C^{d} \\bmod n\\).<br>DH: \\(Y = \\alpha^{X} \\bmod q\\) و \\(K = Y_{\\text{other}}^{X_{\\text{mine}}} \\bmod q\\)."}
+        {"title": "Hash Families (Slide 15)", "content": "MD5 = 128-bit (Legacy) · SHA-1 = 160-bit · SHA-2 (256 / 384 / 512) · SHA-3 (Next-gen)."},
+        {"title": "4 Evaluation Criteria", "content": "تقييم أي خوارزمية: Level of Security | Functionality | Performance | Ease of Implementation."}
     ],
     "memory_drills_html": """
     <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-cool/30 space-y-4 ar-block"><h3 class="text-lg font-bold text-cool flex items-center gap-2">إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
@@ -181,7 +169,8 @@ LEC3_DATA = {
             </div>
             <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-ok block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
                 <ul class="space-y-1.5">
-                    <li>احفظ أرقام الهاش: <span class="en-inline">MD5(128) · SHA-1(160) · SHA-256 · SHA-512</span> (نص الـ 512 في الـ Collision = \\(2^{256}\\)).</li>
+                    <li>احفظ عائلات الهاش في <span class="en-inline">Slide 15</span>: <span class="en-inline">MD5(128) · SHA-1(160) · SHA-2 (256/384/512) · SHA-3</span>.</li>
+                    <li>فرّق بين <span class="en-inline">Hash</span> (سلامة فقط) و <span class="en-inline">HMAC</span> (سلامة + مصدر بمفتاح سري) و <span class="en-inline">Digital Signature</span> (تشفير بالـ Private Key).</li>
                 </ul>
             </div>
         </div>

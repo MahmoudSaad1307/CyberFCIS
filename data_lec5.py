@@ -31,7 +31,7 @@ LEC5_DATA = {
                 <li><strong>مسألة الـ <span class="en-inline">SQL DCL &amp; Access Matrix</span> (مضمونة 15 درجة في امتحاني 2025 Q4 و 2023 Q4!):</strong> تحديد نوع الموديل (<span class="en-inline">DAC</span>) وعيوبه (مثل <span class="en-inline">Trojan Horse</span>)، استخراج <span class="en-inline">ACLs</span>، كتابة أوامر <span class="en-inline">GRANT</span> (على مستوى الـ <span class="en-inline">Account</span> أو <span class="en-inline">Relation</span> أو <span class="en-inline">Column</span>، أو <span class="en-inline">CREATE VIEW</span> لفلترة الصفوف، أو <span class="en-inline">CREATE ROLE</span>)، والفرق بين <span class="en-inline">REVOKE CASCADE</span> و <span class="en-inline">RESTRICT</span>.</li>
                 <li><strong>نموذج <span class="en-inline">Bell-LaPadula (BLP / MAC)</span> (امتحان 2023 Q1.v + أسئلة سابقة):</strong> مقارنة <span class="en-inline">Clearance(Subject)</span> مع <span class="en-inline">Classification(Object)</span> بقاعدة <strong class="en-inline">WURD</strong> (<span class="en-inline">No Read Up / No Write Down</span>).</li>
                 <li><strong>هياكل الـ <span class="en-inline">DAC</span> (امتحان 2023 Q1.ix):</strong> الـ <span class="en-inline">ACL</span> مرتبطة بالـ <span class="en-inline">Object</span> (عمود في المصفوفة)، والـ <span class="en-inline">Capability List</span> مرتبطة بالـ <span class="en-inline">Subject</span> (صف في المصفوفة).</li>
-                <li><strong>نقاط اللابات في امتحان 2025 (Q1.1 &amp; Q1.2):</strong> في <span class="en-inline">Server-level Auditing</span> يتم تسجيل أي تغييرات في صلاحيات المستخدمين والـ <span class="en-inline">Roles</span> (<strong class="text-ok">True</strong>). وفي <span class="en-inline">Inferential (Blind) SQL Injection</span> المهاجم مبيستلمش بيانات مباشرة من قاعدة البيانات لكنه بيستنتجها من سلوك الموقع (<strong class="text-ok">True</strong> — وتكررت في 2023 Q1.x!).</li>
+                <li><strong>أسئلة اللاب (Lab 6 Slide 28) vs خارج المنهج:</strong> الـ <span class="en-inline">Inferential (Blind) SQL Injection</span> مشروح في سلايدات اللاب العملي <span class="en-inline">Lab 6</span> (<strong class="text-ok">True</strong> — تكررت في 2025 Q1.1 و 2024 Q1.5 و 2023 Q1.x). أما <span class="en-inline">Server-level Auditing (2025 Q1.2)</span> و <span class="en-inline">Inference Attacks (2024 Q1.1)</span> فغير موجودة في سلايدات <span class="en-inline">L5</span> أو اللابات (<strong class="text-bad">مش علينا</strong>).</li>
             </ul>
         </div>
 
@@ -47,7 +47,7 @@ LEC5_DATA = {
                 </div>
                 <div class="space-y-2"><div class="p-2.5 bg-cool-soft border border-cool/40 rounded"><strong class="text-cool en-inline">Authentication:</strong> التحقق من صحة هوية المستخدم.</div>
                     <div class="p-2.5 bg-cool-soft border border-cool/40 rounded"><strong class="text-cool en-inline">Authorization:</strong> منح أو رفض صلاحية الوصول لمورد معين.</div>
-                    <div class="p-2.5 bg-cool-soft border border-cool/40 rounded"><strong class="text-cool en-inline">Auditing:</strong> مراجعة السجلات (<span class="en-inline">Logs / SIEM</span>) للتأكد من الالتزام واكتشاف الاختراقات — وفي <span class="en-inline">Server-level Auditing</span> في قواعد البيانات بتتسجل تغييرات الـ <span class="en-inline">User &amp; Role Privileges</span>.</div>
+                    <div class="p-2.5 bg-cool-soft border border-cool/40 rounded"><strong class="text-cool en-inline">Auditing:</strong> مراجعة مستقلة لسجلات النظام (<span class="en-inline">Logs / SIEM — Slides 7–8</span>) للتحقق من الالتزام بالسياسات واكتشاف الاختراقات.</div>
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4"><figure class="concept-fig">
@@ -161,8 +161,8 @@ LEC5_DATA = {
         {"title": "SQL Row vs Column Security", "content": "Column-level: GRANT SELECT (col3) ON Table. Row-level: CREATE VIEW ... WHERE ... ثم GRANT على الـ View."},
         {"title": "RBAC 3 Constraints", "content": "Mutually Exclusive (فصل مهام) | Prerequisite (شرط مسبق) | Cardinality (حد أقصى للعدد)."},
         {"title": "4 Access Control Models", "content": "DAC (المالك) | MAC (تصاريح/ملصقات مركزية) | RBAC (دور وظيفي) | ABAC (سمات + وقت ومكان)."},
-        {"title": "Blind / Inferential SQLi", "content": "أعمى = مفيش بيانات بترجع قدامك (No direct feedback)، بتستنتج الإجابة من تصرف السيرفر (True/False أو Delay)."},
-        {"title": "Server-Level Auditing", "content": "في SQL Server Auditing، أي تعديل في صلاحيات المستخدمين والـ Roles بيتسجل على مستوى السيرفر."}
+        {"title": "Blind / Inferential SQLi (Lab 6)", "content": "من سلايدات Lab 6 Slide 28: مفيش نقل فعلي للبيانات (No actual transfer)، بتستنتج الداتا من سلوك السيرفر (Boolean / Time-based)."},
+        {"title": "Strong ★ vs Standard ★ (Slide 27)", "content": "★-Property (No Write Down) = مسموح الكتابة في مستواك أو أعلى (≤) | Strong ★-Property = الكتابة في مستواك فقط (=)."}
     ],
     "memory_drills_html": """
     <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-cool/30 space-y-4 ar-block"><h3 class="text-lg font-bold text-cool flex items-center gap-2">إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)

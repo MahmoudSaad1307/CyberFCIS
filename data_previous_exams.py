@@ -176,71 +176,83 @@ EXAM_TF_2025 = [
         "id": 1,
         "q": "Inferential SQL injection is a type of attack where the attacker receives no direct feedback from the database.",
         "ans": "True",
-        "lecture_ref": "L5 / Labs",
-        "explanation": "صح (<strong class='en-inline'>True</strong>): في الـ <span class='en-inline'>Inferential (Blind) SQL Injection</span> المهاجم مبياخدش بيانات أو أخطاء مباشرة من قاعدة البيانات، لكنه بيستنتج المعلومات من سلوك الصفحة أو زمن الرد."
+        "lecture_ref": "Lab 6 (Slide 28)",
+        "explanation": "صح (<strong class='en-inline'>True</strong> — <span class='en-inline'>Lab 6 Slide 28</span>، وغير موجودة في محاضرات L1–L10): في الـ <span class='en-inline'>Inferential (Blind) SQL Injection</span> المهاجم مبياخدش بيانات أو أخطاء مباشرة من قاعدة البيانات، لكنه بيستنتج المعلومات من سلوك الصفحة أو زمن الرد."
     },
     {
         "id": 2,
         "q": "In the server-level auditing, any changes to user and role privileges are recorded.",
         "ans": "True",
-        "lecture_ref": "L5 / Labs",
-        "explanation": "صح (<strong class='en-inline'>True</strong>): الـ <span class='en-inline'>Server-level Auditing</span> بيسجل الأحداث على مستوى السيرفر كله، ومنها أي تعديل في صلاحيات المستخدمين والـ <span class='en-inline'>Roles</span>."
+        "not_in_slides": True,
+        "lecture_ref": "مش علينا",
+        "not_in_slides_reason": "تفاصيل Server-level Auditing في قواعد البيانات وتسجيل تغييرات الصلاحيات غير موجودة في سلايدات L5 (تكتفي بشرح Auditing العام و SIEM في Slides 7–8) ولا في اللابات.",
+        "explanation": ""
     },
     {
         "id": 3,
         "q": "A common use of a DMZ is to host public-facing servers like web and email servers.",
         "ans": "True",
-        "lecture_ref": "L10",
+        "lecture_ref": "L10 (Slide 32)",
         "explanation": "صح (<strong class='en-inline'>True</strong>): الـ <span class='en-inline'>DMZ</span> منطقة عازلة تُستخدم أساساً لاستضافة السيرفرات المكشوفة للإنترنت مثل <span class='en-inline'>Web, Email, DNS Servers</span>."
     },
     {
         "id": 4,
         "q": "Defense in Depth is the practice of using a single layer of security to protect an asset.",
         "ans": "False",
-        "lecture_ref": "L10",
+        "lecture_ref": "L10 (Slides 23–24)",
         "explanation": "غلط (<strong class='en-inline'>False</strong>): الـ <span class='en-inline'>Defense in Depth</span> معناه استخدام <strong>طبقات متعددة متداخلة</strong> (<span class='en-inline'>Multiple overlapping layers</span>) وليس طبقة واحدة."
     },
     {
         "id": 5,
         "q": "All malware payloads are designed to steal data.",
         "ans": "False",
-        "lecture_ref": "L8",
-        "explanation": "غلط (<strong class='en-inline'>False</strong>): مش كل الـ <span class='en-inline'>Payloads</span> لسرقة البيانات؛ في أنواع لتدمير النظام (<span class='en-inline'>System Corruption</span>)، الفدية (<span class='en-inline'>Ransomware</span>)، استغلال الموارد (<span class='en-inline'>Botnets / Cryptojacking</span>)، والتخفي (<span class='en-inline'>Stealthing</span>)."
+        "lecture_ref": "L8 (Slides 4–20)",
+        "explanation": "غلط (<strong class='en-inline'>False</strong>): مش كل الـ <span class='en-inline'>Payloads</span> لسرقة البيانات؛ في أنواع لتدمير النظام (<span class='en-inline'>System Corruption</span>)، الفدية (<span class='en-inline'>Ransomware</span>)، استغلال الموارد (<span class='en-inline'>Bots/Zombies &amp; Cryptojacking</span>)، والتخفي (<span class='en-inline'>Stealthing</span>)."
     },
     {
         "id": 6,
         "q": "Promiscuous mode requires the sensor to be positioned physically between the source and destination of network traffic.",
         "ans": "False",
-        "lecture_ref": "L10 / Labs",
-        "explanation": "غلط (<strong class='en-inline'>False</strong>): الـ <span class='en-inline'>Promiscuous Mode</span> بيخلي السنسور يلتقط نسخة الترافيك بشكل سلبي (<span class='en-inline'>SPAN / Mirror port</span>). الوضع اللي بيتطلب وضعه في المسار الفيزيائي المباشر هو الـ <strong class='en-inline'>Inline Mode</strong> (زي الـ IPS)."
+        "not_in_slides": True,
+        "lecture_ref": "مش علينا",
+        "not_in_slides_reason": "أوضاع عمل سنسور الـ IDS (<span class='en-inline'>Promiscuous Mode / Inline</span>) تتبع محاضرة Intrusion Detection Systems (Topic 08) غير الموجودة في سلايدات L1–L10 أو اللابات.",
+        "explanation": ""
     },
     {
         "id": 7,
         "q": "An IPS actively blocks attacks in real time.",
         "ans": "True",
-        "lecture_ref": "L10 / Labs",
-        "explanation": "صح (<strong class='en-inline'>True</strong>): الـ <span class='en-inline'>IPS (Intrusion Prevention System)</span> بيتحط <span class='en-inline'>Inline</span> وبيوقف ويحظر الهجمات تلقائياً في الوقت الحقيقي (<span class='en-inline'>Real time</span>)."
+        "not_in_slides": True,
+        "lecture_ref": "مش علينا",
+        "not_in_slides_reason": "شرح آلية الـ <span class='en-inline'>IPS</span> والمنع اللحظي يتبع محاضرة IDS/IPS غير الموجودة في السلايدات (L10 Slide 24 تذكر الاسم IDS/IPS فقط ضمن Defense in Depth).",
+        "explanation": ""
     },
     {
         "id": 8,
         "q": "Signature-based IDS is effective at detecting zero-day attacks.",
         "ans": "False",
-        "lecture_ref": "L8 / L10",
-        "explanation": "غلط (<strong class='en-inline'>False</strong>): الـ <span class='en-inline'>Signature-based IDS</span> بيدور على بصمات لهجمات معروفة مسبقاً، فبيفشل أمام الـ <span class='en-inline'>Zero-day attacks</span> الجديدة اللي ملهاش بصمة."
+        "not_in_slides": True,
+        "lecture_ref": "مش علينا",
+        "not_in_slides_reason": "موضوع <span class='en-inline'>Signature-based IDS</span> يتبع محاضرة IDS غير الموجودة في السلايدات (مع ملاحظة أن مبدأ فشل <span class='en-inline'>Signature-based Detection</span> أمام <span class='en-inline'>Zero-day</span> مشروح للـ Antivirus في L8 Slide 30).",
+        "explanation": ""
     },
     {
         "id": 9,
         "q": "A honeypot should contain sensitive or critical production data to make it attractive to attackers.",
         "ans": "False",
-        "lecture_ref": "L10 / Labs",
-        "explanation": "غلط (<strong class='en-inline'>False</strong>): الـ <span class='en-inline'>Honeypot</span> مصيدة لازم تحتوي على <strong>بيانات وهمية (<span class='en-inline'>Decoy/Fake data</span>)</strong> فقط، وممنوع تحتوي على بيانات حقيقية حساسة عشان متتسرقش!"
+        "not_in_slides": True,
+        "lecture_ref": "مش علينا",
+        "not_in_slides_reason": "الـ <span class='en-inline'>Honeypot</span> غير موجود في سلايدات L1–L10 أو اللابات.",
+        "explanation": ""
     },
     {
         "id": 10,
         "q": "Ingress monitoring can prevent unauthorized outbound traffic.",
         "ans": "False",
-        "lecture_ref": "L10 / Labs",
-        "explanation": "غلط (<strong class='en-inline'>False</strong>): <span class='en-inline'>Ingress monitoring</span> بتراقب الترافيك <strong>الداخل</strong> للشبكة؛ اللي بيراقب ويمنع الترافيك الخارج (<span class='en-inline'>Outbound</span>) هو <strong class='en-inline'>Egress monitoring</strong>."
+        "not_in_slides": True,
+        "lecture_ref": "مش علينا",
+        "not_in_slides_reason": "مراقبة <span class='en-inline'>Ingress / Egress</span> غير موجودة في سلايدات L1–L10 أو اللابات.",
+        "explanation": ""
     }
 ]
 
@@ -249,71 +261,79 @@ EXAM_TF_2024 = [
         "id": 1,
         "q": "In case of inference attacks, it is possible to access the detailed confidential information about specific individuals from a sequence of statistical queries.",
         "ans": "True",
-        "lecture_ref": "L5",
-        "explanation": "صح (<strong class='en-inline'>True</strong>): في هجوم الـ <span class='en-inline'>Inference Attack</span>، المهاجم يقدر يستنتج معلومات سرية عن أفراد محددين عن طريق إرسال سلسلة من الاستعلامات الإحصائية (<span class='en-inline'>Statistical Queries</span>)."
+        "not_in_slides": True,
+        "lecture_ref": "مش علينا",
+        "not_in_slides_reason": "هجمات الاستنتاج (<span class='en-inline'>Inference Attacks</span>) عبر الاستعلامات الإحصائية غير موجودة في سلايدات L5 أو اللابات.",
+        "explanation": ""
     },
     {
         "id": 2,
         "q": "The main motivation of attribute-based access control is to control the flow of information.",
         "ans": "False",
-        "lecture_ref": "L5",
-        "explanation": "غلط (<strong class='en-inline'>False</strong>): التصحيح هو <strong class='en-inline'>Mandatory Access Control (MAC)</strong> — التحكم الإجباري (<span class='en-inline'>MAC</span>) هو اللي هدفه الرئيسي التحكم في تدفق المعلومات (<span class='en-inline'>Information Flow Control</span>)، أما <span class='en-inline'>ABAC</span> فيعتمد على سمات المستخدم والمورد والبيئة."
+        "lecture_ref": "L5 (Slide 25)",
+        "explanation": "غلط (<strong class='en-inline'>False</strong>): التصحيح هو <strong class='en-inline'>Mandatory Access Control (MAC)</strong> — التحكم الإجباري (<span class='en-inline'>MAC</span>) هو اللي هدفه الرئيسي التحكم في تدفق المعلومات (<span class='en-inline'>Control the flow of information</span>)، أما <span class='en-inline'>ABAC</span> فيعتمد على السمات والسياق."
     },
     {
         "id": 3,
         "q": "The *-property rule of Bell-LaPadula Model states that subjects can write to objects with only a matching security level.",
         "ans": "False",
-        "lecture_ref": "L5",
-        "explanation": "غلط (<strong class='en-inline'>False</strong>): قاعدة <span class='en-inline'>★-property (No Write Down)</span> تسمح بالكتابة في مستوى أمان <strong>مطابق أو أعلى</strong> (<span class='en-inline'>matching or higher security level: Clearance(S) ≤ Class(O)</span>)، وليس المطابق فقط."
+        "lecture_ref": "L5 (Slides 27–28)",
+        "explanation": "غلط (<strong class='en-inline'>False</strong>): قاعدة <span class='en-inline'>★-property (No Write Down)</span> تسمح بالكتابة في مستوى أمان <strong>مطابق أو أعلى</strong> (<span class='en-inline'>own level or above: Clearance(S) ≤ Class(O)</span>)، بينما الكتابة في المستوى المطابق فقط تخص قاعدة <strong class='en-inline'>Strong ★-Property</strong> في <span class='en-inline'>Slide 27</span>."
     },
     {
         "id": 4,
         "q": "In the capability list, each object is associated with a list that indicates for each subject the access rights that the subject has on this object.",
         "ans": "False",
-        "lecture_ref": "L5",
+        "lecture_ref": "L5 (Slides 16–17)",
         "explanation": "غلط (<strong class='en-inline'>False</strong>): التصحيح هو <strong class='en-inline'>Access Control List (ACL)</strong>. أما في الـ <span class='en-inline'>Capability List</span> فكل <strong class='en-inline'>Subject</strong> هو اللي بيكون معاه قائمة الـ <span class='en-inline'>Objects</span> وصلاحياته عليها."
     },
     {
         "id": 5,
         "q": "In the blind SQL injection attack, there is no actual transfer of data, but the attacker can reconstruct the information by sending requests and observing the resulting behavior of the database server.",
         "ans": "True",
-        "lecture_ref": "L5 / Labs",
-        "explanation": "صح (<strong class='en-inline'>True</strong>): في الـ <span class='en-inline'>Blind (Inferential) SQLi</span> لا يتم نقل بيانات مباشرة، بل يستنتج المهاجم المعلومات من مراقبة سلوك السيرفر أو زمن الاستجابة."
+        "lecture_ref": "Lab 6 (Slide 28)",
+        "explanation": "صح (<strong class='en-inline'>True</strong> — <span class='en-inline'>Lab 6 Slide 28</span>، وغير موجودة في محاضرات L1–L10): في الـ <span class='en-inline'>Blind (Inferential) SQLi</span> لا يتم نقل بيانات مباشرة، بل يستنتج المهاجم المعلومات من مراقبة سلوك السيرفر أو زمن الاستجابة."
     },
     {
         "id": 6,
         "q": "Kerberos relies exclusively on public key encryption.",
         "ans": "False",
-        "lecture_ref": "L4",
-        "explanation": "غلط (<strong class='en-inline'>False</strong>): التصحيح هو <strong class='en-inline'>Symmetric (Secret) Key Encryption</strong>؛ بروتوكول <span class='en-inline'>Kerberos</span> يعتمد أساساً على التشفير المتماثل بمفاتيح سرية مشتركة مع الـ <span class='en-inline'>KDC / TGS</span>."
+        "not_in_slides": True,
+        "lecture_ref": "مش علينا",
+        "not_in_slides_reason": "بروتوكول <span class='en-inline'>Kerberos</span> غير موجود في سلايدات L4 أو اللابات.",
+        "explanation": ""
     },
     {
         "id": 7,
         "q": "Unilateral authentication protocols enable communicating parties to satisfy themselves mutually about each other's identity and to exchange session keys.",
         "ans": "False",
-        "lecture_ref": "L4",
-        "explanation": "غلط (<strong class='en-inline'>False</strong>): التصحيح هو <strong class='en-inline'>Mutual (Two-way) Authentication</strong>؛ لأن <span class='en-inline'>Unilateral</span> بتثبت هوية طرف واحد فقط، مش الطرفين مع بعض."
+        "not_in_slides": True,
+        "lecture_ref": "مش علينا",
+        "not_in_slides_reason": "بروتوكولات المصادقة وتبادل <span class='en-inline'>Session Keys</span> ومصطلح <span class='en-inline'>Unilateral Protocols</span> غير موجودة في سلايدات L4 الحالية (L4 Slide 3 تذكر الاسم One-way vs. mutual فقط).",
+        "explanation": ""
     },
     {
         "id": 8,
         "q": "Inherence-based authentication attempts to authenticate an individual based on unique physical/behavioral characteristics.",
         "ans": "True",
-        "lecture_ref": "L4",
-        "explanation": "صح (<strong class='en-inline'>True</strong>): المصادقة القائمة على <span class='en-inline'>Inherence</span> (الـ <span class='en-inline'>Biometrics</span>) تعتمد على السمات الجسدية أو السلوكية الفريدة للشخص مثل بصمة الإصبع أو الوجه."
+        "lecture_ref": "L4 (Slides 4–5)",
+        "explanation": "صح (<strong class='en-inline'>True</strong>): المصادقة القائمة على <span class='en-inline'>Inherence</span> (الـ <span class='en-inline'>Biometrics</span> في L4 Slides 4–5) تنقسم لخصائص جسدية ثابتة (<span class='en-inline'>Static physiological</span>) وسلوكية ديناميكية (<span class='en-inline'>Dynamic behavioral</span>)."
     },
     {
         "id": 9,
         "q": "In offline dictionary attacks, attacker submits password guesses on specific accounts.",
         "ans": "False",
-        "lecture_ref": "L4",
-        "explanation": "غلط (<strong class='en-inline'>False</strong>): التصحيح هو <strong class='en-inline'>Online Dictionary / Specific Account Attacks</strong>؛ في الهجوم الأونلاين يتم إرسال تخمينات على حسابات محددة، أما <span class='en-inline'>Offline Dictionary Attack</span> فيجرب القاموس محلياً على ملف هاشات مسروق."
+        "lecture_ref": "L4 (Slides 21–22)",
+        "explanation": "غلط (<strong class='en-inline'>False</strong>): التصحيح من <span class='en-inline'>L4 Slide 22</span> هو <strong class='en-inline'>Brute-Force (Specific Account)</strong> (هجوم أونلاين بتكرار التخمين على حساب محدد)؛ أما <span class='en-inline'>Offline Dictionary Attack (Slide 21)</span> فيسرق قاعدة بيانات الهاشات أولاً ثم يجرب كلمات القاموس أوفلاين."
     },
     {
         "id": 10,
         "q": "Message authentication provides no timeliness guarantees.",
         "ans": "True",
-        "lecture_ref": "L3 / L4",
-        "explanation": "صح (<strong class='en-inline'>True</strong>): مصادقة الرسالة (<span class='en-inline'>Message Authentication</span>) تضمن السلامة والمصدر فقط ولا تضمن الحداثة (<span class='en-inline'>Timeliness / Freshness</span>)؛ لضمان الحداثة نحتاج <span class='en-inline'>Nonce</span> أو <span class='en-inline'>Timestamp</span> أو <span class='en-inline'>Sequence Number</span>."
+        "not_in_slides": True,
+        "lecture_ref": "مش علينا",
+        "not_in_slides_reason": "خاصية <span class='en-inline'>Timeliness Guarantees</span> ومواجهة الـ Replay في بروتوكولات مصادقة الرسائل غير مشروحة في L3 أو L4 الحالية.",
+        "explanation": ""
     }
 ]
 
@@ -328,7 +348,7 @@ EXAM_MCQS_2026 = [
             "Preventative Controls"
         ],
         "ans": "C",
-        "concept": "L1, Security Control Functions",
+        "concept": "L1 (Slides 42–43): Security Control Functions",
         "explanation": (
             "<strong>الإجابة الصحيحة: (C) <span class='en-inline'>Corrective Controls</span></strong><br>"
             "الضوابط التصحيحية (<span class='en-inline'>Corrective Controls</span>) بتشتغل <strong>بعد</strong> وقوع الحادث لاستعادة النظام والبيانات للوضع الطبيعي (مثل مسح السيرفرات المصابة واسترجاع نسخة <span class='en-inline'>Backup</span> نظيفة)."
@@ -344,10 +364,10 @@ EXAM_MCQS_2026 = [
             "Technical Controls"
         ],
         "ans": "D",
-        "concept": "L1, Security Control Categories",
+        "concept": "L1 (Slide 40): Security Control Categories",
         "explanation": (
             "<strong>الإجابة الصحيحة: (D) <span class='en-inline'>Technical Controls</span></strong><br>"
-            "الـ <span class='en-inline'>Firewalls</span> والـ <span class='en-inline'>IDS/IPS</span> والتشفير هي ضوابط تقنية (<span class='en-inline'>Technical / Logical Controls</span>) تُطبق عبر الهاردوير أو السوفتوير."
+            "الـ <span class='en-inline'>Firewalls</span> والـ <span class='en-inline'>IDS</span> والـ <span class='en-inline'>Antivirus</span> والتشفير هي ضوابط تقنية (<span class='en-inline'>Technical Controls</span>) تُطبق عبر التكنولوجيا (هاردوير أو سوفتوير)."
         )
     },
     {
@@ -360,10 +380,10 @@ EXAM_MCQS_2026 = [
             "Strategic goals are not met"
         ],
         "ans": "B",
-        "concept": "L1 / L2, Risk Categories",
+        "concept": "L1 (Slides 37, 44): Risk Categories",
         "explanation": (
             "<strong>الإجابة الصحيحة: (B) <span class='en-inline'>An organization breaks legal or regulatory requirements</span></strong><br>"
-            "<span class='en-inline'>Compliance Risk</span> معناه مخاطر مخالفة القوانين أو اللوائح التنظيمية (مثل <span class='en-inline'>GDPR, HIPAA, PCI-DSS</span>)."
+            "<span class='en-inline'>Compliance Risk</span> معناه مخاطر العقوبات القانونية والتنظيمية عند مخالفة القوانين واللوائح (مثل <span class='en-inline'>GDPR, HIPAA</span>)."
         )
     },
     {
@@ -376,10 +396,10 @@ EXAM_MCQS_2026 = [
             "Metamorphic virus"
         ],
         "ans": "C",
-        "concept": "L7, Virus Concealment Strategies",
+        "concept": "L7 (Slide 22): Virus Concealment Strategies",
         "explanation": (
             "<strong>الإجابة الصحيحة: (C) <span class='en-inline'>Polymorphic virus</span></strong><br>"
-            "الـ <span class='en-inline'>Polymorphic Virus</span> يغيّر شكل الكود (<span class='en-inline'>bit patterns</span>) في كل نسخة لتجنب الـ <span class='en-inline'>Signature</span> مع بقاء الوظيفة كما هي، بينما <span class='en-inline'>Metamorphic</span> يعيد كتابة هيكلة الكود نفسه في كل جيل."
+            "الـ <span class='en-inline'>Polymorphic Virus</span> يغيّر شكل الكود (<span class='en-inline'>distinctly different bit patterns</span>) مع بقاء الوظيفة مكافئة، بينما <span class='en-inline'>Metamorphic</span> يعيد كتابة الكود نفسه بالكامل."
         )
     },
     {
@@ -392,10 +412,10 @@ EXAM_MCQS_2026 = [
             "Many users; using many random passwords"
         ],
         "ans": "B",
-        "concept": "L4, Password Attacks",
+        "concept": "L4 (Slide 23): Password Attacks",
         "explanation": (
             "<strong>الإجابة الصحيحة: (B) <span class='en-inline'>All users with one password</span></strong><br>"
-            "هجوم <span class='en-inline'>Password Spraying</span> يجرب باسورد واحد (أو عدد قليل من الباسوردات الشائعة) على <strong>كل الحسابات</strong> لتفادي قفل الحساب (<span class='en-inline'>Account Lockout</span>)."
+            "هجوم <span class='en-inline'>Password Spraying</span> يجرب باسورد واحد (أو عدد قليل من الباسوردات الشائعة) على حسابات كثيرة لتفادي قفل الحساب (<span class='en-inline'>Account Lockouts</span>)."
         )
     },
     {
@@ -408,11 +428,10 @@ EXAM_MCQS_2026 = [
             "Additional threats like eavesdropping and replay"
         ],
         "ans": "D",
-        "concept": "L4, Remote User Authentication",
-        "explanation": (
-            "<strong>الإجابة الصحيحة: (D) <span class='en-inline'>Additional threats like eavesdropping and replay</span></strong><br>"
-            "المصادقة عن بُعد عبر الشبكة تضيف مخاطر التنصت (<span class='en-inline'>Eavesdropping</span>) وإعادة الإرسال (<span class='en-inline'>Replay Attacks</span>) والـ <span class='en-inline'>MITM</span>."
-        )
+        "not_in_slides": True,
+        "concept": "مش علينا",
+        "not_in_slides_reason": "موضوع <span class='en-inline'>Remote User Authentication</span> ومقارنة تعقيده بالمصادقة المحلية غير موجود في سلايدات L4 الحالية (رغم ذكر <span class='en-inline'>Eavesdropping</span> و <span class='en-inline'>Replay</span> عموماً في L4 Slide 26).",
+        "explanation": ""
     },
     {
         "id": "7",
@@ -424,11 +443,10 @@ EXAM_MCQS_2026 = [
             "Sequence number resets"
         ],
         "ans": "B",
-        "concept": "L4, Suppress-Replay Attack",
-        "explanation": (
-            "<strong>الإجابة الصحيحة: (B) <span class='en-inline'>Timestamp becomes valid at a later time</span></strong><br>"
-            "في هجوم <span class='en-inline'>Suppress-Replay</span>، إذا كانت ساعة المرسل متقدمة عن ساعة المستقبل، يلتقط المهاجم رسالة/تذكرة بـ <span class='en-inline'>Timestamp</span> مستقبلي ويعيد إرسالها لاحقاً عندما يصبح هذا الوقت صالحاً."
-        )
+        "not_in_slides": True,
+        "concept": "مش علينا",
+        "not_in_slides_reason": "هجوم <span class='en-inline'>Suppress-Replay Attack</span> وبروتوكولات الـ <span class='en-inline'>Timestamp / Nonce</span> غير موجودة في سلايدات L1–L10 أو اللابات.",
+        "explanation": ""
     },
     {
         "id": "8",
@@ -440,11 +458,10 @@ EXAM_MCQS_2026 = [
             "Ticket Granting Server (TGS)"
         ],
         "ans": "A",
-        "concept": "L4, Kerberos Architecture",
-        "explanation": (
-            "<strong>الإجابة الصحيحة: (A) <span class='en-inline'>Authentication Server (AS)</span></strong><br>"
-            "الـ <span class='en-inline'>Authentication Server (AS)</span> هو اللي بيصدر الـ <strong class='en-inline'>TGT</strong>، وبعدها العميل يقدمه للـ <span class='en-inline'>TGS</span> عشان ياخد <span class='en-inline'>Service Ticket</span>."
-        )
+        "not_in_slides": True,
+        "concept": "مش علينا",
+        "not_in_slides_reason": "بروتوكول <span class='en-inline'>Kerberos (AS / TGS / TGT)</span> غير موجود في سلايدات L1–L10 أو اللابات.",
+        "explanation": ""
     },
     {
         "id": "9",
@@ -456,10 +473,10 @@ EXAM_MCQS_2026 = [
             "Ransomware"
         ],
         "ans": "A",
-        "concept": "L7, Malware Types (Adware vs Malvertising)",
+        "concept": "L7 (Slide 40): Malware Types (Adware vs Malvertising)",
         "explanation": (
             "<strong>الإجابة الصحيحة: (A) <span class='en-inline'>Adware</span></strong><br>"
-            "الـ <span class='en-inline'>Adware</span> برنامج يعرض إعلانات مزعجة على جهاز المستخدم وغالباً ينزل مدمجاً مع البرامج المجانية (<span class='en-inline'>Freeware</span>). أما <span class='en-inline'>Malvertising</span> فهو حقن إعلانات خبيثة داخل مواقع ويب شرعية."
+            "الـ <span class='en-inline'>Adware</span> يعرض إعلانات مزعجة تلقائياً وغالباً يكون مدمجاً مع البرامج المجانية (<span class='en-inline'>Freeware / PUPs</span>). أما <span class='en-inline'>Malvertising</span> فهو حقن إعلانات خبيثة داخل مواقع ويب شرعية."
         )
     },
     {
@@ -472,10 +489,10 @@ EXAM_MCQS_2026 = [
             "Watering Hole"
         ],
         "ans": "C",
-        "concept": "L6, Social Engineering (Pretexting)",
+        "concept": "L6 (Slides 25, 48): Pretexting",
         "explanation": (
             "<strong>الإجابة الصحيحة: (C) <span class='en-inline'>Pretexting</span></strong><br>"
-            "الـ <span class='en-inline'>Pretexting</span> معناه تأليف قصة أو سيناريو وهمي (<span class='en-inline'>made-up scenario</span>) لإقناع الضحية بإعطاء معلومات سرية أو تنفيذ إجراء."
+            "الـ <span class='en-inline'>Pretexting</span> معناه تأليف سيناريو وهمي (<span class='en-inline'>made-up scenario</span>) لتبرير التواصل وخداع الضحية لإعطاء بيانات أو تنفيذ إجراء (موجود نصاً في L6 Slide 48 Q2)."
         )
     }
 ]
@@ -491,12 +508,10 @@ EXAM_MCQS = [
             "pseudorandomness"
         ],
         "ans": "B",
-        "concept": "L3, Hash Function Security Properties",
-        "explanation": (
-            "<strong>الإجابة الصحيحة: (B) <span class='en-inline'>second preimage resistant</span></strong><br>"
-            "<strong>ليه B صح؟</strong> لما يكون معاك رسالة معينة (<span class='en-inline'>a given message \\(M_1\\)</span>) ومستحيل تلاقي رسالة بديلة (\\(M_2\\)) لها نفس الهاش، دي اسمها <strong class='en-inline'>Second Preimage Resistance</strong>.<br>"
-            "<strong>باقي الاختيارات:</strong> <span class='en-inline'>Preimage</span> معناها معاك الهاش وعايز تجيب الأصل؛ <span class='en-inline'>Collision</span> معناها تلاقي <em>أي</em> رسالتين عشوائيتين لهم نفس الهاش."
-        )
+        "not_in_slides": True,
+        "concept": "مش علينا",
+        "not_in_slides_reason": "سلايدات L3 (Slide 14) تذكر <span class='en-inline'>One-way</span> و <span class='en-inline'>Collision-free</span> فقط، ولا تتضمن تصنيفات <span class='en-inline'>Preimage Resistant / Second Preimage Resistant</span>.",
+        "explanation": ""
     },
     {
         "id": "ii",
@@ -508,12 +523,10 @@ EXAM_MCQS = [
             "\\(2^{256},\\ 2^{128}\\)"
         ],
         "ans": "C",
-        "concept": "L3, SHA-512 Parameters & Birthday Bound",
-        "explanation": (
-            "<strong>الإجابة الصحيحة: (C) \\(2^{128},\\ 2^{256}\\)</strong><br>"
-            "• في <span class='en-inline'>SHA-512</span>: أقصى طول للرسالة هو \\(2^{128} - 1\\) بت (على رتبة <strong>\\(2^{128}\\)</strong>).<br>"
-            "• وصعوبة إيجاد رسالتين بنفس الهاش (<span class='en-inline'>Collision</span>) بـ <span class='en-inline'>Birthday Attack</span> هي \\(2^{n/2} = 2^{512/2} =\\) <strong>\\(2^{256}\\)</strong> عملية."
-        )
+        "not_in_slides": True,
+        "concept": "مش علينا",
+        "not_in_slides_reason": "سلايدات L3 (Slide 15) تذكر اسم <span class='en-inline'>SHA-512</span> ضمن عائلة SHA-2 فقط دون ذكر أقصى طول للرسالة (\\(2^{128}\\)) أو رتبة عمليات الـ Collision (\\(2^{256}\\)).",
+        "explanation": ""
     },
     {
         "id": "iii",
@@ -525,10 +538,10 @@ EXAM_MCQS = [
             "Message authentication"
         ],
         "ans": "D",
-        "concept": "L3, Message Authentication (Integrity + Source)",
+        "concept": "L3 (Slides 23–25): Message Authentication (HMAC / MAC)",
         "explanation": (
             "<strong>الإجابة الصحيحة: (D) <span class='en-inline'>Message authentication</span></strong><br>"
-            "لأنها بتتحقق من حاجتين للرسالة المستقبَلة: إنها متغيرتش (<span class='en-inline'>Not altered / Integrity</span>) وإن مصدرها حقيقي (<span class='en-inline'>Source is authentic</span>)."
+            "لأنها تتحقق من عدم تعديل الرسالة (<span class='en-inline'>Integrity</span>) ومن صحة مصدرها (<span class='en-inline'>Origin Authentication</span>) كما هو مشروح في <span class='en-inline'>L3 Slides 23–25</span>."
         )
     },
     {
@@ -541,11 +554,10 @@ EXAM_MCQS = [
             "None of the above"
         ],
         "ans": "B",
-        "concept": "L4, Kerberos Ticket Granting Ticket (TGT)",
-        "explanation": (
-            "<strong>الإجابة الصحيحة: (B) <span class='en-inline'>Ticket Granting Server (TGS)</span></strong><br>"
-            "الـ <span class='en-inline'>AS</span> بيصدر التذكرة (<span class='en-inline'>TGT</span>) مشفرة بمفتاح سري مشترك بين الـ <span class='en-inline'>AS</span> والـ <strong class='en-inline'>TGS</strong> فقط عشان العميل ميقدرش يزورها."
-        )
+        "not_in_slides": True,
+        "concept": "مش علينا",
+        "not_in_slides_reason": "بروتوكول <span class='en-inline'>Kerberos</span> ومكوناته (AS/TGS) غير موجودة في سلايدات L4 أو اللابات.",
+        "explanation": ""
     },
     {
         "id": "v",
@@ -557,10 +569,10 @@ EXAM_MCQS = [
             "Attribute-based"
         ],
         "ans": "B",
-        "concept": "L5, Mandatory Access Control (MAC)",
+        "concept": "L5 (Slides 25–26): Mandatory Access Control (MAC)",
         "explanation": (
             "<strong>الإجابة الصحيحة: (B) <span class='en-inline'>Mandatory</span></strong><br>"
-            "نموذج <span class='en-inline'>MAC</span> (مثل <span class='en-inline'>Bell-LaPadula</span>) هو اللي بيقارن <span class='en-inline'>Security Clearance</span> للمستخدم مع <span class='en-inline'>Security Classification</span> للملف."
+            "نموذج <span class='en-inline'>MAC</span> يقارن <span class='en-inline'>Security Clearance</span> للمستخدم مع <span class='en-inline'>Security Classification</span> للمورد للتحكم في تدفق المعلومات."
         )
     },
     {
@@ -573,11 +585,10 @@ EXAM_MCQS = [
             "Multifactor"
         ],
         "ans": "A",
-        "concept": "L4, Challenge-Response Authentication",
-        "explanation": (
-            "<strong>الإجابة الصحيحة: (A) <span class='en-inline'>Challenge-response</span></strong><br>"
-            "الـ <span class='en-inline'>Prover</span> بيثبت إنه عارف السر من خلال حل تحدي (<span class='en-inline'>Challenge/Nonce</span>) بدون ما يبعت الباسورد أو المفتاح السري نفسه على الشبكة."
-        )
+        "not_in_slides": True,
+        "concept": "مش علينا",
+        "not_in_slides_reason": "سلايدات L4 (Slides 26 & 42) تذكر اسم <span class='en-inline'>Challenge-response protocols</span> فقط ضمن العناوين دون شرح آليته أو فكرة إثبات السر دون كشفه.",
+        "explanation": ""
     },
     {
         "id": "vii",
@@ -589,11 +600,10 @@ EXAM_MCQS = [
             "All of the above"
         ],
         "ans": "D",
-        "concept": "L4, Time-Variant Parameters (TVPs)",
-        "explanation": (
-            "<strong>الإجابة الصحيحة: (D) <span class='en-inline'>All of the above</span></strong><br>"
-            "كل من الـ <span class='en-inline'>Sequence number</span> والـ <span class='en-inline'>Nonce</span> والـ <span class='en-inline'>Timestamp</span> تعتبر <span class='en-inline'>TVPs</span> لمنع الـ <span class='en-inline'>Replay attacks</span> وضمان الحداثة (<span class='en-inline'>Timeliness</span>)."
-        )
+        "not_in_slides": True,
+        "concept": "مش علينا",
+        "not_in_slides_reason": "معاملات الزمن المتغيرة <span class='en-inline'>Time-Variant Parameters (TVP: Nonce, Timestamp, Sequence Number)</span> غير موجودة في سلايدات L4 الحالية.",
+        "explanation": ""
     },
     {
         "id": "viii",
@@ -605,10 +615,10 @@ EXAM_MCQS = [
             "Intrusion detection"
         ],
         "ans": "C",
-        "concept": "L3, Digital Signature",
+        "concept": "L3 (Slides 30–31): Digital Signature",
         "explanation": (
             "<strong>الإجابة الصحيحة: (C) <span class='en-inline'>Digital signature</span></strong><br>"
-            "تشفير هاش الرسالة بالـ <span class='en-inline'>Private Key</span> للمرسل والتحقق منه بالـ <span class='en-inline'>Public Key</span> هو تعريف الـ <strong class='en-inline'>Digital Signature</strong>."
+            "تشفير هاش الرسالة بالمفتاح الخاص للمرسل وفكه بالمفتاح العام للتحقق من السلامة والمصدر هو تعريف <strong class='en-inline'>Digital Signature</strong> (L3 Slide 31)."
         )
     },
     {
@@ -621,10 +631,10 @@ EXAM_MCQS = [
             "Access control triples"
         ],
         "ans": "B",
-        "concept": "L5, Access Control List (ACL)",
+        "concept": "L5 (Slides 13, 16): Access Control List (ACL)",
         "explanation": (
             "<strong>الإجابة الصحيحة: (B) <span class='en-inline'>Access Control List (ACL)</span></strong><br>"
-            "لما القائمة تكون مرتبطة بكل <strong class='en-inline'>Object</strong> وتحدد حقوق كل <span class='en-inline'>Subject</span> عليه، ده تعريف الـ <span class='en-inline'>ACL</span> (عمود من المصفوفة). أما <span class='en-inline'>Capability list</span> فبتكون مع الـ <span class='en-inline'>Subject</span>."
+            "القائمة المرتبطة بكل <strong class='en-inline'>Object</strong> لتحديد حقوق كل <span class='en-inline'>Subject</span> عليه هي الـ <span class='en-inline'>ACL</span> (عمود من المصفوفة، L5 Slide 16)."
         )
     },
     {
@@ -637,10 +647,10 @@ EXAM_MCQS = [
             "Blind"
         ],
         "ans": "D",
-        "concept": "L5 / Labs, Blind (Inferential) SQL Injection",
+        "concept": "Lab 6 (Slide 28): Inferential (Blind) SQL Injection",
         "explanation": (
             "<strong>الإجابة الصحيحة: (D) <span class='en-inline'>Blind</span></strong><br>"
-            "في <strong class='en-inline'>Blind (Inferential) SQLi</strong> مفيش بيانات بترجع مباشرة، لكن المهاجم يستنتجها من سلوك الموقع أو زمن استجابة السيرفر."
+            "(موجود نصاً في <span class='en-inline'>Lab 6 Slide 28</span> — وغير موجود في محاضرات L1–L10): في <strong class='en-inline'>Blind (Inferential) SQLi</strong> لا يوجد نقل مباشر للبيانات، بل يستنتجها المهاجم من سلوك السيرفر."
         )
     }
 ]
@@ -681,10 +691,10 @@ def generate_exams_html():
     # 2026 Q1: 10 MCQs
     exam2026_q1 = """
     <div id="exam2026-q1" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-rule pb-4"><div><span class="px-2.5 py-0.5 rounded bg-ok-soft border border-ok/40 text-ok text-xs font-semibold">Final 2026, Question 1 (10 Marks)</span>
-                <h4 class="text-xl font-bold text-ink mt-1">10 Official MCQs (1 to 10) with Arabic+English Explanations</h4>
+                <h4 class="text-xl font-bold text-ink mt-1">10 Official MCQs (7 In Slides + 3 مش علينا)</h4>
             </div>
-            <div class="flex items-center gap-2"><span id="examMCQ2026ScoreBadge" class="px-3 py-1 rounded-[var(--radius-chip)] bg-ok-soft text-ok border border-ok/40 text-xs font-bold">0 / 10 Solved</span>
-                <button onclick="revealAllExamMCQ2026Solutions()" class="px-3 py-1 rounded-[var(--radius-pill)] bg-paper-3 hover:bg-rule text-xs text-cool border border-rule-2">Reveal All Answers</button>
+            <div class="flex items-center gap-2"><span id="examMCQ2026ScoreBadge" class="px-3 py-1 rounded-[var(--radius-chip)] bg-ok-soft text-ok border border-ok/40 text-xs font-bold">0 / 7 Solved</span>
+                <button onclick="revealAllExamMCQ2026Solutions()" class="px-3 py-1 rounded-[var(--radius-pill)] bg-paper-3 hover:bg-rule text-xs text-cool border border-rule-2">Reveal Syllabus Answers</button>
             </div>
         </div>
         <div id="examMCQ2026Container" class="space-y-4"></div>
@@ -764,57 +774,40 @@ def generate_exams_html():
     </div>
     """
 
-    # 2026 Q3: IDS Confusion Matrix + Inline vs Out-of-band + Attack ID
+    # 2026 Q3: Part I (IDS Metrics - مش علينا) + Part II (Attack ID - L6, L7, L8)
     exam2026_q3 = r"""
     <div id="exam2026-q3" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-ok-soft border border-ok/40 text-ok text-xs font-bold">Final 2026, Question 3 (15 Marks)</span>
-                <h4 class="text-lg font-bold text-ink mt-1">IDS Evaluation Metrics (Confusion Matrix), Deployment Modes &amp; Attack Identification</h4>
+                <h4 class="text-lg font-bold text-ink mt-1">Attack Identification (Part II: 4 Marks) — Note: Part I (IDS Metrics) مش علينا</h4>
             </div>
-            <span class="text-xs text-ok bg-ok-soft px-3 py-1 rounded-[var(--radius-chip)] border border-ok/30">Topic: L6, L7 &amp; L10 IDS</span>
+            <span class="text-xs text-ok bg-ok-soft px-3 py-1 rounded-[var(--radius-chip)] border border-ok/30">Part II: L6, L7 &amp; L8 | Part I: مش علينا</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block">
-                <strong class="text-cool block">I-A) Metrics &amp; Formulas (4 marks):</strong>
-                <div class="text-xs text-ink-2">من الجدول: \(TP = 380,\; FN = 20,\; FP = 4{,}500,\; TN = 495{,}100,\; N = 500{,}000\)</div>
-                <div class="math-box text-xs text-ink space-y-1.5" dir="ltr">
-                    <div>$$\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN} = \frac{380 + 495{,}100}{500{,}000} = \mathbf{99.10\%}$$</div>
-                    <div class="text-bad">$$\text{Precision} = \frac{TP}{TP + FP} = \frac{380}{380 + 4{,}500} = \frac{380}{4{,}880} \approx \mathbf{7.79\%}$$</div>
-                    <div class="text-ok">$$\text{Recall (TPR)} = \frac{TP}{TP + FN} = \frac{380}{380 + 20} = \frac{380}{400} = \mathbf{95.00\%}$$</div>
-                    <div>$$\text{FPR} = \frac{FP}{FP + TN} = \frac{4{,}500}{4{,}500 + 495{,}100} = \frac{4{,}500}{499{,}600} \approx \mathbf{0.90\%}$$</div>
-                </div>
+        <div class="p-4 rounded-[var(--radius-card)] bg-bad-soft border border-bad/40 text-xs sm:text-sm ar-block space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+                <strong class="text-bad">I) IDS Confusion Matrix (Accuracy, Precision, Recall, FPR) &amp; Inline vs. Out-of-Band Deployment (11 Marks):</strong>
+                <span class="px-2.5 py-0.5 rounded bg-paper-2 text-bad border border-bad/40 text-xs font-bold shrink-0">مش علينا</span>
             </div>
-
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-3 ar-block">
-                <div>
-                    <strong class="text-bad block">I-B) Why Accuracy is misleading? (2 marks):</strong>
-                    <p class="text-ink-2 text-xs">
-                        بسبب عدم توازن البيانات الشديد (<strong class="en-inline">Class Imbalance / Base-Rate Fallacy</strong>): \(99.92\%\) من الأحداث سليمة (\(499{,}600 / 500{,}000\)) و \(0.08\%\) فقط هجمات. حتى نظام فاشل يتنبأ بـ "سليم" دائماً سيحصل على \(99.92\%\) دقة بدون اكتشاف أي هجوم!
-                    </p>
-                </div>
-                <div>
-                    <strong class="text-ok block">I-C) More realistic metrics? (2 marks):</strong>
-                    <p class="text-ink-2 text-xs">
-                        <strong class="en-inline text-cool">Precision</strong> (تكشف أن \(7.79\%\) فقط من التنبيهات حقيقية و \(92.2\%\) إنذارات كاذبة \(\to\) <span class="en-inline">Alert Fatigue</span>) و <strong class="en-inline text-ok">Recall</strong> (تكشف نسبة الهجمات المكتشفة \(95\%\))، أو دمجهما في <strong class="en-inline">F1-Score</strong>.
-                    </p>
-                </div>
-            </div>
+            <p class="text-ink-2 text-xs">
+                <strong>مش علينا:</strong> محاضرة <span class="en-inline">Intrusion Detection Systems (IDS/IPS)</span> — المذكورة فقط كعنوان رقم <span class="en-inline">08</span> في مقدمة <span class="en-inline">L1 Slide 9</span> — غير موجودة ضمن سلايدات المنهج (<span class="en-inline">L1–L10</span>) ولا اللابات، وبالتالي حسابات مصفوفة الالتباس ومقارنة أوضاع نشر الـ IDS غير مقررة.
+            </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm ar-block">
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-1.5">
-                <strong class="text-cool block">I-D) Inline vs. Out-of-Band Deployment Mode (3 marks):</strong>
-                <p class="text-ink-2 text-xs">
-                    • <strong class="en-inline text-accent">Inline (IPS Mode):</strong> يوضع مباشرة في مسار الترافيك؛ يقدر <strong>يمنع/يحذف</strong> الهجمات لحظياً، لكنه يضيف تأخير (<span class="en-inline">Latency</span>) وقد يوقف الشبكة لو تعطل (<span class="en-inline">Single Point of Failure</span>) أو لو حصل <span class="en-inline">False Positive</span>.<br/>
-                    • <strong class="en-inline text-cool">Out-of-Band (Passive/IDS Mode):</strong> يستلم نسخة من الترافيك عبر <span class="en-inline">SPAN / TAP</span>؛ لا يسبب تأخيراً ولا يعطل الشبكة، لكنه <strong>ينبّه فقط</strong> ولا يستطيع حجب الهجمة لحظياً.
-                </p>
-            </div>
-
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2">
-                <strong class="text-accent block">II) Attack Type Identification (4 marks):</strong>
-                <p class="text-ink-2 text-xs">
-                    • <strong class="text-cool">A) CEO wire transfer email (2 marks):</strong> <strong class="en-inline text-accent">Whaling</strong> (نوع مخصص من <span class="en-inline">Spear Phishing / BEC</span> يستهدف كبار التنفيذيين مثل الـ CEO).<br/>
-                    • <strong class="text-cool">B) Fake PDF reader capturing screenshots &amp; keystrokes (2 marks):</strong> <strong class="en-inline text-bad">Trojan Horse</strong> (يعمل كبرنامج شرعي ظاهرياً، لا يتكاثر تلقائياً بل يحتاج تشغيل المستخدم، وينفذ بالخفاء حمولة <span class="en-inline">Spyware / Keylogger / RAT</span>).
-                </p>
+        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 text-xs sm:text-sm ar-block">
+            <strong class="text-accent block">II) Attack Type Identification (4 Marks — علينا من L6, L7 &amp; L8):</strong>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                <div class="p-3 rounded bg-paper-2 border border-rule">
+                    <strong class="text-cool block mb-1">A) CEO email requesting urgent wire transfer to a “partner company” (2 marks):</strong>
+                    <p class="text-ink-2 text-xs">
+                        <strong class="en-inline text-accent">Whaling</strong> (أو <strong class="en-inline text-cool">BEC — Executive/CEO Fraud</strong>): نوع مخصص من <span class="en-inline">Spear Phishing</span> يستهدف كبار التنفيذيين مثل الـ CEOs لتحويلات مالية عاجلة (<span class="en-inline">L6 Slide 14 &amp; Slide 20</span>).
+                    </p>
+                </div>
+                <div class="p-3 rounded bg-paper-2 border border-rule">
+                    <strong class="text-bad block mb-1">B) Legitimate-looking PDF reader capturing screenshots &amp; keystrokes (2 marks):</strong>
+                    <p class="text-ink-2 text-xs">
+                        • <strong>حسب الانتشار (<span class="en-inline">Propagation</span>):</strong> <strong class="en-inline text-bad">Trojan Horse</strong> — يتنكر في هيئة برنامج شرعي ولا يتكاثر ذاتياً بل يعتمد على تشغيل المستخدم (<span class="en-inline">L7 Slide 32</span>).<br/>
+                        • <strong>حسب السلوك والحمولة (<span class="en-inline">Behavior/Payload</span>):</strong> <strong class="en-inline text-accent">Spyware + Keylogger</strong> — الـ <span class="en-inline">Spyware</span> يلتقط لقطات الشاشة والـ <span class="en-inline">Keylogger</span> يسجل ضغطات لوحة المفاتيح (<span class="en-inline">L8 Slide 16</span>).
+                    </p>
+                </div>
             </div>
         </div>
     </div>
@@ -879,9 +872,9 @@ def generate_exams_html():
         <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule text-xs sm:text-sm ar-block space-y-1">
             <strong class="text-cool block">B) Model Name, Advantages &amp; Disadvantages (3 marks):</strong>
             <p class="text-ink-2 text-xs">
-                • <strong>النموذج:</strong> <strong class="en-inline text-ink">Discretionary Access Control (DAC)</strong>.<br/>
-                • <strong>المميزات:</strong> مرن وبسيط وسهل الإدارة؛ مالك الملف هو من يمنح ويسحب الصلاحيات مباشرة.<br/>
-                • <strong>العيوب:</strong> عرضة لهجوم <span class="en-inline">Trojan Horse</span> (البرنامج يرث صلاحيات المستخدم)، ولا يمنع تسريب البيانات بعد قراءتها (<span class="en-inline">No Information Flow Control</span>).
+                • <strong>النموذج:</strong> <strong class="en-inline text-ink">Discretionary Access Control (DAC)</strong> (<span class="en-inline">L5 Slides 12–16, 25</span>).<br/>
+                • <strong>المميزات:</strong> مرن وبسيط وسهل الإدارة؛ مالك الكائن (<span class='en-inline'>Owner</span>) يتحكم بحرية في منح وسحب الصلاحيات، وهو الافتراضي في معظم أنظمة التشغيل.<br/>
+                • <strong>العيوب:</strong> لا يتحكم في تدفق المعلومات بعد قراءتها (<span class="en-inline">No Information Flow Control — Slide 25</span>) فيمكن نسخ البيانات ونقلها لجهات غير مصرح لها (وبالتالي عرضة لـ <span class="en-inline">Trojan Horse</span>)، كما أن المصفوفة تكبر وتصبح مبعثرة في الأنظمة الكبيرة (<span class="en-inline">Slide 15–16</span>).
             </p>
         </div>
 
@@ -936,60 +929,25 @@ def generate_exams_html():
     # 2025 Q1: 10 T/F
     exam2025_q1 = """
     <div id="exam2025-q1" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-4"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-cool-soft border border-cool/40 text-cool  text-xs font-bold">Final 2025, Question 1</span>
-                <h4 class="text-lg font-bold text-ink mt-1">10 True / False Questions (Interactive + Arabic Explanation)</h4>
+                <h4 class="text-lg font-bold text-ink mt-1">10 True / False Questions (4 In Slides/Labs + 6 مش علينا)</h4>
             </div>
-            <div class="flex items-center gap-2"><span id="examTF2025ScoreBadge" class="px-3 py-1 rounded-[var(--radius-chip)] bg-ok-soft text-ok border border-ok/40  text-xs font-bold">0 / 10 Solved</span>
-                <button onclick="revealAllExamTFSolutions()" class="px-3 py-1 rounded-[var(--radius-pill)] bg-paper-3 hover:bg-rule text-xs  text-cool border border-rule-2">Reveal All</button>
+            <div class="flex items-center gap-2"><span id="examTF2025ScoreBadge" class="px-3 py-1 rounded-[var(--radius-chip)] bg-ok-soft text-ok border border-ok/40  text-xs font-bold">0 / 4 Solved</span>
+                <button onclick="revealAllExamTFSolutions()" class="px-3 py-1 rounded-[var(--radius-pill)] bg-paper-3 hover:bg-rule text-xs  text-cool border border-rule-2">Reveal Syllabus</button>
             </div>
         </div>
         <div id="examTF2025Container" class="space-y-3"></div>
     </div>
     """
 
-    # 2025 Q2: Asymmetric Auth Protocol
+    # 2025 Q2: Asymmetric Auth Protocol (مش علينا)
     exam2025_q2 = """
-    <div id="exam2025-q2" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-cool-soft border border-cool/40 text-cool  text-xs font-bold">Final 2025, Question 2 (14 Marks)</span>
+    <div id="exam2025-q2" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-bad/40 space-y-4"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-cool-soft border border-cool/40 text-cool text-xs font-bold">Final 2025, Question 2 (14 Marks)</span>
                 <h4 class="text-lg font-bold text-ink mt-1">Asymmetric Authentication Protocol &amp; Sequence Numbers</h4>
             </div>
-            <span class="text-xs  text-cool bg-cool-soft px-3 py-1 rounded-[var(--radius-chip)] border border-cool/30">Topic: L4 Auth Protocols</span>
+            <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-bad-soft text-bad border border-bad/40 text-xs font-bold">مش علينا (L4 Auth Protocols)</span>
         </div>
-
-        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule font-mono text-xs text-cool space-y-1"><div class="text-muted text-[11px] mb-1">Given Protocol (N₁, N₂ are Nonces):</div>
-            <div>1) A → B : ID_A</div>
-            <div>2) B → A : E(PU_A, N₁)</div>
-            <div>3) A → B : E(PR_A, N₁) || E(PU_B, N₂)</div>
-            <div>4) B → A : E(PR_B, N₂)</div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm ar-block"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-1.5"><strong class="text-cool block">(a) Explain the protocol (3 marks):</strong>
-                <p class="text-ink-2">
-                    1. <span class="en-inline">A</span> يرسل هويته <span class="en-inline">ID_A</span> لـ <span class="en-inline">B</span> لبدء الاتصال.<br/>
-                    2. <span class="en-inline">B</span> يولد رقم عشوائي <span class="en-inline">N₁</span> ويشفره بمفتاح <span class="en-inline">A</span> العام (<span class="en-inline">PU_A</span>) ويرسله لـ <span class="en-inline">A</span>.<br/>
-                    3. <span class="en-inline">A</span> يفك <span class="en-inline">N₁</span> بمفتاحه الخاص (<span class="en-inline">PR_A</span>) ويعيد تشفيره بـ <span class="en-inline">PR_A</span> لإثبات هويته، ويرسل معه تحدي جديد <span class="en-inline">N₂</span> مشفر بمفتاح <span class="en-inline">B</span> العام (<span class="en-inline">PU_B</span>).<br/>
-                    4. <span class="en-inline">B</span> يتحقق من <span class="en-inline">N₁</span> بـ <span class="en-inline">PU_A</span>، ويفك <span class="en-inline">N₂</span> بـ <span class="en-inline">PR_B</span> ويرسله موقعاً بـ <span class="en-inline">PR_B</span> لإثبات هويته لـ <span class="en-inline">A</span>.
-                </p>
-            </div>
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-1.5"><strong class="text-ok block">(b) Unilateral or Mutual authentication? (3 marks):</strong>
-                <p class="text-ink-2">
-                    <strong class="text-ok en-inline">Mutual Authentication</strong> (مصادقة متبادلة)، لأن الطرفين أثبتا هويتهما لبعضهما:<br/>
-                    <span class="en-inline">A</span> أثبت امتلاكه لـ <span class="en-inline">PR_A</span> بفك وتوقيع <span class="en-inline">N₁</span>.<br/>
-                    <span class="en-inline">B</span> أثبت امتلاكه لـ <span class="en-inline">PR_B</span> بفك وتوقيع <span class="en-inline">N₂</span>.
-                </p>
-            </div>
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-bad/40 space-y-1.5"><strong class="text-bad block">(c) Is it secure? Attack &amp; Mitigation (5 marks):</strong>
-                <p class="text-ink-2">
-                    <strong class="text-bad en-inline">Insecure!</strong> عرضة لهجوم <strong class="en-inline text-accent">Man-in-the-Middle (MITM) / Identity Binding &amp; Reflection / Oracle Attack</strong>:<br/>
-                    <strong>السبب:</strong> الرسائل المشفرة لا تحتوي على هويات الطرفين (<span class="en-inline">ID_A, ID_B</span>) بداخلها؛ فالمهاجم يقدر يعترض التحديات ويمررها بين الجلسات أو يستغل <span class="en-inline">A/B</span> كـ <span class="en-inline">Oracle</span> لفك أو توقيع رسائل بدون ما يعرفوا بيكلموا مين.<br/>
-                    <strong>الحل (<span class="en-inline">Mitigation</span>):</strong> ربط الهويات داخل التشفير والتوقيع (مثل <span class="en-inline">E(PU_A, N₁ || ID_B)</span> و <span class="en-inline">E(PR_A, H(N₁ || ID_A || ID_B))</span>) + استخدام <span class="en-inline">Digital Certificates (PKI)</span>.
-                </p>
-            </div>
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-accent/40 space-y-1.5"><strong class="text-accent block">(d) Sequence Number Challenges (3 marks):</strong>
-                <p class="text-ink-2">
-                    1. <strong class="en-inline">Synchronization (Sync):</strong> لازم الطرفين يفضلوا متزامنين بدقة؛ لو باكت ضاع أو الشبكة اتفصلت الترتيب يبوظ.<br/>
-                    2. <strong class="en-inline">State Storage:</strong> السيرفر مضطر يخزن آخر <span class="en-inline">Sequence number</span> لكل مستخدم.<br/>
-                    3. <strong class="en-inline">Wrap-around / Reset:</strong> لو العداد وصل للحد الأقصى أو اتصفر عند إعادة التشغيل ممكن يحصل <span class="en-inline">Replay</span> لو المفتاح متغيرش.
-                </p>
-            </div>
+        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule text-xs sm:text-sm ar-block text-ink-2">
+            <strong class="text-bad">مش علينا:</strong> مسائل تحليل بروتوكولات المصادقة غير المتماثلة وتحديات الـ <span class="en-inline">Sequence Numbers</span> غير موجودة في سلايدات المحاضرة 4 (<span class="en-inline">User Authentication</span>) الحالية ولا في اللابات.
         </div>
     </div>
     """
@@ -1007,9 +965,9 @@ def generate_exams_html():
                     <div>\\(N = 26\\text{ (A–Z)} + 26\\text{ (a–z)} + 10\\text{ (0–9)} = 62\\)</div>
                     <div>\\(K = 62^{8} = 218{,}340{,}105{,}584{,}896 \\approx 2.1834 \\times 10^{14}\\)</div>
                     <div>\\(\\text{Entry size} = 8\\text{ B (password)} + 32\\text{ B (SHA-256)} = 40\\text{ bytes}\\)</div>
-                    <div class="text-ok font-semibold pt-1 border-t border-rule">$$\\text{Total} = 62^{8} \\times 40 = 8.7336 \\times 10^{15}\\text{ B} \\approx 8.73\\text{ PB} \\text{ (or } 7.76\\text{ PiB)}$$</div>
+                    <div class="text-ok font-semibold pt-1 border-t border-rule">$$\\text{Total} = 62^{8} \\times 40 = 8.7336 \\times 10^{15}\\text{ B} \\approx 8.73\\text{ PB} \\;(\\text{or } 7{,}943\\text{ TB binary } /\\; 7.76\\text{ PiB})$$</div>
                 </div>
-                <p class="text-[11px] text-muted">ملاحظة: لو افترضت SHA-256 كنص Hex (\\(64\\text{ bytes}\\)) يبقى الإدخال \\(72\\text{ bytes}\\) والإجمالي \\(\\approx 15.72\\text{ PB}\\).</p>
+                <p class="text-[11px] text-muted">ملاحظة: طريقة <span class='en-inline'>L4 Slide 19</span> تحسب (<span class='en-inline'>8B pass + hash bytes</span>) وتقسم على \\(1024^4\\). ولو بدون تخزين الباسورد (\\(32\\text{ B}\\)): \\(6.99\\text{ PB}\\) أو \\(6{,}355\\text{ TB}\\) ثنائي.</p>
             </div>
             <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-cool block">(b) How Attacker Reduces Storage (3 marks):</strong>
                 <p class="text-ink-2">
@@ -1085,12 +1043,12 @@ def generate_exams_html():
     exam2023_q1 = """
     <div id="exam2023-q1" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-rule pb-4"><div><span class="px-2.5 py-0.5 rounded bg-accent-soft border border-accent/40 text-accent  text-xs font-semibold">Final 2023, Question 1 (10 Marks)
                 </span>
-                <h4 class="text-xl font-bold text-ink mt-1">10 Official MCQs (i to x) with Arabic+English Explanations</h4>
+                <h4 class="text-xl font-bold text-ink mt-1">10 Official MCQs (5 In Slides/Labs + 5 مش علينا)</h4>
             </div>
-            <div class="flex items-center gap-2"><span id="examMCQScoreBadge" class="px-3 py-1 rounded-[var(--radius-chip)] bg-ok-soft text-ok border border-ok/40  text-xs font-bold">0 / 10 Solved
+            <div class="flex items-center gap-2"><span id="examMCQScoreBadge" class="px-3 py-1 rounded-[var(--radius-chip)] bg-ok-soft text-ok border border-ok/40  text-xs font-bold">0 / 5 Solved
                 </span>
                 <button onclick="revealAllExamMCQSolutions()" class="px-3 py-1 rounded-[var(--radius-pill)] bg-paper-3 hover:bg-rule text-xs  text-cool border border-rule-2">
-                    Reveal All Answers
+                    Reveal Syllabus Answers
                 </button>
             </div>
         </div>
@@ -1141,7 +1099,7 @@ def generate_exams_html():
             <div><span class="text-accent font-bold">-- b) Account A propagates DELETE on PROJECT to Account C (Relation Level)</span><br/>
             GRANT DELETE ON PROJECT TO C; <span class="text-muted">-- (executed by Account A)</span></div>
 
-            <div><span class="text-accent font-bold">-- c) B &amp; C members of <code>HR</code> role modifying only Mgr_ssn of DEPARTMENT (RBAC + Column Level)</span><br/>
+            <div><span class="text-accent font-bold">-- c) B &amp; C members of HR role modifying only Mgr_ssn of DEPARTMENT (RBAC + Column Level)</span><br/>
             CREATE ROLE HR;<br/>
             GRANT UPDATE (Mgr_ssn) ON DEPARTMENT TO HR;<br/>
             GRANT HR TO B, C;</div>
@@ -1160,26 +1118,15 @@ def generate_exams_html():
     </div>
     """
 
-    # 2023 Q5: Asymmetric Auth Protocol
+    # 2023 Q5: Asymmetric Auth Protocol (مش علينا)
     exam2023_q5 = """
-    <div id="exam2023-q5" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-4"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-accent-soft border border-accent/40 text-accent  text-xs font-bold">Final 2023, Question 5 (5 Marks)</span>
+    <div id="exam2023-q5" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-bad/40 space-y-4"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-accent-soft border border-accent/40 text-accent text-xs font-bold">Final 2023, Question 5 (5 Marks)</span>
                 <h4 class="text-lg font-bold text-ink mt-1">Asymmetric Challenge-Response Protocol</h4>
             </div>
-            <span class="text-xs  text-accent bg-accent-soft px-3 py-1 rounded-[var(--radius-chip)] border border-accent/30">Topic: L4 Auth Protocols</span>
+            <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-bad-soft text-bad border border-bad/40 text-xs font-bold">مش علينا (L4 Auth Protocols)</span>
         </div>
-
-        <div class="p-3 rounded-[var(--radius-card)] bg-paper-3 border border-rule font-mono text-xs text-cool">1) A → B : ID_A &nbsp;|&nbsp; 2) B → A : R₁ &nbsp;|&nbsp; 3) A → B : E(PR_A, R₁)
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm ar-block"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule"><strong class="text-cool block mb-1">a) Explain the protocol:</strong>
-                <p class="text-ink-2"><span class="en-inline">A</span> يطلب المصادقة بإرسال <span class="en-inline">ID_A</span>. <span class="en-inline">B</span> يرسل تحدي عشوائي <span class="en-inline">R₁</span> في العلن. <span class="en-inline">A</span> يوقعه بمفتاحه الخاص <span class="en-inline">PR_A</span> ويرجعه، و<span class="en-inline">B</span> يتحقق منه بمفتاح <span class="en-inline">A</span> العام <span class="en-inline">PU_A</span>.</p>
-            </div>
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule"><strong class="text-accent block mb-1">b) Unilateral or Mutual?</strong>
-                <p class="text-ink-2"><strong class="text-accent en-inline">Unilateral Authentication</strong> (أحادية الاتجاه): لأن <span class="en-inline">A</span> فقط هو اللي أثبت هويته لـ <span class="en-inline">B</span>، بينما <span class="en-inline">B</span> لم يثبت هويته لـ <span class="en-inline">A</span>.</p>
-            </div>
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-bad/40"><strong class="text-bad block mb-1">c) Is it secure? Attack?</strong>
-                <p class="text-ink-2"><strong class="text-bad en-inline">Insecure!</strong> 1) عرضة لانتحال شخصية <span class="en-inline">B / MITM</span> لعدم مصادقة <span class="en-inline">B</span>. 2) عرضة لهجوم <strong class="en-inline">Chosen-Plaintext / Signing Oracle Attack</strong> لأن أي حد يقدر يبعت لـ <span class="en-inline">A</span> رسالة على إنها <span class="en-inline">R₁</span> وياخد توقيع <span class="en-inline">A</span> (<span class="en-inline">E(PR_A, R₁)</span>) عليها!</p>
-            </div>
+        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule text-xs sm:text-sm ar-block text-ink-2">
+            <strong class="text-bad">مش علينا:</strong> مسائل تحليل بروتوكولات المصادقة غير المتماثلة (<span class="en-inline">Challenge-Response Protocol</span>) غير موجودة في سلايدات المحاضرة 4 الحالية ولا في اللابات.
         </div>
     </div>
     """
@@ -1194,26 +1141,26 @@ def generate_exams_html():
     # 2024 Q1: 10 T/F
     exam2024_q1 = """
     <div id="exam2024-q1" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-4"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-cool-soft border border-cool/40 text-cool text-xs font-bold">Final 2024, Question 1 (15 Marks)</span>
-                <h4 class="text-lg font-bold text-ink mt-1">10 Official True/False &amp; Correct Statements (Interactive)</h4>
+                <h4 class="text-lg font-bold text-ink mt-1">10 Official True/False Questions (6 In Slides/Labs + 4 مش علينا)</h4>
             </div>
-            <div class="flex items-center gap-2"><span id="examTF2024ScoreBadge" class="px-3 py-1 rounded-[var(--radius-chip)] bg-ok-soft text-ok border border-ok/40 text-xs font-bold">0 / 10 Solved</span>
-                <button onclick="revealAllExamTF2024Solutions()" class="px-3 py-1 rounded-[var(--radius-pill)] bg-paper-3 hover:bg-rule text-xs text-cool border border-rule-2">Reveal All Answers</button>
+            <div class="flex items-center gap-2"><span id="examTF2024ScoreBadge" class="px-3 py-1 rounded-[var(--radius-chip)] bg-ok-soft text-ok border border-ok/40 text-xs font-bold">0 / 6 Solved</span>
+                <button onclick="revealAllExamTF2024Solutions()" class="px-3 py-1 rounded-[var(--radius-pill)] bg-paper-3 hover:bg-rule text-xs text-cool border border-rule-2">Reveal Syllabus</button>
             </div>
         </div>
         <div id="examTF2024Container" class="space-y-3"></div>
     </div>
     """
 
-    # 2024 Q2: 95^8 SHA-512 Brute-force + DB Storage + 10-bit Salt
+    # 2024 Q2: 95^8 SHA-512 Brute-force + DB Storage + 10-bit Salt (Verbatim L4 Slide 19)
     exam2024_q2 = r"""
     <div id="exam2024-q2" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-cool-soft border border-cool/40 text-cool text-xs font-bold">Final 2024, Question 2 (10 Marks)</span>
                 <h4 class="text-lg font-bold text-ink mt-1">Password Brute-Force Time, SHA-512 Hash DB Size &amp; 10-Bit Salt</h4>
             </div>
-            <span class="text-xs text-cool bg-cool-soft px-3 py-1 rounded-[var(--radius-chip)] border border-cool/30">Topic: L4 Password Cracking</span>
+            <span class="text-xs text-cool bg-cool-soft px-3 py-1 rounded-[var(--radius-chip)] border border-cool/30">Topic: L4 Slide 19 (Verbatim Example)</span>
         </div>
 
         <p class="ar-block text-xs sm:text-sm text-ink-2">
-            <strong>المعطيات:</strong> كلمات مرور من \(95\) حرف ASCII مطبوع، بطول \(L = 8\) حروف، ومعمول لها هاش بـ <span class="en-inline">SHA-512</span> (\(512\text{ bits} = 64\text{ bytes}\)).
+            <strong>المعطيات:</strong> كلمات مرور من \(95\) حرف ASCII مطبوع، بطول \(L = 8\) حروف، ومعمول لها هاش بـ <span class="en-inline">SHA-512</span> (\(512\text{ bits} = 64\text{ bytes}\)). <em>(هذا السؤال مطابق تماماً لمثال <span class="en-inline">L4 Slide 19</span> باختلاف طول الـ Salt فقط: 10-bit بدلاً من 120-bit).</em>
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-cool block">(1) Max Brute-Force Time at \(10^6\text{ /sec}\) (3 marks):</strong>
@@ -1224,66 +1171,33 @@ def generate_exams_html():
                 </div>
             </div>
 
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-accent block">(2) Hash Database Size (3 marks):</strong>
+            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-accent block">(2) Hash Database Size — L4 Slide 19 (3 marks):</strong>
                 <div class="math-box text-xs text-ink-2 space-y-1.5" dir="ltr">
-                    <div>$$\text{SHA-512 Hash} = \frac{512}{8} = 64\text{ bytes}$$</div>
-                    <div class="text-ok font-bold">$$\text{DB Size} = 95^{8} \times 64 \approx 4.2459 \times 10^{17}\text{ B} \approx \mathbf{424{,}589\text{ TB}}\; (\approx 424.59\text{ PB})$$</div>
-                    <div class="text-[11px] text-muted pt-1 border-t border-rule">If storing (8 B password + 64 B hash = 72 B): \(95^{8} \times 72 \approx 477{,}663\text{ TB}\).</div>
+                    <div>$$\text{SHA-512} = 64\text{ B} + 8\text{-byte password} \Rightarrow \mathbf{72\text{ bytes/entry}}$$</div>
+                    <div class="text-ok font-bold">$$\text{DB Size} = 95^{8} \times 72 \approx \mathbf{434{,}432\text{ TB}}\; (\div 1024^{4}\text{ binary})$$</div>
+                    <div class="text-[11px] text-muted pt-1 border-t border-rule">Decimal (\(\div 10^{12}\)): \(477{,}663\text{ TB}\). If storing hashes only (\(64\text{ B}\)): \(95^{8} \times 64 \approx 424{,}589\text{ TB}\) (decimal) / \(386{,}162\text{ TB}\) (binary).</div>
                 </div>
             </div>
 
             <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2 ar-block"><strong class="text-ok block">(3) 10-bit Salt + Rainbow Table? (4 marks):</strong>
                 <p class="text-ink-2 text-xs">
                     <strong class="text-bad en-inline">No!</strong> لا يمكن الاستفادة بفعالية من <span class="en-inline">Rainbow Table</span>:<br/>
-                    لأن إضافة <span class="en-inline">10-bit Salt</span> يولّد \(2^{10} = 1{,}024\) قيمة هاش مختلفة لكل باسورد، مما يضاعف حجم الجدول المطلوب \(1{,}024\times\) ويدمر ميزة تقليل المساحة (<span class="en-inline">Time-Memory Tradeoff</span>).
+                    لأن إضافة <span class="en-inline">10-bit Salt</span> يولّد \(2^{10} = 1{,}024\) قيمة هاش مختلفة لكل باسورد (كما في <span class="en-inline">L4 Slide 19</span>)، مما يضاعف مساحة الـ Rainbow Table المطلوبة بمقدار \(1{,}024\times\) ويفسد ميزة تقليل المساحة.
                 </p>
             </div>
         </div>
     </div>
     """
 
-    # 2024 Q3: Needham-Schroeder Protocol
-    exam2024_q3 = r"""
-    <div id="exam2024-q3" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-5"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-cool-soft border border-cool/40 text-cool text-xs font-bold">Final 2024, Question 3 (10 Marks)</span>
+    # 2024 Q3: Needham-Schroeder Protocol (مش علينا)
+    exam2024_q3 = """
+    <div id="exam2024-q3" class="p-6 rounded-[var(--radius-card)] bg-paper-2 border border-bad/40 space-y-4"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-3"><div><span class="px-2.5 py-0.5 rounded bg-cool-soft border border-cool/40 text-cool text-xs font-bold">Final 2024, Question 3 (10 Marks)</span>
                 <h4 class="text-lg font-bold text-ink mt-1">Needham-Schroeder KDC Symmetric Authentication Protocol</h4>
             </div>
-            <span class="text-xs text-cool bg-cool-soft px-3 py-1 rounded-[var(--radius-chip)] border border-cool/30">Topic: L4 Auth Protocols</span>
+            <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-bad-soft text-bad border border-bad/40 text-xs font-bold">مش علينا (Auth Protocols / KDC)</span>
         </div>
-
-        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule font-mono text-xs text-cool space-y-1" dir="ltr">
-            <div class="text-muted text-[11px] mb-1">Protocol Steps (with missing parts (a)–(e) filled in):</div>
-            <div>(1) A → KDC : ID_A || <strong class="text-accent">[ (a) = ID_B ]</strong> || N₁</div>
-            <div>(2) KDC → A : E(K_a, [ <strong class="text-accent">(b) = K_s</strong> || ID_A || ID_B || N₁ ]) || E(<strong class="text-accent">(c) = K_b</strong>, [ K_s || ID_A ])</div>
-            <div>(3) A → B   : E(K_b, [ K_s || ID_A ])</div>
-            <div>(4) B → A   : <strong class="text-accent">[ (d) = E(K_s, N₂) ]</strong></div>
-            <div>(5) A → B   : E(<strong class="text-accent">(e) = K_s</strong>, f(N₂))</div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm ar-block">
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-1.5">
-                <strong class="text-accent block">Missing Values (a)–(e) (5 marks):</strong>
-                <div class="font-mono text-xs text-ink-2 space-y-0.5" dir="ltr">
-                    <div><strong>(a)</strong> \(ID_B\) (Responder ID)</div>
-                    <div><strong>(b)</strong> \(K_s\) (New Session Key)</div>
-                    <div><strong>(c)</strong> \(K_b\) (B's Master Key with KDC)</div>
-                    <div><strong>(d)</strong> \(E(K_s, N_2)\) (B's Nonce Challenge)</div>
-                    <div><strong>(e)</strong> \(K_s\) (Session Key)</div>
-                </div>
-            </div>
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-1.5">
-                <strong class="text-cool block">1. Keys known by KDC initially (2 marks):</strong>
-                <p class="text-ink-2 text-xs">
-                    قبل بدء البروتوكول، الـ <span class="en-inline">KDC</span> يعرف المفاتيح السرية الدائمة المشتركة مع كل طرف فقط:<br/>
-                    <span class="en-inline font-mono text-cool">K_a</span> (بين KDC و A) و <span class="en-inline font-mono text-cool">K_b</span> (بين KDC و B).
-                </p>
-            </div>
-            <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-bad/40 space-y-1.5">
-                <strong class="text-bad block">2. Is it secure? (3 marks):</strong>
-                <p class="text-ink-2 text-xs">
-                    <strong class="text-bad en-inline">Insecure!</strong> عرضة لهجوم <strong class="en-inline text-accent">Replay Attack (Denning-Sacco)</strong>:<br/>
-                    لأن التذكرة \(E(K_b, [K_s \parallel ID_A])\) في الخطوة (3) لا تحتوي على <span class="en-inline">Timestamp</span>. لو مهاجم سرق مفتاح جلسة قديم \(K_s\)، يقدر يعيد إرسال الخطوة (3) لـ <span class="en-inline">B</span> وينتحل شخصية <span class="en-inline">A</span> ويكمل الخطوتين (4) و(5)!
-                </p>
-            </div>
+        <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule text-xs sm:text-sm ar-block text-ink-2">
+            <strong class="text-bad">مش علينا:</strong> بروتوكول <span class="en-inline">Needham-Schroeder (KDC)</span> غير موجود في سلايدات المنهج الحالية (<span class="en-inline">L1–L10</span>) ولا في اللابات.
         </div>
     </div>
     """

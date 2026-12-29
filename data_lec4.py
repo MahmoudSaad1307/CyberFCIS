@@ -13,10 +13,10 @@ LEC4_DATA = {
         <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-accent/50"><h3 class="text-lg font-bold text-accent mb-2 flex items-center gap-2">توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L4</span>)
             </h3>
             <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-ink-2">
-                <li><strong>مسألة حساب مساحة <span class="en-inline">Precomputed Table</span> و <span class="en-inline">Rainbow Tables</span> (امتحان 2025 Q3 — 11 درجة!):</strong> حساب <span class="en-inline">N^L × bytes/entry</span>، فكرة <span class="en-inline">Hash Chains &amp; Reduction Functions</span> لتقليل المساحة، وأهم طرق الحماية (<span class="en-inline">Salting, Argon2/bcrypt, Pepper, Length, MFA</span>).</li>
-                <li><strong>بروتوكولات المصادقة غير المتماثلة (<span class="en-inline">Asymmetric Auth Protocols</span> — امتحان 2025 Q2 &amp; 2023 Q5):</strong> تحديد هل هو <span class="en-inline">Unilateral</span> (طرف واحد يثبت هويته) ولا <span class="en-inline">Mutual</span> (الطرفين)، اكتشاف ثغرة <span class="en-inline">MITM / Reflection / Signing Oracle</span>، ومعرفة مشاكل الـ <span class="en-inline">Sequence Numbers</span> (مشكلة الـ <span class="en-inline">Synchronization</span>).</li>
-                <li><strong>أسئلة الـ <span class="en-inline">MCQ</span> المتكررة (امتحان 2023 Q1.iv, vi, vii):</strong>
-                    <span class="en-inline">Challenge-Response</span> (إثبات معرفة السر بدون إرساله)، <span class="en-inline">Time-Variant Parameters (TVP)</span> (<span class="en-inline">Nonce, Timestamp, Sequence Number</span> لمنع الـ <span class="en-inline">Replay Attack</span>)، وتذكرة <span class="en-inline">Kerberos Ticket</span> المشفرة بمفتاح <span class="en-inline">AS</span> و <span class="en-inline">TGS</span>.</li>
+                <li><strong>مسألة حساب وقت الـ Brute-Force ومساحة <span class="en-inline">Precomputed Table</span> و <span class="en-inline">Rainbow Tables</span> (امتحان 2025 Q3 — 11 درجة و 2024 Q2 — 10 درجات طبق الأصل من Slide 19!):</strong> حساب <span class="en-inline">N^L / Rate</span> و <span class="en-inline">N^L × bytes/entry</span>، فكرة <span class="en-inline">Rainbow Tables (TMTO)</span>، وأهم طرق الحماية (<span class="en-inline">Salting, Key-Stretching, Password Length</span>).</li>
+                <li><strong>هجمات كلمات المرور الـ 8 (Slides 20–26 — 2026 Q1.5 &amp; 2024 Q1.9):</strong> التمييز بين <span class="en-inline">Password Spraying</span> (باسورد شائع على حسابات كثيرة لتفادي القفل)، <span class="en-inline">Brute-Force (Specific Account)</span>، <span class="en-inline">Offline Dictionary</span>، و<span class="en-inline">Credential Stuffing</span>.</li>
+                <li><strong>عوامل المصادقة والقياسات الحيوية (<span class="en-inline">Biometrics &amp; Tokens</span>):</strong> <span class="en-inline">Knowledge / Possession / Inherence (Static vs Dynamic)</span> (2024 Q1.8)، والـ <span class="en-inline">TOTP vs HOTP</span> والـ <span class="en-inline">FAR / FRR / EER</span>.</li>
+                <li><strong>تنبيه هام (مش علينا):</strong> مواضيع <span class="en-inline">Kerberos (AS/TGS/TGT)</span>، و<span class="en-inline">Suppress-Replay</span>، و<span class="en-inline">Needham-Schroeder (KDC)</span>، ومسائل تحليل بروتوكولات المصادقة و<span class="en-inline">TVPs / Sequence Numbers</span> غير موجودة في سلايدات <span class="en-inline">L4</span> الحالية (<strong class="text-bad">مش علينا</strong>).</li>
             </ul>
         </div>
 
@@ -105,22 +105,12 @@ LEC4_DATA = {
             </div>
         </div>
 
-        <!-- Section 4: Challenge-Response, TVP & Kerberos (Exam Focus) -->
-        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-cool/40"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">4. بروتوكولات المصادقة و <span class="en-inline">TVP</span> و <span class="en-inline">Kerberos</span> (هام جداً للامتحان!)
+        <!-- Section 4: Out-of-Syllabus Scope Clarification -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-bad/40"><h3 class="text-xl font-bold text-bad mb-2 flex items-center gap-2">4. حدود المنهج في المحاضرة 4 (<span class="en-inline">What is NOT in L4 Slides — مش علينا</span>)
             </h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-ink-2"><div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-cool block mb-1"><span class="en-inline">Challenge-Response</span></strong>
-                    المدّعي (<span class="en-inline">Prover</span>) يثبت للمحقق (<span class="en-inline">Verifier</span>) إنه عارف السر <strong>بدون ما يبعت السر نفسه</strong> (بيستقبل تحدي/رقم عشوائي <span class="en-inline">R / Nonce</span> ويشفره بمفتاحه السري).
-                </div>
-                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-accent block mb-1"><span class="en-inline">Time-Variant Parameters (TVP)</span></strong>
-                    تمنع <span class="en-inline">Replay Attack</span> وتضمن الحداثة (<span class="en-inline">Timeliness</span>):<br/>
-                    1. <span class="en-inline">Nonce</span> (رقم عشوائي لمرة واحدة)<br/>
-                    2. <span class="en-inline">Timestamp</span> (يحتاج مزامنة ساعات)<br/>
-                    3. <span class="en-inline">Sequence Number</span> (عداد رسائل — تحديه: <span class="en-inline">Sync &amp; State</span>).
-                </div>
-                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-cool block mb-1"><span class="en-inline">Kerberos Ticket</span></strong>
-                    الـ <span class="en-inline">Ticket-Granting Ticket (TGT)</span> اللي بيصدرها الـ <span class="en-inline">Authentication Server (AS)</span> بتكون مشفرة بمفتاح سري مشترك بين <strong><span class="en-inline">AS</span> و <span class="en-inline">Ticket Granting Server (TGS)</span></strong> فقط (العميل مبيفكهاش!).
-                </div>
-            </div>
+            <p class="text-xs text-ink-2">
+                تكتفي سلايدات <span class="en-inline">L4</span> الحالية بالأساسيات (الفرق بين <span class="en-inline">One-way vs. Mutual Authentication</span> في Slide 3، وذكر اسم <span class="en-inline">Challenge-response protocols</span> فقط ضمن حلول <span class="en-inline">Eavesdropping</span> في Slide 26). أما مواضيع المنهج القديم/الامتحانات السابقة مثل <strong class="en-inline text-bad">Kerberos، Suppress-Replay، Needham-Schroeder (KDC)، Time-Variant Parameters (TVPs)، وتحليل البروتوكولات وSequence Numbers</strong> فغير موجودة في سلايدات المحاضرة (<strong class="text-bad">مش علينا</strong>).
+            </p>
         </div>
 
         <!-- Section 5: Tokens & Biometrics -->
@@ -160,8 +150,8 @@ LEC4_DATA = {
         {"title": "Spraying vs Stuffing vs Brute Force", "content": "Brute Force: احتمالات كتير على حساب واحد | Spraying: باسوردات شائعة على حسابات كتير (يفلت من Lockout) | Stuffing: تسريبات قديمة على مواقع تانية."},
         {"title": "TOTP vs HOTP", "content": "T = Time (وقت 30-60 ثانية، ساعة) | H = HMAC Counter / Event (دوسة زر، عداد)."},
         {"title": "FAR vs FRR vs EER", "content": "FAR = قبلت حرامي (خطر أمني) | FRR = رفضت صاحب البيت (إزعاج) | EER = نقطة التقاطع FAR = FRR (الأقل أفضل)."},
-        {"title": "TVP 3 Types", "content": "Nonce (عشوائي) + Timestamp (وقت) + Sequence Number (عداد) — كلهم لمنع Replay Attack."},
-        {"title": "Kerberos Ticket Key", "content": "التذكرة الصادرة من AS بتكون مشفرة بمفتاح معروف لـ AS و TGS بس (مش العميل!)."}
+        {"title": "Weak Password Shortcuts (Slide 10)", "content": "Common words | LeetSpeak (p@55w0rd) | Predictable (123456) | Personal info | Mnemonics (mlcrc)."},
+        {"title": "Verification (1:1) vs Identification (1:N)", "content": "Verification (1:1) = هل ده فلان فعلاً؟ Identification (1:N) = بحث في كل القاعدة لمعرفة هوية الشخص."}
     ],
     "memory_drills_html": """
     <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-cool/30 space-y-4 ar-block"><h3 class="text-lg font-bold text-cool flex items-center gap-2">إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
@@ -174,8 +164,8 @@ LEC4_DATA = {
             </div>
             <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-ok block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
                 <ul class="space-y-1.5">
-                    <li>احسب بإيدك: <span class="en-inline">62⁸ × (8 + 32) bytes</span> وتأكد إنك بتطلعها بالـ TB والـ PB زي فاينال 2025.</li>
-                    <li>راجع سؤال البروتوكولين في تاب <span class="en-inline">Solved Finals</span> (2025 Q2 و 2023 Q5) عشان تعرف تطلع مين يوثّق مين وإيه الثغرة في 30 ثانية.</li>
+                    <li>احسب بإيدك: <span class="en-inline">95⁸ × (8 + 64) bytes ÷ 1024⁴ ≈ 434,432 TB</span> (مثال Slide 19) و <span class="en-inline">62⁸ × (8 + 32) bytes ≈ 8.73 PB</span> (فاينال 2025).</li>
+                    <li>راجع الـ 8 Password Attacks و <span class="en-inline">Proactive Checking (Bloom Filter)</span> و <span class="en-inline">TOTP/HOTP</span>.</li>
                 </ul>
             </div>
         </div>
@@ -185,100 +175,45 @@ LEC4_DATA = {
     <div class="space-y-6">
         <div class="p-4 rounded-[var(--radius-card)] bg-cool-soft border border-cool/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-                <h3 class="text-lg font-bold text-ink">مسائل وأسئلة الفاينال في المحاضرة 4 خطوة بخطوة (Authentication)</h3>
-                <p class="ar-block text-xs text-ink-2">حساب مساحة Precomputed Tables + تحليل بروتوكولات المصادقة + Sequence Numbers.</p>
+                <h3 class="text-lg font-bold text-ink">مسائل الفاينال المقررة في المحاضرة 4 خطوة بخطوة (L4 Slide 19 Pattern)</h3>
+                <p class="ar-block text-xs text-ink-2">حساب وقت الـ Brute-Force ومساحة Precomputed Tables + تأثير الـ Salt و Rainbow Tables.</p>
             </div>
-            <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-cool text-accent-ink text-xs font-bold shrink-0">4 Exam Patterns</span>
+            <span class="px-3 py-1 rounded-[var(--radius-chip)] bg-cool text-accent-ink text-xs font-bold shrink-0">Slide 19 Exam Pattern</span>
         </div>
 
         <!-- Problem 1: Precomputed Table Storage & Brute-Force Time -->
         <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-4">
             <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rule pb-3">
                 <h4 class="text-base font-bold text-cool">1. مسائل حساب مساحة Precomputed Table ووقت الـ Brute-Force — Final 2025 Q3 &amp; 2024 Q2</h4>
-                <span class="text-xs px-2.5 py-0.5 rounded bg-cool-soft text-cool border border-cool/30">10–11 Marks Pattern</span>
+                <span class="text-xs px-2.5 py-0.5 rounded bg-cool-soft text-cool border border-cool/30">10–11 Marks Pattern (L4 Slide 19)</span>
             </div>
             <p class="ar-block text-xs sm:text-sm text-ink-2">
-                <strong>القاعدة الذهبية:</strong> عدد الاحتمالات \(K = N^{L}\). وقت الـ Brute-Force \(= \frac{K}{\text{Rate}}\). مساحة الجدول \(= K \times \text{Entry Bytes}\).
+                <strong>القاعدة الذهبية:</strong> عدد الاحتمالات \(K = N^{L}\). وقت الـ Brute-Force \(= \frac{K}{\text{Rate}}\). مساحة الجدول حسب <span class="en-inline">Slide 19</span> \(= K \times (\text{Password bytes} + \text{Hash bytes})\).
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
                 <div class="math-box space-y-2" dir="ltr">
                     <div class="text-cool font-bold">Pattern A (Final 2025 Q3): \(N=62,\; L=8,\; \text{SHA-256}\)</div>
                     <div class="text-ink">$$K = 62^{8} \approx 2.1834 \times 10^{14},\quad \text{Entry} = 8 + 32 = 40\text{ B}$$</div>
-                    <div class="text-ok font-bold">$$\text{Total} = 62^{8} \times 40 \approx 8.73\text{ PB}$$</div>
+                    <div class="text-ok font-bold">$$\text{Total} = 62^{8} \times 40 \approx 8.73\text{ PB } (7{,}943\text{ TB binary})$$</div>
                 </div>
                 <div class="math-box space-y-2" dir="ltr">
-                    <div class="text-accent font-bold">Pattern B (Final 2024 Q2): \(N=95,\; L=8,\; \text{SHA-512},\; 10^6\text{/s}\)</div>
+                    <div class="text-accent font-bold">Pattern B (Final 2024 Q2 / L4 Slide 19): \(N=95,\; L=8,\; \text{SHA-512},\; 10^6\text{/s}\)</div>
                     <div class="text-ink">$$\text{Max Time} = \frac{95^{8}}{10^{6}} \approx 6.6342 \times 10^{9}\text{ s} \approx \mathbf{210.37\text{ years}}$$</div>
-                    <div class="text-ok font-bold">$$\text{DB Size} = 95^{8} \times 64\text{ B} \approx \mathbf{424{,}589\text{ TB}}$$</div>
+                    <div class="text-ok font-bold">$$\text{DB Size} = 95^{8} \times (8 + 64) = 95^{8} \times 72 \approx \mathbf{434{,}432\text{ TB}}\; (\text{binary TiB})$$</div>
+                    <div class="text-[11px] text-muted">Decimal (72B): 477,663 TB | Hash only (64B): 424,589 TB dec.</div>
                 </div>
             </div>
             <div class="p-3 rounded bg-paper-3 border border-rule text-xs text-ink-2 ar-block">
-                <strong>تأثير الـ Salt (حتى لو 10-bit):</strong> يولّد \(2^{10} = 1{,}024\) هاش مختلف لنفس الباسورد \(\implies\) يدمر فاعلية الـ Rainbow Table تماماً. (الحماية الكاملة: Salt + Argon2id/bcrypt + Pepper + MFA).
+                <strong>تأثير الـ Salt (حتى لو 10-bit أو 120-bit):</strong> يولّد \(2^{s}\) قيمة هاش مختلفة لنفس الباسورد \(\implies\) يجعل الـ Rainbow Table غير مجدية. (طرق الحماية في Slide 17: كلمات مرور أطول، خوارزميات هاش أبطأ Key Stretching، و Salt كبير وفريد).
             </div>
         </div>
 
-        <!-- Problem 2: Needham-Schroeder KDC Protocol (Final 2024 Q3) -->
-        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-3">
-            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rule pb-2">
-                <h4 class="text-base font-bold text-ok">2. تحليل بروتوكول Needham-Schroeder (KDC Symmetric) — Final 2024 Q3</h4>
-                <span class="text-xs px-2.5 py-0.5 rounded bg-ok-soft text-ok border border-ok/30">10 Marks Pattern</span>
-            </div>
-            <div class="font-mono text-xs text-cool bg-paper-3 p-3 rounded border border-rule space-y-1" dir="ltr">
-                <div>1) A → KDC : ID_A || ID_B || N₁</div>
-                <div>2) KDC → A : E(K_a, [K_s || ID_A || ID_B || N₁]) || E(K_b, [K_s || ID_A])</div>
-                <div>3) A → B   : E(K_b, [K_s || ID_A])</div>
-                <div>4) B → A   : E(K_s, N₂) &nbsp;&nbsp;|&nbsp;&nbsp; 5) A → B : E(K_s, f(N₂))</div>
-            </div>
-            <p class="ar-block text-xs text-ink-2">
-                • <strong>مفاتيح KDC المبدئية:</strong> \(K_a, K_b\) فقط.<br/>
-                • <strong>هل هو آمن؟</strong> <strong class="text-bad">لا (Insecure)</strong> — عرضة لـ <strong>Replay Attack (Denning-Sacco)</strong> لأن التذكرة في خطوة (3) بدون Timestamp، فلو مهاجم معاه \(K_s\) قديم يقدر يعيد إرسال خطوة (3) لـ B وينتحل شخصية A.
+        <!-- Note about removed protocol problems -->
+        <div class="p-4 rounded-[var(--radius-card)] bg-bad-soft border border-bad/40 text-xs sm:text-sm ar-block space-y-1">
+            <strong class="text-bad block">تنبيه: مسائل البروتوكولات في الامتحانات السابقة (مش علينا)</strong>
+            <p class="text-ink-2 text-xs">
+                مسائل بروتوكولات المصادقة (<span class="en-inline">2025 Q2 Asymmetric Protocol + Sequence Numbers</span>، <span class="en-inline">2024 Q3 Needham-Schroeder KDC</span>، و <span class="en-inline">2023 Q5 Asymmetric Protocol</span>) غير موجودة في سلايدات المحاضرة 4 الحالية (<strong class="text-bad">مش علينا</strong>).
             </p>
-        </div>
-
-        <!-- Problem 2: Authentication Protocols Analysis -->
-        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-4">
-            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-rule pb-3">
-                <h4 class="text-base font-bold text-accent">2. إزاي تحل أي سؤال Protocol Analysis في 3 خطوات — Final 2025 Q2 &amp; 2023 Q5</h4>
-                <span class="text-xs px-2.5 py-0.5 rounded bg-accent-soft text-accent border border-accent/30">5–14 Marks Pattern</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm ar-block">
-                <div class="p-4 rounded bg-paper-3 border border-rule space-y-2">
-                    <strong class="text-cool block">نموذج A: بروتوكول متبادل (Final 2025 Q2)</strong>
-                    <div class="font-mono text-xs text-cool bg-paper-2 p-2.5 rounded" dir="ltr">
-                        1) A → B : ID_A<br/>
-                        2) B → A : E(PU_A, N₁)<br/>
-                        3) A → B : E(PR_A, N₁) || E(PU_B, N₂)<br/>
-                        4) B → A : E(PR_B, N₂)
-                    </div>
-                    <p class="text-ink-2 text-xs">
-                        • <strong>النوع:</strong> <strong class="text-ok">Mutual</strong> (كل طرف فك تحدي ووقّع بـ `PR` بتاعه).<br/>
-                        • <strong>الثغرة:</strong> <strong class="text-bad">MITM / Reflection / Oracle</strong> لأن الهويات `ID_A, ID_B` مش جوه التشفير.<br/>
-                        • <strong>الحل:</strong> ضمّ الهوية جوه التشفير والتوقيع + شهادات `PKI`.
-                    </p>
-                </div>
-                <div class="p-4 rounded bg-paper-3 border border-rule space-y-2">
-                    <strong class="text-accent block">نموذج B: بروتوكول أحادي (Final 2023 Q5)</strong>
-                    <div class="font-mono text-xs text-cool bg-paper-2 p-2.5 rounded" dir="ltr">
-                        1) A → B : ID_A<br/>
-                        2) B → A : R₁<br/>
-                        3) A → B : E(PR_A, R₁)
-                    </div>
-                    <p class="text-ink-2 text-xs">
-                        • <strong>النوع:</strong> <strong class="text-accent">Unilateral</strong> (`A` بس اللي أثبت هويته، `B` لأ).<br/>
-                        • <strong>الثغرة:</strong> <strong class="text-bad">Impersonation of B + Signing Oracle</strong> (أي حد يبعت `R₁` لـ `A` وياخد توقيعه!).
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Problem 3: Sequence Number Challenges -->
-        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-rule space-y-2 ar-block text-xs sm:text-sm">
-            <h4 class="text-base font-bold text-ok">3. تحديات استخدام Sequence Numbers (بدل Nonce/Timestamp) — Final 2025 Q2(d)</h4>
-            <ul class="list-disc list-inside space-y-1 text-ink-2">
-                <li><strong>Synchronization:</strong> أي Packet ضايع أو فصل شبكة يكسر الترتيب بين الطرفين.</li>
-                <li><strong>State Storage:</strong> السيرفر لازم يخزن آخر Sequence Number لكل مستخدم.</li>
-                <li><strong>Wrap-around / Reset:</strong> لو العداد وصل للحد الأقصى أو اتصفر عند إعادة التشغيل ممكن يحصل Replay Attack.</li>
-            </ul>
         </div>
     </div>
     """,

@@ -10,16 +10,14 @@ LEC10_DATA = {
     "badge": "L10: Layer 2, Wireless, DMZ, ZTA & IDS/IPS",
     "summary_html": """
     <div class="space-y-6 ar-block"><!-- Exam Hotspots Banner -->
-        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-accent/50"><h3 class="text-lg font-bold text-accent mb-2 flex items-center gap-2">توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L10 (أعلى محاضرة في T/F 2025!)</span>)
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-accent/50"><h3 class="text-lg font-bold text-accent mb-2 flex items-center gap-2">توقعات الامتحان ونقاط التركيز (<span class="en-inline">Exam Hotspots — L10</span>)
             </h3>
             <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-ink-2">
-                <li><strong>6 أسئلة كاملة من أصل 10 في <span class="en-inline">Final 2025 Q1</span> جت من مواضيع المحاضرة دي!</strong></li>
-                <li>• <strong><span class="en-inline">DMZ</span> (2025 Q1.3 — <span class="text-ok">True</span>):</strong> استخدام شائع للـ <span class="en-inline">DMZ</span> هو استضافة السيرفرات المكشوفة للجمهور مثل الـ <span class="en-inline">Web &amp; Email Servers</span>.</li>
-                <li>• <strong><span class="en-inline">Defense in Depth</span> (2025 Q1.4 — <span class="text-bad">False</span>):</strong> معناها طبقات حماية <strong>متعددة متداخلة</strong> (<span class="en-inline">Multiple layers</span>) وليس طبقة واحدة (<span class="en-inline">Single layer</span>)!</li>
-                <li>• <strong><span class="en-inline">Promiscuous Mode</span> (2025 Q1.6 — <span class="text-bad">False</span>):</strong> الـ <span class="en-inline">Promiscuous Mode</span> بيسمح للـ <span class="en-inline">Passive Sensor</span> يتنصت على كل الترافيك المنسوخ (<span class="en-inline">SPAN/Mirror port</span>) — اللي لازم يتحط في المسار الفيزيائي (<span class="en-inline">Inline</span>) هو الـ <strong class="en-inline">IPS</strong> مش Promiscuous Mode!</li>
-                <li>• <strong><span class="en-inline">IPS</span> vs <span class="en-inline">Signature-based IDS</span> (2025 Q1.7 <span class="text-ok">True</span> &amp; Q1.8 <span class="text-bad">False</span>):</strong> الـ <span class="en-inline">IPS</span> بيمنع الهجمات فوريا (<span class="en-inline">Actively blocks in real time</span>)، بينما الـ <span class="en-inline">Signature-based IDS</span> <strong>غير فعال</strong> ضد الـ <span class="en-inline">Zero-day attacks</span>.</li>
-                <li>• <strong><span class="en-inline">Honeypot</span> (2025 Q1.9 — <span class="text-bad">False</span>):</strong> الـ <span class="en-inline">Honeypot</span> طعم لجذب المهاجمين ولا يجب أبداً أن يحتوي على بيانات إنتاج حقيقية أو حساسة (<span class="en-inline">Decoy data only</span>).</li>
-                <li>• <strong><span class="en-inline">Ingress vs Egress</span> (2025 Q1.10 — <span class="text-bad">False</span>):</strong> <span class="en-inline">Ingress</span> يراقب الداخل للشبكة؛ اللي بيمنع الترافيك الخارج غير المصرح به هو الـ <strong class="en-inline">Egress monitoring</strong>!</li>
+                <li><strong>أسئلة الصواب/الخطأ ومقالي 2026 و 2025 المقررة من <span class="en-inline">L10</span>:</strong></li>
+                <li>• <strong><span class="en-inline">DMZ</span> (2025 Q1.3 — <span class="text-ok">True</span> — Slide 32):</strong> منطقة عازلة تُستخدم لاستضافة السيرفرات المكشوفة للخارج مثل <span class="en-inline">Web, Email &amp; DNS Servers</span> ولا يُسمح لها ببدء اتصال حر للداخل.</li>
+                <li>• <strong><span class="en-inline">Defense in Depth</span> (2025 Q1.4 — <span class="text-bad">False</span> — Slides 23–24):</strong> تعني طبقات حماية <strong>متعددة متداخلة</strong> (<span class="en-inline">Multiple overlapping layers</span>) وليس طبقة واحدة (<span class="en-inline">Single layer</span>)!</li>
+                <li>• <strong>هجمات 2026 Q2 من <span class="en-inline">L10</span>:</strong> <span class="en-inline">MAC Flooding</span> (إغراق <span class="en-inline">CAM Table</span> وتحول السويتش لـ <span class="en-inline">Fail-open / Hub</span> — Slides 8–9)، و<span class="en-inline">Deauthentication Attack</span> (حله <span class="en-inline">WPA3 + IEEE 802.11w PMF</span> — Slides 15–16)، ومقارنة <span class="en-inline">Zero-Trust Architecture (ZTA)</span> مع أمان المحيط التقليدي (Slides 34–37).</li>
+                <li>• <strong>تنبيه هام (مش علينا):</strong> مواضيع <span class="en-inline">Promiscuous Mode</span>، <span class="en-inline">IPS Real-time Blocking</span>، <span class="en-inline">Signature-based IDS</span>، <span class="en-inline">Honeypot</span>، <span class="en-inline">Ingress/Egress Monitoring</span>، ومصفوفة <span class="en-inline">IDS Confusion Matrix</span> تتبع محاضرة <span class="en-inline">IDS</span> غير الموجودة في السلايدات (<strong class="text-bad">مش علينا</strong>).</li>
             </ul>
         </div>
 
@@ -148,81 +146,51 @@ LEC10_DATA = {
             </div>
         </div>
 
-        <!-- Section 4: Network Monitoring (Exam 2025 Direct Hits) -->
-        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-ok/40"><h3 class="text-xl font-bold text-ok mb-3 flex items-center gap-2">4. أنظمة المراقبة والدفاع الشبكي (<span class="en-inline">IDS / IPS / Honeypot / Ingress-Egress</span>)
+        <!-- Section 4: Zero-Trust Request Flow (Slides 35-37) -->
+        <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-cool/40"><h3 class="text-xl font-bold text-cool mb-3 flex items-center gap-2">4. خطوات عمل <span class="en-inline">Zero Trust Architecture (ZTA — Slides 35–37)</span>
             </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-ink-2"><div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-cool block"><span class="en-inline">IDS vs. IPS &amp; Promiscuous Mode</span></strong>
-                    • <strong class="en-inline">IDS:</strong> مراقب سلبي (بيطلع Alert فقط)، وغالباً بيشتغل بـ <strong class="en-inline">Promiscuous Mode</strong> على نسخة من الترافيك (<span class="en-inline">SPAN/TAP</span>) ومش محتاج يتحط في المسار الفيزيائي المباشر.<br/>
-                    • <strong class="en-inline">IPS:</strong> يتحط <span class="en-inline">Inline</span> في المسار و<strong>بيمنع الهجوم فوراً في الوقت الحقيقي (<span class="en-inline">Blocks in real time</span>)</strong>.<br/>
-                    • <strong class="text-bad en-inline">Signature-based IDS:</strong> يكتشف الهجمات المعروفة فقط، و<strong>غير فعال ضد <span class="en-inline">Zero-day</span></strong>.
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-ink-2">
+                <div class="p-3 bg-paper-3 rounded border border-rule-2 space-y-1.5">
+                    <strong class="text-cool block">تسلسل الطلب في <span class="en-inline">ZTA (5 Steps — Slide 36)</span>:</strong>
+                    <div>1. المستخدم يطلب الوصول إلى المورد ← يعترضه الـ <strong class="en-inline">PEP</strong>.</div>
+                    <div>2. الـ <span class="en-inline">PEP</span> يرسل التفاصيل إلى <strong class="en-inline">PDP</strong> (يضم <span class="en-inline">Policy Engine &amp; Policy Admin</span>).</div>
+                    <div>3. يجمع إشارات السياق: <span class="en-inline">MFA / Device Posture / Threat Intelligence / SIEM</span>.</div>
+                    <div>4. <strong class="en-inline">Policy Engine (PE)</strong> يحسب المخاطر عبر <strong class="en-inline">Trust Algorithm</strong> ويقرر السماح أو الرفض.</div>
+                    <div>5. مراقبة مستمرة (<strong class="en-inline">Continuous Monitoring</strong>) وإعادة تقييم الثقة لحظياً حتى بعد السماح!</div>
                 </div>
-                <div class="p-3 bg-paper-3 rounded border border-rule-2"><strong class="text-accent block"><span class="en-inline">Honeypots &amp; Ingress vs. Egress</span></strong>
-                    • <strong class="en-inline">Honeypot:</strong> مصيدة لجذب المهاجمين ودراسة أساليبهم — لازم تحتوي على <strong>بيانات وهمية (<span class="en-inline">Decoy/Fake data</span>)</strong> وليس بيانات إنتاج حساسة!<br/>
-                    • <strong class="en-inline">Ingress Monitoring:</strong> يراقب الترافيك <strong>الداخل</strong> للشبكة.<br/>
-                    • <strong class="en-inline">Egress Monitoring:</strong> يراقب الترافيك <strong>الخارج</strong> (هو اللي يمنع تسريب البيانات الخارجي <span class="en-inline">Unauthorized outbound traffic</span>).
+                <div class="p-3 bg-paper-3 rounded border border-rule-2 space-y-1.5">
+                    <strong class="text-accent block">قواعد حركة <span class="en-inline">DMZ (Slide 32)</span> &amp; <span class="en-inline">MAC Aging (Slide 7)</span>:</strong>
+                    <div>• الإنترنت الخارجي يصل للـ <span class="en-inline">DMZ</span> على البورتات اللازمة فقط.</div>
+                    <div>• الـ <span class="en-inline">DMZ</span> <strong>لا يستطيع بدء اتصال حر</strong> بالشبكة الداخلية، بينما الشبكة الداخلية تصل للـ <span class="en-inline">DMZ</span> للإدارة.</div>
+                    <div>• في السويتش: جدول <span class="en-inline">CAM Table</span> محدود السعة وتنتهي صلاحية العنصر الخامل بعد نحو <span class="en-inline">300 ثانية</span>.</div>
                 </div>
-            </div>
-            <!-- Custom SVG Visual Diagram: IDS (Promiscuous) vs IPS (Inline) & Ingress vs Egress & Honeypot -->
-            <div class="mt-4 p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule" dir="ltr"><div class="text-xs font-mono text-ok font-bold mb-2 text-center">Visual Architecture: IDS (Promiscuous) vs. IPS (Inline) · Ingress vs. Egress · Honeypot</div>
-                <svg viewBox="0 0 860 220" class="w-full h-auto max-h-60 mx-auto" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="0" y="0" width="860" height="220" rx="12" fill="#181a1f"/>
-                    <!-- Internet -->
-                    <rect x="20" y="75" width="110" height="60" rx="10" fill="#22252c" stroke="#8ab4f8" stroke-width="1.5"/>
-                    <text x="75" y="102" fill="#8ab4f8" font-size="12" font-family="monospace" text-anchor="middle" font-weight="bold">INTERNET</text>
-                    <text x="75" y="120" fill="#94a3b8" font-size="10" font-family="monospace" text-anchor="middle">External</text>
-                    <!-- Ingress / Egress Arrows -->
-                    <line x1="135" y1="90" x2="230" y2="90" stroke="#5cc98f" stroke-width="2.5"/><polygon points="230,85 240,90 230,95" fill="#5cc98f"/>
-                    <text x="185" y="80" fill="#5cc98f" font-size="10" font-family="monospace" text-anchor="middle" font-weight="bold">INGRESS (In)</text>
-                    <line x1="240" y1="122" x2="145" y2="122" stroke="#e5a93c" stroke-width="2.5"/><polygon points="145,117 135,122 145,127" fill="#e5a93c"/>
-                    <text x="188" y="140" fill="#e5a93c" font-size="10" font-family="monospace" text-anchor="middle" font-weight="bold">EGRESS (Out)</text>
-                    <!-- IPS Inline -->
-                    <rect x="245" y="65" width="150" height="80" rx="10" fill="#252830" stroke="#e5a93c" stroke-width="2"/>
-                    <text x="320" y="92" fill="#f1f3f5" font-size="12" font-family="monospace" text-anchor="middle" font-weight="bold">IPS (Inline)</text>
-                    <text x="320" y="110" fill="#a5abb6" font-size="10" font-family="monospace" text-anchor="middle">Physically in path</text>
-                    <text x="320" y="126" fill="#4ade80" font-size="10" font-family="monospace" text-anchor="middle">Blocks Real-Time!</text>
-                    <!-- Switch / TAP -->
-                    <line x1="395" y1="105" x2="475" y2="105" stroke="#94a3b8" stroke-width="2.5"/><rect x="475" y="75" width="140" height="60" rx="10" fill="#22252c" stroke="#64748b" stroke-width="1.5"/>
-                    <text x="545" y="102" fill="#e2e8f0" font-size="12" font-family="monospace" text-anchor="middle" font-weight="bold">SWITCH / SPAN</text>
-                    <text x="545" y="118" fill="#94a3b8" font-size="10" font-family="monospace" text-anchor="middle">Mirrors traffic</text>
-                    <!-- IDS Promiscuous (Off-path) -->
-                    <line x1="545" y1="135" x2="545" y2="165" stroke="#8ab4f8" stroke-width="2" stroke-dasharray="4,3"/><rect x="445" y="165" width="200" height="44" rx="8" fill="#1c2738" stroke="#8ab4f8" stroke-width="1.5"/>
-                    <text x="545" y="184" fill="#f1f3f5" font-size="11" font-family="monospace" text-anchor="middle" font-weight="bold">IDS (Promiscuous Mode)</text>
-                    <text x="545" y="199" fill="#8ab4f8" font-size="9.5" font-family="monospace" text-anchor="middle">Passive · Alerts Only · Not Inline</text>
-                    <!-- Internal LAN + Honeypot -->
-                    <line x1="615" y1="105" x2="685" y2="80" stroke="#94a3b8" stroke-width="2"/><rect x="685" y="38" width="155" height="60" rx="10" fill="#1c2a24" stroke="#5cc98f" stroke-width="1.5"/>
-                    <text x="762" y="64" fill="#f1f3f5" font-size="12" font-family="monospace" text-anchor="middle" font-weight="bold">INTERNAL LAN</text>
-                    <text x="762" y="81" fill="#a5abb6" font-size="10" font-family="monospace" text-anchor="middle">Production Assets</text>
-                    <line x1="615" y1="115" x2="685" y2="145" stroke="#e5a93c" stroke-width="2" stroke-dasharray="4,3"/><rect x="685" y="122" width="155" height="62" rx="10" fill="#2d2418" stroke="#e5a93c" stroke-width="1.5"/>
-                    <text x="762" y="148" fill="#e5a93c" font-size="12" font-family="monospace" text-anchor="middle" font-weight="bold">HONEYPOT </text>
-                    <text x="762" y="166" fill="#a5abb6" font-size="10" font-family="monospace" text-anchor="middle">Decoy Data ONLY!</text>
-                </svg>
             </div>
         </div>
     </div>
     """,
     "memory_aids": [
-        {"title": "MAC Flooding → Fail-open", "content": "يملأ الـ CAM Table بـ MACs وهمية → السويتش يشتغل زي Hub ويبعت لكل البورتات."},
-        {"title": "Evil Twin vs Rogue AP", "content": "Evil Twin = واي فاي مزيف بره بنفس الـ SSID. Rogue AP = راوتر مزروع جوه شبكة الشركة وبيتخطى الفايروول."},
-        {"title": "Bluesnarfing vs Bluejacking", "content": "Snarfing = Steal (سرقة بيانات). Jacking = Junk messages (إرسال رسائل إعلانية مزعجة)."},
-        {"title": "Defense in Depth", "content": "طبقات متعددة (Multiple layers)، مش طبقة واحدة أبداً (سؤال امتحان 2025!)."},
-        {"title": "DMZ Purpose", "content": "منطقة وسطى بتستضيف السيرفرات العامة (Web, Email, DNS) لحماية الشبكة الداخلية."},
-        {"title": "Zero Trust PE vs PEP", "content": "PE (Policy Engine) = العقل اللي يقرر. PEP (Enforcement Point) = العضلات اللي تنفذ وتقطع الاتصال."},
-        {"title": "IDS vs IPS & Signature", "content": "IDS = تنبيه فقط (Promiscuous/Passive). IPS = منع فوري (Inline/Active). Signature IDS = فاشل ضد Zero-day."},
-        {"title": "Honeypot & Ingress/Egress", "content": "Honeypot = بيانات وهمية فقط (مش حساسة). Ingress = داخل (In). Egress = خارج (Exit)."}
+        {"title": "MAC Flooding → Fail-open", "content": "يملأ الـ CAM Table بـ MACs وهمية (macof) → السويتش يشتغل زي Hub ويبعت لكل البورتات."},
+        {"title": "Evil Twin vs Rogue AP", "content": "Evil Twin = واي فاي مزيف بنفس الـ SSID. Rogue AP = AP غير مصرح متصل بـ LAN الشركة كـ Backdoor يتخطى الفايروول."},
+        {"title": "Bluesnarfing vs Bluejacking", "content": "Snarfing = Steal (سرقة بيانات مثل Contacts). Jacking = Junk messages (رسائل مزعجة غير مرغوبة)."},
+        {"title": "Defense in Depth", "content": "طبقات حماية متعددة متداخلة (Physical, Perimeter, Network, Host, App, Data, Policies)، مش طبقة واحدة أبداً."},
+        {"title": "DMZ Purpose & Rule", "content": "منطقة وسطى تستضيف السيرفرات العامة (Web, Email, DNS) والـ DMZ لا يبدأ اتصال حر للشبكة الداخلية."},
+        {"title": "Zero Trust PE vs PEP", "content": "PE (Policy Engine) = العقل اللي يقيّم بـ Trust Algorithm. PEP (Enforcement Point) = العضلات اللي تنفذ وتنهي الاتصال."},
+        {"title": "Deauth Fix vs Rogue AP Fix", "content": "منع Deauth: WPA3 + IEEE 802.11w (PMF). منع Rogue AP: تعطيل البورتات غير المستخدمة + IEEE 802.1X."},
+        {"title": "Air-Gap vs VLANs", "content": "Air-Gapped = عزل فيزيائي تام بدون أي كابل أو وايرلس. Logical (VLANs) = عزل برمجي على نفس السويتش."}
     ],
     "memory_drills_html": """
     <div class="p-5 rounded-[var(--radius-card)] bg-paper-2 border border-cool/30 space-y-4 ar-block"><h3 class="text-lg font-bold text-cool flex items-center gap-2">إزاي تحفظ المحاضرة دي بسهولة؟ (<span class="en-inline">Memory Hacks &amp; Drills</span>)
         </h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-ink-2"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-accent block">1. شفرة الاتجاهات: <span class="en-inline">In = Ingress</span> و <span class="en-inline">Exit = Egress</span></strong>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-ink-2"><div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-accent block">1. شفرة الحمايات في الشبكات: <span class="en-inline">802.11w vs 802.1X</span></strong>
                 <ul class="list-disc list-inside space-y-1">
-                    <li>أي جملة في الامتحان بتقول "منع خروج الترافيك (<span class="en-inline">Outbound</span>)" → دي وظيفة <strong class="text-cool en-inline">Egress</strong> مش Ingress!</li>
-                    <li>و <strong class="text-ok en-inline">802.11w (PMF / WPA3)</strong> → يحمي من <span class="en-inline">Deauthentication</span>، بينما <strong class="text-ok en-inline">802.1X</strong> → يمنع <span class="en-inline">Rogue AP</span>.</li>
+                    <li><strong class="text-ok en-inline">WPA3 + IEEE 802.11w (PMF)</strong> → يوثّق إطارات الإدارة ويحمي من <span class="en-inline">Deauthentication</span>.</li>
+                    <li><strong class="text-cool en-inline">IEEE 802.1X + Port Shutdown</strong> → يمنع توصيل <span class="en-inline">Rogue AP</span> بسويتش الشركة.</li>
                 </ul>
             </div>
             <div class="p-4 rounded-[var(--radius-card)] bg-paper-3 border border-rule space-y-2"><strong class="text-ok block">2. خطوات عملية في 3 دقايق لتثبيت المحاضرة:</strong>
                 <ul class="space-y-1.5">
-                    <li>راجع أسئلة الـ T/F من 3 إلى 10 في تاب <span class="en-inline">Solved Finals (2025 Q1)</span> لأنها كلها من المحاضرة دي!</li>
-                    <li>ارسم في دماغك مثلث الشبكة: <span class="en-inline">Internet → Firewall 1 → DMZ (Web/Email) → Firewall 2 → Internal LAN</span>.</li>
+                    <li>احفظ الـ 3 مبادئ بتاعت Zero Trust: <span class="en-inline">Verify Explicitly · Least Privilege (JIT/JEA) · Assume Breach</span>.</li>
+                    <li>ارسم في دماغك مثلث الشبكة: <span class="en-inline">Internet → Firewall 1 → DMZ (Web/Email/DNS) → Firewall 2 → Internal LAN</span>.</li>
                 </ul>
             </div>
         </div>
@@ -385,64 +353,69 @@ LEC10_DATA = {
         {
             "id": 15,
             "q": "In Zero Trust Architecture, which component acts as the 'brain' that evaluates signals and decides whether to grant or deny access?",
-            "options": ["Policy Enforcement Point (PEP)", "Policy Engine (PE)", "CAM Table", "Honeypot"],
+            "options": ["Policy Enforcement Point (PEP)", "Policy Engine (PE)", "CAM Table", "VLAN Tag"],
             "ans": "B",
-            "explanation": "<strong class='en-inline'>Policy Engine (PE)</strong> هو العقل اللي يقيّم الإشارات ويقرر السماح أو الرفض، والـ <span class='en-inline'>PEP</span> هو اللي بينفذ."
+            "explanation": "<strong class='en-inline'>Policy Engine (PE)</strong> هو العقل اللي يقيّم الإشارات ويقرر السماح أو الرفض، والـ <span class='en-inline'>PEP</span> هو العضلات اللي بتنفذ."
         },
         {
             "id": 16,
-            "q": "How does an Intrusion Prevention System (IPS) differ from a passive IDS?",
+            "q": "In Zero Trust Architecture (ZTA), what is the main role of the Policy Enforcement Point (PEP)?",
             "options": [
-                "An IPS cannot inspect packet payloads.",
-                "An IPS sits inline and actively blocks detected attacks in real time, whereas an IDS only alerts.",
-                "An IPS only monitors physical locks.",
-                "An IDS blocks traffic faster than an IPS."
+                "It acts as the 'muscle' that intercepts requests, enforces the PE's decision, and monitors or terminates connections.",
+                "It computes offline password hashes in a rainbow table.",
+                "It floods switch CAM tables with fake MAC addresses.",
+                "It grants implicit trust to any user inside the headquarters LAN."
             ],
-            "ans": "B",
-            "explanation": "الـ <strong class='en-inline'>IPS</strong> يقف في مسار الترافيك ويمنع الهجمات فوريا (<span class='en-inline'>Actively blocks in real time</span>)."
+            "ans": "A",
+            "explanation": "الـ <strong class='en-inline'>PEP</strong> هو نقطة التنفيذ ('العضلات') اللي تعترض الطلب وتنفذ قرار الـ <span class='en-inline'>Policy Engine</span> وتراقب أو تقطع الاتصال (Slide 37)."
         },
         {
             "id": 17,
-            "q": "Why is a Signature-based IDS ineffective at detecting zero-day attacks?",
+            "q": "In a traditional Cisco Ethernet switch, what happens to an idle entry in the CAM table after the aging timeout (typically 300 seconds)?",
             "options": [
-                "Because zero-day attacks have no previously known signature in the IDS database.",
-                "Because signature-based IDS only works on Layer 1 cables.",
-                "Because zero-day attacks use valid SSL certificates only.",
-                "Because signature-based IDS blocks all traffic by default."
+                "It is permanently locked and cannot be overwritten.",
+                "The entry expires and is removed from the CAM table so new addresses can be learned.",
+                "The switch switches into WPA3 mode.",
+                "The frame is encrypted with DES."
             ],
-            "ans": "A",
-            "explanation": "الـ <span class='en-inline'>Signature-based IDS</span> بيدور على بصمات لهجمات معروفة مسبقاً، فبيفشل أمام الـ <span class='en-inline'>Zero-day</span> الجديد."
+            "ans": "B",
+            "explanation": "جدول الـ <span class='en-inline'>CAM</span> ديناميكي وسعته محدودة، وأي عنوان خامل لفترة (~300 ثانية) تنتهي صلاحيته ويتم حذفه (Slide 7)."
         },
         {
             "id": 18,
-            "q": "What kind of data should a Honeypot contain to safely attract attackers and study their techniques?",
+            "q": "Which rule applies to network traffic entering and leaving a Demilitarized Zone (DMZ)?",
             "options": [
-                "Critical production customer databases and real passwords",
-                "Simulated/decoy data with no real sensitive production data",
-                "Live HR payroll records",
-                "Unencrypted admin private keys"
+                "External users can freely access the internal database directly without a firewall.",
+                "External users reach the DMZ only on needed ports, and the DMZ cannot freely initiate connections to the internal network.",
+                "The DMZ has higher trust than the internal network and bypasses all firewalls.",
+                "Only Bluetooth devices can connect to the DMZ."
             ],
             "ans": "B",
-            "explanation": "الـ <strong class='en-inline'>Honeypot</strong> مصيدة ولازم تحتوي على بيانات وهمية فقط (<span class='en-inline'>Decoy data</span>) وممنوع تماماً تحط فيها بيانات حساسة حقيقية."
+            "explanation": "الـ <strong class='en-inline'>DMZ</strong> لا تستطيع بدء اتصالات حرة للشبكة الداخلية، والمستخدمون من الخارج يصلون للـ DMZ عبر البورتات المطلوبة فقط (Slide 32)."
         },
         {
             "id": 19,
-            "q": "Which monitoring approach inspects OUTBOUND traffic leaving an internal network to prevent unauthorized data exfiltration?",
-            "options": ["Ingress monitoring", "Egress monitoring", "MAC flooding", "Bluesnarfing"],
+            "q": "What are the three core principles of Zero Trust Architecture (ZTA) listed in Lecture 10?",
+            "options": [
+                "Implicit Trust, Flat Network, and Single Firewall",
+                "Verify Explicitly, Least Privilege (JIT & JEA), and Assume Breach",
+                "MAC Flooding, Evil Twin, and Deauthentication",
+                "Air-Gap, CAM Flooding, and Plaintext DNS"
+            ],
             "ans": "B",
-            "explanation": "مراقبة الترافيك الخارج من الشبكة (<span class='en-inline'>Outbound</span>) هي وظيفة <strong class='en-inline'>Egress monitoring</strong> (بينما <span class='en-inline'>Ingress</span> للداخل)."
+            "explanation": "المبادئ الـ 3 للـ <strong class='en-inline'>ZTA</strong> هي: <span class='en-inline'>Verify Explicitly</span> و <span class='en-inline'>Least Privilege (JIT/JEA)</span> و <span class='en-inline'>Assume Breach</span> (Slide 34)."
         },
         {
             "id": 20,
-            "q": "Does operating a network sensor in Promiscuous Mode require placing it physically inline between the source and destination?",
+            "q": "What operational trade-off is noted for Physically Isolated (Air-Gapped) networks?",
             "options": [
-                "Yes, promiscuous mode only works inline.",
-                "No, promiscuous mode allows a passive sensor connected via a mirror/SPAN port or tap to capture all frames on the segment.",
-                "Yes, otherwise it becomes a Rogue AP.",
-                "No, because promiscuous mode only captures Bluetooth packets."
+                "They allow effortless instant public web browsing.",
+                "While highly secure with no physical links outside, data transfer is difficult and often relies on removable media which introduces its own risks.",
+                "They require sharing one Wi-Fi SSID with guest cafes.",
+                "They rely on IEEE 802.11 management frames."
             ],
             "ans": "B",
-            "explanation": "<span class='en-inline'>Promiscuous Mode</span> يتيح لكارت الشبكة التقاط كل الفريمات المنسوخة عبر <span class='en-inline'>SPAN/Mirror port</span> بدون ما يكون موجود في المسار الفيزيائي المباشر."
+            "explanation": "الشبكة المعزولة فيزيائياً (<span class='en-inline'>Air-Gapped</span>) عالية الأمان لكن نقل البيانات إليها صعب وغالباً يعتمد على وسائط محمولة (<span class='en-inline'>Removable media</span>) لها مخاطرها الخاصة (Slide 29)."
         }
     ]
 }

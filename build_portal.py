@@ -542,22 +542,22 @@ def generate_html():
             <!-- Quick Jump Anchor Pills -->
             <div class="sticky top-28 z-[200] bg-paper-3 p-2.5 rounded-[var(--radius-card)] border border-rule flex flex-wrap items-center gap-2">
                 <span class="text-xs text-muted px-2 font-medium">Jump to:</span>
-                <a href="#exam2026-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-ok border border-rule transition-colors">2026 Q1: 10 MCQs</a>
+                <a href="#exam2026-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-ok border border-rule transition-colors">2026 Q1: MCQs (3 مش علينا)</a>
                 <a href="#exam2026-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-ok border border-rule transition-colors">2026 Q2: Net/DDoS/ZTA</a>
-                <a href="#exam2026-q3" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-ok border border-rule transition-colors">2026 Q3: IDS Metrics</a>
+                <a href="#exam2026-q3" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-ok border border-rule transition-colors">2026 Q3: II فقط (I مش علينا)</a>
                 <a href="#exam2026-q4" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-ok border border-rule transition-colors">2026 Q4: DAC &amp; BLP</a>
-                <a href="#exam2025-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q1: 10 T/F</a>
-                <a href="#exam2025-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q2: Auth Protocol</a>
+                <a href="#exam2025-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q1: T/F (6 مش علينا)</a>
+                <a href="#exam2025-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-bad border border-rule transition-colors">2025 Q2 (مش علينا)</a>
                 <a href="#exam2025-q3" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q3: 62⁸ Rainbow</a>
                 <a href="#exam2025-q4" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2025 Q4: DB Matrix &amp; SQL</a>
-                <a href="#exam2024-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2024 Q1: 10 T/F</a>
+                <a href="#exam2024-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2024 Q1: T/F (4 مش علينا)</a>
                 <a href="#exam2024-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2024 Q2: 95⁸ SHA-512</a>
-                <a href="#exam2024-q3" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2024 Q3: Needham-Schroeder</a>
+                <a href="#exam2024-q3" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-bad border border-rule transition-colors">2024 Q3 (مش علينا)</a>
                 <a href="#exam2024-q4" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-cool border border-rule transition-colors">2024 Q4: SQL &amp; RBAC</a>
-                <a href="#exam2023-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q1: 10 MCQs</a>
+                <a href="#exam2023-q1" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q1: MCQs (5 مش علينا)</a>
                 <a href="#exam2023-q2" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-bad border border-rule transition-colors">2023 Q2–Q3 (مش علينا)</a>
                 <a href="#exam2023-q4" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q4: Schema SQL DCL</a>
-                <a href="#exam2023-q5" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-accent border border-rule transition-colors">2023 Q5: Auth Protocol</a>
+                <a href="#exam2023-q5" class="px-2.5 py-1 rounded-[var(--radius-chip)] text-xs bg-paper-2 hover:border-rule-2 text-bad border border-rule transition-colors">2023 Q5 (مش علينا)</a>
             </div>
 
             {exams_sections_html}
@@ -1255,6 +1255,24 @@ def generate_html():
             container.innerHTML = '';
 
             items.forEach((item, idx) => {{
+                if (item.not_in_slides) {{
+                    const card = document.createElement('div');
+                    card.className = "p-4 rounded-[var(--radius-pill)] bg-paper-3 border border-bad/40 space-y-2.5";
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="text-xs sm:text-sm font-medium text-ink">
+                                <span class="measured text-bad mr-2">${{item.id}}.</span>${{item.q}}
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded bg-bad-soft text-bad border border-bad/40 text-xs font-bold shrink-0">مش علينا</span>
+                        </div>
+                        <div class="p-3 rounded-[var(--radius-pill)] bg-bad-soft border border-bad/30 text-xs ar-block text-ink-2">
+                            <strong class="text-bad">مش علينا (غير موجود في السلايدات):</strong> ${{item.not_in_slides_reason || 'هذا السؤال غير موجود في سلايدات المنهج الحالية.'}}
+                        </div>
+                    `;
+                    container.appendChild(card);
+                    return;
+                }}
+
                 const answeredData = answersObj[idx];
                 const card = document.createElement('div');
                 card.className = "p-4 rounded-[var(--radius-pill)] bg-paper-3 border border-rule space-y-3";
@@ -1298,10 +1316,13 @@ def generate_html():
                 container.appendChild(card);
             }});
 
-            const solved = Object.keys(answersObj).length;
-            const correct = Object.values(answersObj).filter(a => a.isCorrect).length;
+            const activeIndices = items.map((it, i) => it.not_in_slides ? -1 : i).filter(i => i >= 0);
+            const activeCount = activeIndices.length;
+            const excludedCount = items.length - activeCount;
+            const solved = activeIndices.filter(i => Boolean(answersObj[i])).length;
+            const correct = activeIndices.filter(i => answersObj[i]?.isCorrect).length;
             const badge = document.getElementById(badgeId);
-            if (badge) badge.innerText = `${{correct}} / ${{items.length}} Correct (${{solved}}/${{items.length}} Solved)`;
+            if (badge) badge.innerText = `${{correct}} / ${{activeCount}} Correct (${{solved}}/${{activeCount}} Solved${{excludedCount ? `, ${{excludedCount}} مش علينا` : ''}})`;
             renderMath(container);
         }}
 
@@ -1315,6 +1336,7 @@ def generate_html():
 
         function handleExamTFSelect(idx, choice) {{
             const item = EXAM_TF_2025[idx];
+            if (!item || item.not_in_slides) return;
             examTFAnswers[idx] = {{ ans: choice, isCorrect: choice === item.ans }};
             localStorage.setItem(STORAGE_KEY_EXAM_TF, JSON.stringify(examTFAnswers));
             renderExamTF();
@@ -1322,7 +1344,7 @@ def generate_html():
 
         function revealAllExamTFSolutions() {{
             EXAM_TF_2025.forEach((item, idx) => {{
-                examTFAnswers[idx] = {{ ans: item.ans, isCorrect: true }};
+                if (!item.not_in_slides) examTFAnswers[idx] = {{ ans: item.ans, isCorrect: true }};
             }});
             localStorage.setItem(STORAGE_KEY_EXAM_TF, JSON.stringify(examTFAnswers));
             renderExamTF();
@@ -1330,6 +1352,7 @@ def generate_html():
 
         function handleExamTF2024Select(idx, choice) {{
             const item = EXAM_TF_2024[idx];
+            if (!item || item.not_in_slides) return;
             examTF2024Answers[idx] = {{ ans: choice, isCorrect: choice === item.ans }};
             localStorage.setItem(STORAGE_KEY_EXAM_TF_2024, JSON.stringify(examTF2024Answers));
             renderExamTF2024();
@@ -1337,7 +1360,7 @@ def generate_html():
 
         function revealAllExamTF2024Solutions() {{
             EXAM_TF_2024.forEach((item, idx) => {{
-                examTF2024Answers[idx] = {{ ans: item.ans, isCorrect: true }};
+                if (!item.not_in_slides) examTF2024Answers[idx] = {{ ans: item.ans, isCorrect: true }};
             }});
             localStorage.setItem(STORAGE_KEY_EXAM_TF_2024, JSON.stringify(examTF2024Answers));
             renderExamTF2024();
@@ -1349,6 +1372,26 @@ def generate_html():
             container.innerHTML = '';
 
             items.forEach((mcq, idx) => {{
+                if (mcq.not_in_slides) {{
+                    const card = document.createElement('div');
+                    card.id = `${{containerId}}_card_${{idx}}`;
+                    card.className = "p-5 rounded-[var(--radius-card)] bg-paper-3 border border-bad/40 space-y-3";
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="px-2 py-0.5 rounded-[var(--radius-chip)] bg-paper-2 border border-bad/40 measured text-xs font-semibold text-bad">
+                                ${{labelPrefix}} (${{mcq.id}})
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-[var(--radius-chip)] bg-bad-soft text-bad border border-bad/40 text-xs font-bold shrink-0">مش علينا</span>
+                        </div>
+                        <h4 class="text-sm sm:text-base font-medium text-ink leading-snug">${{mcq.q}}</h4>
+                        <div class="p-3 rounded-[var(--radius-pill)] bg-bad-soft border border-bad/30 text-xs ar-block text-ink-2">
+                            <strong class="text-bad">مش علينا (غير موجود في السلايدات):</strong> ${{mcq.not_in_slides_reason || 'هذا السؤال غير موجود في سلايدات المنهج الحالية.'}}
+                        </div>
+                    `;
+                    container.appendChild(card);
+                    return;
+                }}
+
                 const answeredData = answersObj[idx];
                 const card = document.createElement('div');
                 card.id = `${{containerId}}_card_${{idx}}`;
@@ -1430,9 +1473,12 @@ def generate_html():
                 container.appendChild(card);
             }});
 
+            const activeIndices = items.map((it, i) => it.not_in_slides ? -1 : i).filter(i => i >= 0);
+            const activeCount = activeIndices.length;
+            const excludedCount = items.length - activeCount;
             let answered = 0;
             let correct = 0;
-            items.forEach((_, idx) => {{
+            activeIndices.forEach((idx) => {{
                 const a = answersObj[idx];
                 if (a) {{
                     answered++;
@@ -1440,7 +1486,7 @@ def generate_html():
                 }}
             }});
             const el = document.getElementById(badgeId);
-            if (el) el.innerText = `${{correct}} / ${{items.length}} Correct (${{answered}}/${{items.length}} Solved)`;
+            if (el) el.innerText = `${{correct}} / ${{activeCount}} Correct (${{answered}}/${{activeCount}} Solved${{excludedCount ? `, ${{excludedCount}} مش علينا` : ''}})`;
             renderMath(container);
         }}
 
@@ -1454,6 +1500,7 @@ def generate_html():
 
         function handleExamMCQSelect(idx, selectedLetter) {{
             const mcq = EXAM_MCQS[idx];
+            if (!mcq || mcq.not_in_slides) return;
             examMCQAnswers[idx] = {{ ans: selectedLetter, isCorrect: selectedLetter === mcq.ans }};
             localStorage.setItem(STORAGE_KEY_EXAM_MCQ, JSON.stringify(examMCQAnswers));
             renderExamMCQs();
@@ -1467,7 +1514,7 @@ def generate_html():
 
         function revealAllExamMCQSolutions() {{
             EXAM_MCQS.forEach((mcq, idx) => {{
-                examMCQAnswers[idx] = {{ ans: mcq.ans, isCorrect: true }};
+                if (!mcq.not_in_slides) examMCQAnswers[idx] = {{ ans: mcq.ans, isCorrect: true }};
             }});
             localStorage.setItem(STORAGE_KEY_EXAM_MCQ, JSON.stringify(examMCQAnswers));
             renderExamMCQs();
@@ -1475,6 +1522,7 @@ def generate_html():
 
         function handleExamMCQ2026Select(idx, selectedLetter) {{
             const mcq = EXAM_MCQS_2026[idx];
+            if (!mcq || mcq.not_in_slides) return;
             examMCQ2026Answers[idx] = {{ ans: selectedLetter, isCorrect: selectedLetter === mcq.ans }};
             localStorage.setItem(STORAGE_KEY_EXAM_MCQ_2026, JSON.stringify(examMCQ2026Answers));
             renderExamMCQs2026();
@@ -1488,7 +1536,7 @@ def generate_html():
 
         function revealAllExamMCQ2026Solutions() {{
             EXAM_MCQS_2026.forEach((mcq, idx) => {{
-                examMCQ2026Answers[idx] = {{ ans: mcq.ans, isCorrect: true }};
+                if (!mcq.not_in_slides) examMCQ2026Answers[idx] = {{ ans: mcq.ans, isCorrect: true }};
             }});
             localStorage.setItem(STORAGE_KEY_EXAM_MCQ_2026, JSON.stringify(examMCQ2026Answers));
             renderExamMCQs2026();
